@@ -8,10 +8,10 @@ N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du proje
 
 # Equipe
 
-- prénom1 NOM1
-- prénom2 NOM2
-- prénom3 NOM3
-- prénom4 NOM4
+- Yastene CHEMAM
+- Igor BELYAEV
+- Oscar ABIDI
+- David KAHAK
 
 # Sujet
 
@@ -77,7 +77,10 @@ Pour chaque semaine on y trouvera :
 
 ## Semaine 2
 
-### Ce qui a été réalisé
+- avancement sur la realisation de l'UML des classes suivantes :
+* Position
+* Cell
+* Board
 
 ### Difficultés rencontrées
 
