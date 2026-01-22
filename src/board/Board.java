@@ -19,4 +19,11 @@ public abstract class Board {
             }
         }
     } 
+
+    public Cell getCell(Position pos) {
+        if (pos.getX() < 0 || pos.getX() >= this.width || pos.getY() < 0 || pos.getY() >= this.height) {
+            throw new IndexOutOfBoundsException("Invalid position");
+        }
+        return this.grid[pos.getX()][pos.getY()];
+    }
 }
