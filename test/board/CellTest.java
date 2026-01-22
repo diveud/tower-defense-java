@@ -59,5 +59,15 @@ public class CellTest {
         
         assertEquals(0, landCell.getTowers().size());
     }
-    
+
+    @Test
+    public void addBalloonTest() {
+        Balloon balloon = new Balloon();
+        assertEquals(0, pathCell.getBalloons().size());
+        pathCell.addBalloon(balloon);
+        
+        assertEquals(1, pathCell.getBalloons().size());
+    }
+
+
 }
