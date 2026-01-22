@@ -1,5 +1,30 @@
 package board;
 
+import util.*;
+import static org.junit.Assert.*;
+import org.junit.Before;
+import org.junit.Test;
+
 public class CellTest {
 
+    private Cell landCell;
+    private Cell pathCell;
+    private Position pos1;
+    private Position pos2;
+
+    @Before
+    public void setUp() {
+        pos1 = new Position(2, 3);
+        pos2 = new Position(5, 7);
+        landCell = new Cell(pos1, CellType.LAND);
+        pathCell = new Cell(pos2, CellType.PATH);
+    }
+
+    @Test
+    public void cellIsCorrectAtCreationTest(){
+        assertEquals(pos1, landCell.getPos());
+        assertEquals(CellType.LAND, landCell.getType());
+        assertEquals(0, landCell.getTowers().size());
+        assertEquals(0, landCell.getBalloons().size());
+    }
 }
