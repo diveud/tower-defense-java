@@ -97,13 +97,13 @@ public class Cell{
     /**
      * Comapre Cell with another object
      * @param o , the other
-     * @return true if o is a cell with same attribut
+     * @return true if o is a cell with the same position and the same type
      */
     public boolean equal(Object o){
         if (!(o instanceof Cell)){
             return false;
         }
         Cell obj = (Cell) o;
-        return 
+        return this.position.equals(obj.position) && this.type == obj.type;
     }
 }
