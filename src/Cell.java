@@ -84,4 +84,12 @@ public class Cell{
     public removeBallon(Balloon b){
         this.balloon.remove(b);
     }
+
+    public boolean equal(Object o){
+        if (!(o instanceof Cell)){
+            return false;
+        }
+        Cell obj = (Cell) o;
+        return 
+    }
 }
