@@ -1,7 +1,8 @@
+package board;
 import java.util.ArrayList;
 import java.util.List;
 
-import util.CellType;
+import util.Position;
 
 public class Cell{
     // Cell's actual emplacement

@@ -1,4 +1,4 @@
-package util;
+package board;
 
 public enum CellType {
     PATH,
