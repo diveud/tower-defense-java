@@ -69,5 +69,26 @@ public class CellTest {
         assertEquals(1, pathCell.getBalloons().size());
     }
 
+    @Test
+    public void removeBalloonTest() {
+        Balloon balloon = new Balloon();
+        assertEquals(0, pathCell.getBalloons().size());
+        pathCell.addBalloon(balloon);
+        assertEquals(1, pathCell.getBalloons().size());
+        pathCell.removeBallon(balloon);
+        
+        assertEquals(0, pathCell.getBalloons().size());
+    }
 
+    @Test
+    public void isBuildableReturnsTrueTest() {
+        assertTrue(landCell.isBuildable());
+    }
+
+    @Test
+    public void isBuildableReturnsFalseTest() {
+        assertFalse(pathCell.isBuildable());
+    }
+
+    
 }
