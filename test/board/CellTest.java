@@ -34,5 +34,11 @@ public class CellTest {
         assertEquals(pos2, pathCell.getPos());
     }
 
+    @Test
+    public void getTypeReturnsCorrectTypeTest() {
+        assertEquals(CellType.LAND, landCell.getType());
+        assertEquals(CellType.PATH, pathCell.getType());
+    }
+
     
 }
