@@ -24,4 +24,9 @@ public class PositionTest {
         assertEquals(3, p1.getX());
         assertEquals(4, p1.getY());
     }
+
+    @Test
+    public void positionsAreEqualsTest(){
+        assertTrue(p1.equals(p2));
+    }
 }
