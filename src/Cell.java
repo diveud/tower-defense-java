@@ -104,6 +104,20 @@ public class Cell{
             return false;
         }
         Cell obj = (Cell) o;
-        return this.position.equals(obj.position) && this.type == obj.type;
+        return this.pos.equals(obj.pos) && this.type == obj.type;
+    }
+
+    /**
+     * Print a graphic visualisation of this Cell
+     */
+    public void display(){
+        String cell;
+        if (this.isBuildable()){
+            cell = "| . |";
+        }
+        else{
+            cell = "| X |";
+        }
+        System.out.println(cell);
     }
 }
