@@ -27,4 +27,12 @@ public class CellTest {
         assertEquals(0, landCell.getTowers().size());
         assertEquals(0, landCell.getBalloons().size());
     }
+
+    @Test
+    public void getPosReturnsCorrectPositionTest() {
+        assertEquals(pos1, landCell.getPos());
+        assertEquals(pos2, pathCell.getPos());
+    }
+
+    
 }
