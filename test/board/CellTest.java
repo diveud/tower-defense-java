@@ -90,5 +90,17 @@ public class CellTest {
         assertFalse(pathCell.isBuildable());
     }
 
-    
+    @Test
+    public void cellEqualsReturnsFalseTest(){
+        Cell c = new Cell(pos2, CellType.LAND);
+        assertFalse(landCell.equals(pathCell));
+        assertFalse(landCell.equal(c));
+    }
+
+    @Test
+    public void cellEqualsReturnsTrueTest(){
+        Cell c = new Cell(pos1, CellType.LAND);
+        assertTrue(landCell.equals(c));
+    }
+
 }
