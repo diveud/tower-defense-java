@@ -40,5 +40,12 @@ public class CellTest {
         assertEquals(CellType.PATH, pathCell.getType());
     }
 
-    
+    @Test
+    public void addTowerTest() {
+        Tower tower = new Tower();
+
+        assertEquals(0, landCell.getTowers().size());
+        landCell.addTower(tower);
+        assertEquals(1, landCell.getTowers().size());
+    }
 }
