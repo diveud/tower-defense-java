@@ -24,12 +24,31 @@ Les paragraphes concernant les livrables doivent être remplis avant la date de 
 Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML fait à la main est suffisant).
 
 ## Livrable 1
+
 ### Diagramme UML 
 ![](UML.png)
+#### Modélisation Choisie
+- Nous avons choisi une modélisation assez simple qui est centralisé sur ``Cell`` plutôt que ``Board``, cepandant l'ajout d'une tours se fait tout de même sur le plateau avec ```placeTower(pos)```, qui doit vérifier d'abord que l'emplacement respecte bien  les limites du ``Board`` avec la méthode `isValidPosition(pos)`, et ensuite qui va verifier si la cellule à la position `pos` n'est pas de type `PATH`(chemin) pour enfin pouvoir éventuellment placer la tour avec la méthode `addTower(t)` de `Cell`. Comme il n'y a pas de cellule de type `PATH` dans le second type de plateau, cette méthode n'a pas besoin d'être réécrite dans les classe fille grâce à `isBuildable`.
+
+- Pour le calcule du chemin,(seulement pour le premier type de plateau), nous avons choisi de le générer aléatoirement(tout en respectant les limites), et de le stocké de manière ordonné dans l'attribut `path`, qui va donc nous indiquer l'ordre de chaque cellule a suivre grâce à ses indices.
 
 ### Atteinte des objectifs
+- ✅ Diagramme UML nécéssaire la pour création.
+- ✅ Code Java pour la création des plateaux(+ calcule du chemin).
+- ✅ Test des classes crée jusqu'à maintenant. 
+- ✅ Makefile (compilations, tests, docs, clear).
+
+### Difficultés rencontré
+
+- Découvertes des projets en groupe, organisation, git, etc.
+
+- Modélisation de l'UML, pluiseurs version avant de se mettre d'accords (surtout pour placeTower)
+
+- Appréhension du makefile, nous n'avions pas encore complétement appris comment il fallait s'y prendre, nous l'avons plus ou moin découvert.
 
 ### Difficultés restant à résoudre
+
+- Le restes des classes (Tower et Ballon) pour s'assurer du bon fonctionnement des tests.
 
 ## Livrable 2
 
