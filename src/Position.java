@@ -19,4 +19,16 @@ public class Position {
     public double distance(Position p) {
         return Math.sqrt(Math.pow(x - p.x, 2) + Math.pow(y - p.y, 2));
     }
+
+    public String toString() {
+        return "(" + x + "," + y + ")";
+    }
+
+    public boolean equals(Object o){
+        if (! (o instanceof Position)){
+            return false;
+        }
+        Position other = (Position) o;
+        return this.x == other.x && this.y == other.y;
+    }
 }
