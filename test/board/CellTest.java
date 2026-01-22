@@ -48,4 +48,16 @@ public class CellTest {
         landCell.addTower(tower);
         assertEquals(1, landCell.getTowers().size());
     }
+
+    @Test
+    public void removeTowerTest() {
+        Tower tower = new Tower();
+        assertEquals(0, landCell.getTowers().size());
+        landCell.addTower(tower);
+        assertEquals(1, landCell.getTowers().size());
+        landCell.removeTower(tower);
+        
+        assertEquals(0, landCell.getTowers().size());
+    }
+    
 }
