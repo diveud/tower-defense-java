@@ -84,7 +84,21 @@ public class Cell{
     public removeBallon(Balloon b){
         this.balloon.remove(b);
     }
+    
+    /**
+     * Tells you if a tower is buildable or not, 
+     * a tower is only buildable on LAND
+     * @return true if this Cell Type is LAND, false if not
+     */
+    public boolean isBuildable(){
+        return this.getType() != CellType.PATH;
+    }
 
+    /**
+     * Comapre Cell with another object
+     * @param o , the other
+     * @return true if o is a cell with same attribut
+     */
     public boolean equal(Object o){
         if (!(o instanceof Cell)){
             return false;
