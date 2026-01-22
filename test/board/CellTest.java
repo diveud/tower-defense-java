@@ -1,7 +1,9 @@
 package board;
 
 import util.*;
+
 import static org.junit.Assert.*;
+
 import org.junit.Before;
 import org.junit.Test;
 
@@ -21,7 +23,7 @@ public class CellTest {
     }
 
     @Test
-    public void cellIsCorrectAtCreationTest(){
+    public void cellIsCorrectAtCreationTest() {
         assertEquals(pos1, landCell.getPos());
         assertEquals(CellType.LAND, landCell.getType());
         assertEquals(0, landCell.getTowers().size());
@@ -56,7 +58,7 @@ public class CellTest {
         landCell.addTower(tower);
         assertEquals(1, landCell.getTowers().size());
         landCell.removeTower(tower);
-        
+
         assertEquals(0, landCell.getTowers().size());
     }
 
@@ -65,7 +67,7 @@ public class CellTest {
         Balloon balloon = new Balloon();
         assertEquals(0, pathCell.getBalloons().size());
         pathCell.addBalloon(balloon);
-        
+
         assertEquals(1, pathCell.getBalloons().size());
     }
 
@@ -76,7 +78,7 @@ public class CellTest {
         pathCell.addBalloon(balloon);
         assertEquals(1, pathCell.getBalloons().size());
         pathCell.removeBallon(balloon);
-        
+
         assertEquals(0, pathCell.getBalloons().size());
     }
 
@@ -91,16 +93,16 @@ public class CellTest {
     }
 
     @Test
-    public void cellEqualsReturnsFalseTest(){
+    public void cellEqualsReturnsFalseTest() {
         Cell c = new Cell(pos2, CellType.LAND);
-        assertFalse(landCell.equals(pathCell));
-        assertFalse(landCell.equal(c));
+        assertNotEquals(landCell, pathCell);
+        assertNotEquals(landCell, c);
     }
 
     @Test
-    public void cellEqualsReturnsTrueTest(){
+    public void cellEqualsReturnsTrueTest() {
         Cell c = new Cell(pos1, CellType.LAND);
-        assertTrue(landCell.equals(c));
+        assertEquals(landCell, c);
     }
 
 }

@@ -4,10 +4,17 @@ import util.Position;
 
 public abstract class Board {
 
+    // Board dimensions
     protected int width;
     protected int height;
-    private Cell[][] grid;
+    // array representing the grid of Cells
+    private final Cell[][] grid;
 
+    /**
+     * Create a Board with given width and height, all Cells are initialized as LAND
+     * @param width , the width of the board
+     * @param height , the height of the board
+     */
     public Board(int width, int height) {
         this.width = width;
         this.height = height;
@@ -18,8 +25,13 @@ public abstract class Board {
                 grid[x][y] = new Cell(new Position(x, y), CellType.LAND);
             }
         }
-    } 
+    }
 
+    /**
+     * Get the Cell at a given position
+     * @param pos , the position of the cell
+     * @return the Cell at the given position
+     */
     public Cell getCell(Position pos) {
         if (!isPositionValid(pos)) {
             throw new IndexOutOfBoundsException("Invalid position");
@@ -27,19 +39,25 @@ public abstract class Board {
         return this.grid[pos.getX()][pos.getY()];
     }
 
-    public abstract void displayBoard();
-
-    public void placeTower(Tower t, Position pos) {
-        if (!isPositionValid(pos)) {
-            throw new IndexOutOfBoundsException("Invalid position");
+    /**
+     * Display the board in the console
+     */
+    public void displayBoard() {
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                Cell cell = grid[x][y];
+                cell.display();
+            }
+            System.out.println();
         }
-        Cell cell = getCell(pos);
-        if (cell.getType() != CellType.LAND) {
-            throw new IllegalArgumentException("Tower can only be placed on LAND cell");
-        }
-        cell.addTower(t);
     }
 
+
+    /**
+     * Check if a given position is valid on the board
+     * @param pos , the position to check
+     * @return true if the position is valid, false otherwise
+     */
     public boolean isPositionValid(Position pos) {
         return pos.getX() >= 0 && pos.getX() < width && pos.getY() >= 0 && pos.getY() < height;
     }

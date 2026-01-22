@@ -1,21 +1,21 @@
 package board;
+
 import java.util.ArrayList;
-import java.util.List;
 
 import util.Position;
 
-public class Cell{
+public class Cell {
     // Cell's actual emplacement
     private Position pos;
     // Type of this Cell, can be PATH or LAND
-    private CellType type; 
+    private CellType type;
     // List of Towers that are present in this Cell
     private ArrayList<Tower> towers;
     // List of Balloon that are present in this Cell
     private ArrayList<Balloon> balloons;
 
     // Create a Cell with a given position/type, towers and balloons are set empty
-    public Cell(Position pos, CellType type){
+    public Cell(Position pos, CellType type) {
         this.pos = pos;
         this.type = type;
         this.towers = new ArrayList<>();
@@ -24,14 +24,16 @@ public class Cell{
 
     /**
      * Get this Cell Position
+     *
      * @return this.pos
      */
     public Position getPos() {
         return this.pos;
-    } 
+    }
 
     /**
      * Get this Cell Type
+     *
      * @return this.type
      */
     public CellType getType() {
@@ -39,7 +41,17 @@ public class Cell{
     }
 
     /**
+     * Set this Cell Type
+     *
+     * @param type , the new type
+     */
+    public void setType(CellType type) {
+        this.type = type;
+    }
+
+    /**
      * Get this Cell Position
+     *
      * @return this.towers
      */
     public ArrayList<Tower> getTowers() {
@@ -48,6 +60,7 @@ public class Cell{
 
     /**
      * Get this Cell Position
+     *
      * @return this.balloons
      */
     public ArrayList<Balloon> getBalloons() {
@@ -56,52 +69,58 @@ public class Cell{
 
     /**
      * Set a tower t in this Cell
+     *
      * @param t , the added tower
      */
-    public addTower(Tower t){
+    public addTower(Tower t) {
         this.towers.add(t);
     }
-    
+
     /**
      * Remove the tower t from this Cell
+     *
      * @param t , the removed tower
      */
-    public removeTower(Tower t){
+    public removeTower(Tower t) {
         this.towers.remove(t);
     }
 
     /**
      * Set a balloon b in this Cell
+     *
      * @param b , the added balloon
      */
-    public addBalloon(Balloon b){
+    public addBalloon(Balloon b) {
         this.balloons.add(b);
     }
 
     /**
      * Remove the balloon b from this Cell
+     *
      * @param b
      */
-    public removeBallon(Balloon b){
+    public removeBallon(Balloon b) {
         this.balloon.remove(b);
     }
-    
+
     /**
-     * Tells you if a tower is buildable or not, 
+     * Tells you if a tower is buildable or not,
      * a tower is only buildable on LAND
+     *
      * @return true if this Cell Type is LAND, false if not
      */
-    public boolean isBuildable(){
+    public boolean isBuildable() {
         return this.getType() != CellType.PATH;
     }
 
     /**
      * Comapre Cell with another object
+     *
      * @param o , the other
      * @return true if o is a cell with the same position and the same type
      */
-    public boolean equal(Object o){
-        if (!(o instanceof Cell)){
+    public boolean equals(Object o) {
+        if (!(o instanceof Cell)) {
             return false;
         }
         Cell obj = (Cell) o;
@@ -111,14 +130,13 @@ public class Cell{
     /**
      * Print a graphic visualisation of this Cell
      */
-    public void display(){
+    public void display() {
         String cell;
-        if (this.isBuildable()){
+        if (this.isBuildable()) {
             cell = "| . |";
-        }
-        else{
+        } else {
             cell = "| X |";
         }
-        System.out.println(cell);
+        System.out.print(cell);
     }
 }
