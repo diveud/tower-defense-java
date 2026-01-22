@@ -21,9 +21,26 @@ public abstract class Board {
     } 
 
     public Cell getCell(Position pos) {
-        if (pos.getX() < 0 || pos.getX() >= this.width || pos.getY() < 0 || pos.getY() >= this.height) {
+        if (!isPositionValid(pos)) {
             throw new IndexOutOfBoundsException("Invalid position");
         }
         return this.grid[pos.getX()][pos.getY()];
+    }
+
+    public abstract void displayBoard();
+
+    public void placeTower(Tower t, Position pos) {
+        if (!isPositionValid(pos)) {
+            throw new IndexOutOfBoundsException("Invalid position");
+        }
+        Cell cell = getCell(pos);
+        if (cell.getType() != CellType.LAND) {
+            throw new IllegalArgumentException("Tower can only be placed on LAND cell");
+        }
+        cell.addTower(t);
+    }
+
+    public boolean isPositionValid(Position pos) {
+        return pos.getX() >= 0 && pos.getX() < width && pos.getY() >= 0 && pos.getY() < height;
     }
 }
