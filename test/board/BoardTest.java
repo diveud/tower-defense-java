@@ -2,6 +2,7 @@ package board;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import util.CellType;
 import util.Position;
 
 import java.util.List;

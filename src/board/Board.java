@@ -1,6 +1,10 @@
 package board;
 
+import balloon.Balloon;
+import util.CellType;
 import util.Position;
+
+import java.util.ArrayList;
 
 public abstract class Board {
 
@@ -9,6 +13,9 @@ public abstract class Board {
     protected int height;
     // array representing the grid of Cells
     private final Cell[][] grid;
+
+    // List of Balloon present on the board
+    private final ArrayList<Balloon> balloons;
 
     /**
      * Create a Board with given width and height, all Cells are initialized as LAND
@@ -25,6 +32,7 @@ public abstract class Board {
                 grid[x][y] = new Cell(new Position(x, y), CellType.LAND);
             }
         }
+        this.balloons = new ArrayList<>();
     }
 
     /**
@@ -52,7 +60,6 @@ public abstract class Board {
         }
     }
 
-
     /**
      * Check if a given position is valid on the board
      * @param pos , the position to check
@@ -60,5 +67,29 @@ public abstract class Board {
      */
     public boolean isPositionValid(Position pos) {
         return pos.getX() >= 0 && pos.getX() < width && pos.getY() >= 0 && pos.getY() < height;
+    }
+
+    /**
+     * Add a Balloon to the board
+     * @param balloon , the balloon to add
+     */
+    public void addBalloon(Balloon balloon) {
+        this.balloons.add(balloon);
+    }
+
+    /**
+     * Remove a Balloon from the board
+     * @param balloon , the balloon to remove
+     */
+    public void removeBalloon(Balloon balloon) {
+        this.balloons.remove(balloon);
+    }
+
+    /**
+     * Get the list of Balloons present on the board
+     * @return the list of Balloons
+     */
+    public ArrayList<Balloon> getBalloons() {
+        return balloons;
     }
 }

@@ -2,6 +2,7 @@ package board;
 
 import java.util.ArrayList;
 
+import util.CellType;
 import util.Position;
 
 public class Cell {
@@ -10,16 +11,13 @@ public class Cell {
     // Type of this Cell, can be PATH or LAND
     private CellType type;
     // List of Towers that are present in this Cell
-    private ArrayList<Tower> towers;
-    // List of Balloon that are present in this Cell
-    private ArrayList<Balloon> balloons;
+    //private ArrayList<Tower> towers;
 
     // Create a Cell with a given position/type, towers and balloons are set empty
     public Cell(Position pos, CellType type) {
         this.pos = pos;
         this.type = type;
-        this.towers = new ArrayList<>();
-        this.balloons = new ArrayList<>();
+        //this.towers = new ArrayList<>();
     }
 
     /**
@@ -49,59 +47,32 @@ public class Cell {
         this.type = type;
     }
 
-    /**
-     * Get this Cell Position
-     *
-     * @return this.towers
-     */
-    public ArrayList<Tower> getTowers() {
-        return this.towers;
-    }
-
-    /**
-     * Get this Cell Position
-     *
-     * @return this.balloons
-     */
-    public ArrayList<Balloon> getBalloons() {
-        return this.balloons;
-    }
-
-    /**
-     * Set a tower t in this Cell
-     *
-     * @param t , the added tower
-     */
-    public addTower(Tower t) {
-        this.towers.add(t);
-    }
-
-    /**
-     * Remove the tower t from this Cell
-     *
-     * @param t , the removed tower
-     */
-    public removeTower(Tower t) {
-        this.towers.remove(t);
-    }
-
-    /**
-     * Set a balloon b in this Cell
-     *
-     * @param b , the added balloon
-     */
-    public addBalloon(Balloon b) {
-        this.balloons.add(b);
-    }
-
-    /**
-     * Remove the balloon b from this Cell
-     *
-     * @param b
-     */
-    public removeBallon(Balloon b) {
-        this.balloon.remove(b);
-    }
+//    /**
+//     * Get this Cell Position
+//     *
+//     * @return this.towers
+//     */
+//    public ArrayList<Tower> getTowers() {
+//        return this.towers;
+//    }
+//
+//    /**
+//     * Set a tower t in this Cell
+//     *
+//     * @param t , the added tower
+//     */
+//    public addTower(Tower t) {
+//        this.towers.add(t);
+//    }
+//
+//    /**
+//     * Remove the tower t from this Cell
+//     *
+//     * @param t , the removed tower
+//     */
+//    public removeTower(Tower t) {
+//        this.towers.remove(t);
+//    }
 
     /**
      * Tells you if a tower is buildable or not,

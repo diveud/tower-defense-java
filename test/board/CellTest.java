@@ -27,7 +27,6 @@ public class CellTest {
         assertEquals(pos1, landCell.getPos());
         assertEquals(CellType.LAND, landCell.getType());
         assertEquals(0, landCell.getTowers().size());
-        assertEquals(0, landCell.getBalloons().size());
     }
 
     @Test
@@ -41,46 +40,46 @@ public class CellTest {
         assertEquals(CellType.LAND, landCell.getType());
         assertEquals(CellType.PATH, pathCell.getType());
     }
-
-    @Test
-    public void addTowerTest() {
-        Tower tower = new Tower();
-
-        assertEquals(0, landCell.getTowers().size());
-        landCell.addTower(tower);
-        assertEquals(1, landCell.getTowers().size());
-    }
-
-    @Test
-    public void removeTowerTest() {
-        Tower tower = new Tower();
-        assertEquals(0, landCell.getTowers().size());
-        landCell.addTower(tower);
-        assertEquals(1, landCell.getTowers().size());
-        landCell.removeTower(tower);
-
-        assertEquals(0, landCell.getTowers().size());
-    }
-
-    @Test
-    public void addBalloonTest() {
-        Balloon balloon = new Balloon();
-        assertEquals(0, pathCell.getBalloons().size());
-        pathCell.addBalloon(balloon);
-
-        assertEquals(1, pathCell.getBalloons().size());
-    }
-
-    @Test
-    public void removeBalloonTest() {
-        Balloon balloon = new Balloon();
-        assertEquals(0, pathCell.getBalloons().size());
-        pathCell.addBalloon(balloon);
-        assertEquals(1, pathCell.getBalloons().size());
-        pathCell.removeBallon(balloon);
-
-        assertEquals(0, pathCell.getBalloons().size());
-    }
+//
+//    @Test
+//    public void addTowerTest() {
+//        Tower tower = new Tower();
+//
+//        assertEquals(0, landCell.getTowers().size());
+//        landCell.addTower(tower);
+//        assertEquals(1, landCell.getTowers().size());
+//    }
+//
+//    @Test
+//    public void removeTowerTest() {
+//        Tower tower = new Tower();
+//        assertEquals(0, landCell.getTowers().size());
+//        landCell.addTower(tower);
+//        assertEquals(1, landCell.getTowers().size());
+//        landCell.removeTower(tower);
+//
+//        assertEquals(0, landCell.getTowers().size());
+//    }
+//
+//    @Test
+//    public void addBalloonTest() {
+//        Balloon balloon = new Balloon();
+//        assertEquals(0, pathCell.getBalloons().size());
+//        pathCell.addBalloon(balloon);
+//
+//        assertEquals(1, pathCell.getBalloons().size());
+//    }
+//
+//    @Test
+//    public void removeBalloonTest() {
+//        Balloon balloon = new Balloon();
+//        assertEquals(0, pathCell.getBalloons().size());
+//        pathCell.addBalloon(balloon);
+//        assertEquals(1, pathCell.getBalloons().size());
+//        pathCell.removeBallon(balloon);
+//
+//        assertEquals(0, pathCell.getBalloons().size());
+//    }
 
     @Test
     public void isBuildableReturnsTrueTest() {

@@ -1,12 +1,13 @@
 package board;
 
+import util.CellType;
 import util.Position;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class BoardMode1 extends  BoardMode2 {
+public class BoardMode1 extends Board {
 
     // Random generator for path generation
     private final Random random = new Random();
