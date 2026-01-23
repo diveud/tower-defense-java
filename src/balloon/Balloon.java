@@ -5,7 +5,6 @@ import util.Position;
 import java.util.List;
 
 public abstract class Balloon {
-
     protected double x;
     protected double y;
     protected int speed;
@@ -65,6 +64,13 @@ public abstract class Balloon {
         this.y += y;
     }
 
+    public boolean hasFinishedPath(int pathSize){
+        return this.pathIndex >= pathSize - 1;
+    }
+
+    public boolean hasFinished(int width){
+        return this.x >= width;
+    }
     /**
      * Freeze the balloon for a given duration
      * @param duration , the duration to freeze the balloon
