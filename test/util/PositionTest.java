@@ -1,16 +1,19 @@
 package util;
 
-import static org.junit.Assert.*;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import util.Position;
 
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 public class PositionTest {
 
     private Position p1;
     private Position p2;
     private Position p3;
 
-    @Before
+    @BeforeEach
     public void before() {
         p1 = new Position(3, 4);
         p2 = new Position(3, 4);
