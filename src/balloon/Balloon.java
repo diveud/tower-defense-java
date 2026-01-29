@@ -66,6 +66,33 @@ public abstract class Balloon {
     }
 
     /**
+     * Move the balloon in its direction (Mode 2)
+     * @throws WrongModeException if the balloon is in Mode 1
+     */
+    public void move() throws WrongModeException{
+        if (this.direction == null) {
+            throw new WrongModeException("this methode cannot be called in Mode 1, please put path in argument");
+        }
+
+        double currentSpeed = getEffectiveSpeed();
+
+        switch (direction) {
+            case RIGHT:
+                this.x += currentSpeed;
+                break;
+            case LEFT:
+                this.x -= currentSpeed;
+                break;
+            case DOWN:
+                this.y += currentSpeed;
+                break;
+            case UP:
+                this.y -= currentSpeed;
+                break;
+        }
+    }
+
+    /**
      * Checks whether the balloon has finished its path.
      * This method is valid only in Mode 1.
      *
