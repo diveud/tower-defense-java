@@ -32,4 +32,35 @@ public abstract class Balloon {
 
     /** This balloon direction, null for Mode1*/
     protected Direction direction;
+
+
+    /**
+     * Create a Balloon at the given position with specified hp and speed (Mode 1)
+     * @param position , the starting position of the balloon
+     * @param hp , the health points of the balloon
+     * @param speed , the speed of the balloon
+     */
+    public Balloon(Position position, int hp, double speed) {
+        this.x = position.getX();
+        this.y = position.getY();
+        this.baseSpeed = speed;
+        this.hp = hp;
+        this.pathIndex = 0;
+        this.freezeTimer = 0;
+        this.slowTimer = 0;
+        this.slowFactor = 1.0;
+        this.direction = null;
+    }
+
+    /**
+     * Create a Balloon at the given position with specified hp, speed and direction (Mode 2)
+     * @param position , the starting position of the balloon
+     * @param hp , the health points of the balloon
+     * @param speed , the speed of the balloon
+     * @param direction , the direction of movement
+     */
+    public Balloon(Position position, int hp, int speed, Direction direction) {
+        this(position, hp, speed);
+        this.direction = direction;
+    }
 }
