@@ -127,8 +127,38 @@ public abstract class Balloon {
      * Decrement the freeze timer (called each tick)
      */
     public void decrementFreezeTimer() {
-        if (this.freezeTimer > 0) {
+        if (this.isFrozen()) {
             this.freezeTimer--;
+        }
+    }
+
+    /**
+     * Slow the balloon for a given duration
+     * @param duration , the duration of the slow effect (in ticks)
+     * @param factor , the slow factor (0.5 = 50% speed)
+     */
+    public void slow(int duration, double factor){
+        this.slowTimer = duration;
+        this.slowFactor = factor;
+    }
+
+    /**
+     * Check if the balloon is slowed
+     * @return true if slowed, false otherwise
+     */
+    public boolean isSlowed(){
+        return this.slowTimer > 0;
+    }
+
+    /**
+     * Decrement the slow timer (called each tick)
+     */
+    public void decrementSlowTimer(){
+        if (this.isSlowed()){
+            this.slowTimer--;
+            if(!(this.isSlowed())) {
+                this.slowFactor = 1.0;
+            }
         }
     }
     // Getters
