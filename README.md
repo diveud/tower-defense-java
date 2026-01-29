@@ -26,7 +26,7 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 ## Livrable 1
 
 ### Diagramme UML 
-![](UML.png)
+![](UML/UML1.png)
 #### Modélisation Choisie
 - Nous avons choisi une modélisation assez simple qui est centralisé sur ``Cell`` plutôt que ``Board``, cepandant l'ajout d'une tours se fait tout de même sur le plateau avec ```placeTower(pos)```, qui doit vérifier d'abord que l'emplacement respecte bien  les limites du ``Board`` avec la méthode `isValidPosition(pos)`, et ensuite qui va verifier si la cellule à la position `pos` n'est pas de type `PATH`(chemin) pour enfin pouvoir éventuellment placer la tour avec la méthode `addTower(t)` de `Cell`. Comme il n'y a pas de cellule de type `PATH` dans le second type de plateau, cette méthode n'a pas besoin d'être réécrite dans les classe fille grâce à `isBuildable`.
 
@@ -51,7 +51,8 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 - Le restes des classes (Tower et Ballon) pour s'assurer du bon fonctionnement des tests.
 
 ## Livrable 2
-
+### Diagramme UML
+![](UML/UML2.png)
 ### Atteinte des objectifs
 
 ### Difficultés restant à résoudre
