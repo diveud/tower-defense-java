@@ -161,6 +161,24 @@ public abstract class Balloon {
             }
         }
     }
+
+    /**
+     * Update timers (freeze and slow) - called each tick
+     */
+    public void updateTimers() {
+        decrementFreezeTimer();
+        decrementSlowTimer();
+    }
+
+    /**
+     * Apply damage to the balloon
+     * @param damage , the amount of damage to apply
+     * @return true if the balloon is destroyed, false otherwise
+     */
+    public boolean takeDamage(int damage) {
+        this.hp -= damage;
+        return this.hp <= 0;
+    }
     // Getters
 
     /**
