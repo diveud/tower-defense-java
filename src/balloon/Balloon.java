@@ -2,6 +2,7 @@ package balloon;
 
 import util.Direction;
 import util.Position;
+import util.WrongModeException;
 
 import java.util.List;
 
@@ -64,6 +65,48 @@ public abstract class Balloon {
         this.direction = direction;
     }
 
+    /**
+     * Checks whether the balloon has finished its path.
+     * This method is valid only in Mode 1.
+     *
+     * @param pathSize size of the path
+     * @return true if the balloon reached the end of the path
+     * @throws WrongModeException if the balloon is in Mode 2
+     */
+    public boolean hasFinishedPath(int pathSize) throws WrongModeException {
+        if (this.direction != null) {
+            throw new WrongModeException("hasFinishedPath() cannot be called in Mode 2");
+        }
+        return this.pathIndex >= pathSize - 1;
+    }
+
+    /**
+     * Check if the balloon has exited the board (Mode 2)
+     * This method is valid only in Mode 2.
+     *
+     * @param width width of the board
+     * @param height height of the board
+     * @return true if the balloon exited the board
+     * @throws WrongModeException if the balloon is in Mode 1
+     */
+    public boolean hasExitBoard(int width, int height) throws WrongModeException{
+        if (this.direction == null) {
+            throw new WrongModeException("hasExitBoard() cannot be called in Mode 1");
+        }
+
+        switch (direction) {
+            case RIGHT:
+                return this.x >= width;
+            case LEFT:
+                return this.x < 0;
+            case DOWN:
+                return this.y >= height;
+            case UP:
+                return this.y < 0;
+            default:
+                return false;
+        }
+    }
     // Getters
 
     /**
