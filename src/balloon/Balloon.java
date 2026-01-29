@@ -107,6 +107,30 @@ public abstract class Balloon {
                 return false;
         }
     }
+    /**
+     * Freeze the Balloon for a given duration
+     * @param duration , the freeze duration (in ticks)
+     */
+    public void freeze(int duration) {
+        this.freezeTimer = duration;
+    }
+
+    /**
+     * Check if the balloon is frozen
+     * @return true if frozen, false otherwise
+     */
+    public boolean isFrozen(){
+        return this.freezeTimer > 0;
+    }
+
+    /**
+     * Decrement the freeze timer (called each tick)
+     */
+    public void decrementFreezeTimer() {
+        if (this.freezeTimer > 0) {
+            this.freezeTimer--;
+        }
+    }
     // Getters
 
     /**
