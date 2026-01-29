@@ -63,4 +63,58 @@ public abstract class Balloon {
         this(position, hp, speed);
         this.direction = direction;
     }
+
+    // Getters
+
+    /**
+     * Get the current effective speed (considering slow effect)
+     * @return the effective speed
+     */
+    public double getEffectiveSpeed() {
+        if (isSlowed()) {
+            return baseSpeed * slowFactor;
+        }
+        return baseSpeed;
+    }
+
+    /**
+     * Get the current grid position of the balloon
+     * @return the position on the grid
+     */
+    public Position getGridPosition() {
+        return new Position((int) x, (int) y);
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public double getBaseSpeed() {
+        return baseSpeed;
+    }
+
+    public int getHp() {
+        return hp;
+    }
+
+    public int getPathIndex() {
+        return pathIndex;
+    }
+
+    public Direction getDirection() {
+        return direction;
+    }
+
+    public int getFreezeTimer() {
+        return freezeTimer;
+    }
+
+    public int getSlowTimer() {
+        return slowTimer;
+    }
+
 }
