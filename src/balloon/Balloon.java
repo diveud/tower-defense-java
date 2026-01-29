@@ -66,12 +66,46 @@ public abstract class Balloon {
     }
 
     /**
+     * Move the balloon along the given path (Mode 1)
+     * @param paths , the list of positions representing the path
+     * @throws WrongModeException if the balloon is in Mode 2
+     */
+    public void move(List<Position> paths) throws WrongModeException {
+        if (this.direction != null) {
+            throw new WrongModeException("This methode cannot be called in Mode 2, please remove the argument.");
+        }
+
+        if (pathIndex >= paths.size() - 1) {
+            return;
+        }
+
+        Position target = paths.get(pathIndex + 1);
+        double targetX = target.getX();
+        double targetY = target.getY();
+
+        double dx = targetX - this.x;
+        double dy = targetY - this.y;
+
+        double distance = Math.sqrt(dx * dx + dy * dy);
+        double currentSpeed = getEffectiveSpeed();
+
+        if (distance <= currentSpeed) {
+            this.x = targetX;
+            this.y = targetY;
+            this.pathIndex++;
+        } else {
+            this.x += (dx / distance) * currentSpeed;
+            this.y += (dy / distance) * currentSpeed;
+        }
+    }
+
+    /**
      * Move the balloon in its direction (Mode 2)
      * @throws WrongModeException if the balloon is in Mode 1
      */
     public void move() throws WrongModeException{
         if (this.direction == null) {
-            throw new WrongModeException("this methode cannot be called in Mode 1, please put path in argument");
+            throw new WrongModeException("This methode cannot be called in Mode 1, please put a paths in argument.");
         }
 
         double currentSpeed = getEffectiveSpeed();
