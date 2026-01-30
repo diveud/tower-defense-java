@@ -1,11 +1,12 @@
 package board;
 
-import util.CellType;
-import util.Position;
-
+import balloon.Balloon;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
+import util.CellType;
+import util.Position;
 
 public class BoardMode1 extends Board {
 
@@ -23,6 +24,42 @@ public class BoardMode1 extends Board {
         super(width, height);
 
         initPath();
+    }
+
+        /**
+     * Advance the game by one tick for Mode 1.
+     * Each non-frozen balloon moves along the shared path.
+     * @return the number of balloons that escaped
+     */
+    @Override
+    public int tick() {
+        for (Balloon balloon : getBalloons()) {
+            if (!balloon.isFrozen()) {
+                balloon.move(path);
+            }
+        }
+
+        updateBalloonTimers();
+
+        return removeFinishedBalloons();
+    }
+
+    /**
+     * Remove balloons that have reached the end of the path
+     * @return the number of balloons removed
+     */
+    @Override
+    protected int removeFinishedBalloons() {
+        int escaped = 0;
+        Iterator<Balloon> iterator = getBalloons().iterator();
+        while (iterator.hasNext()) {
+            Balloon balloon = iterator.next();
+            if (balloon.hasFinishedPath(path.size())) {
+                iterator.remove();
+                escaped++;
+            }
+        }
+        return escaped;
     }
 
     /**

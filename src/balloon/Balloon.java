@@ -1,10 +1,9 @@
 package balloon;
 
+import java.util.List;
 import util.Direction;
 import util.Position;
 import util.WrongModeException;
-
-import java.util.List;
 
 public abstract class Balloon {
     /** Position x */
@@ -150,9 +149,9 @@ public abstract class Balloon {
      * @return true if the balloon exited the board
      * @throws WrongModeException if the balloon is in Mode 1
      */
-    public boolean hasExitBoard(int width, int height) throws WrongModeException{
+    public boolean hasExitedBoard(int width, int height) throws WrongModeException{
         if (this.direction == null) {
-            throw new WrongModeException("hasExitBoard() cannot be called in Mode 1");
+            throw new WrongModeException("hasExitedBoard() cannot be called in Mode 1");
         }
 
         switch (direction) {

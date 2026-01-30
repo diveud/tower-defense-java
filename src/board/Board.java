@@ -1,10 +1,9 @@
 package board;
 
 import balloon.Balloon;
+import java.util.ArrayList;
 import util.CellType;
 import util.Position;
-
-import java.util.ArrayList;
 
 public abstract class Board {
 
@@ -33,6 +32,39 @@ public abstract class Board {
             }
         }
         this.balloons = new ArrayList<>();
+    }
+
+     /**
+     * Advance the game by one tick:
+     * - frozen balloons decrement their timer
+     * - non-frozen balloons move
+     * - balloons that finished their trajectory are removed
+     * @return the number of balloons that escaped (finished their trajectory)
+     */
+    public abstract int tick();
+
+    /**
+     * Update all balloon timers and move non-frozen balloons
+     * Subclasses call this then handle movement in their own tick()
+     */
+    protected void updateBalloonTimers() {
+        for (Balloon balloon : balloons) {
+            balloon.updateTimers();
+        }
+    }
+
+    /**
+     * Remove balloons that have finished their trajectory
+     * @return the number of balloons removed (escaped)
+     */
+    protected abstract int removeFinishedBalloons();
+
+    /**
+     * Check if there are still balloons on the board
+     * @return true if balloons remain, false otherwise
+     */
+    public boolean hasBalloonsRemaining() {
+        return !balloons.isEmpty();
     }
 
     /**
