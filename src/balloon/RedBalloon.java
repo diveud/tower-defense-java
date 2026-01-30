@@ -6,11 +6,15 @@ import util.Position;
  * A Classe for Level 1 Balloon ( hp = 1)
  */
 public class RedBalloon extends Balloon{
-    public RedBalloon(Position position, double speed) {
-        super(position, 1, speed);
+
+    private static final int HP = 1;
+    private static final int SPEED = 1;
+
+    public RedBalloon(Position position) {
+        super(position, HP, SPEED);
     }
 
-    public RedBalloon(Position position, int speed, Direction direction) {
-        super(position, 1, speed, direction);
+    public RedBalloon(Position position, Direction direction) {
+        super(position, HP, SPEED, direction);
     }
 }
