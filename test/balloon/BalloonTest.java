@@ -1,11 +1,9 @@
 package balloon;
 
 import util.*;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import util.CellType;
-import util.Position;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +13,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BalloonTest {
 
+    // Classe pour tester la classe abstraite Balloon
+    private static class TestBalloon extends Balloon {
+        public TestBalloon(Position position, int hp, double speed) {
+            super(position, hp, speed);
+        }
+
+        public TestBalloon(Position position, int hp, int speed, Direction direction) {
+            super(position, hp, speed, direction);
+        }
+    }
+
     private Balloon balloonMode1;
     private Balloon balloonMode2;
     private Position startPos;
@@ -23,11 +32,25 @@ public class BalloonTest {
     @BeforeEach
     public void before() {
         startPos = new Position(0, 0);
+        balloonMode1 = new TestBalloon(startPos, 5, 1);
+        balloonMode2 = new TestBalloon(startPos, 5, 2, Direction.RIGHT);
         
         path = new ArrayList<>();
         path.add(new Position(0, 0));
         path.add(new Position(1, 0));
         path.add(new Position(1, 1));
         path.add(new Position(2, 1));
+    }
+
+    @Test
+    public void balloonIsCorrectAtCreationMode1Test() {
+        assertEquals(0.0, balloonMode1.getX(), 0.01);
+        assertEquals(0.0, balloonMode1.getY(), 0.01);
+        assertEquals(5, balloonMode1.getHp());
+        assertEquals(1.0, balloonMode1.getBaseSpeed(), 0.01);
+        assertEquals(0, balloonMode1.getPathIndex());
+        assertNull(balloonMode1.getDirection());
+        assertEquals(0, balloonMode1.getFreezeTimer());
+        assertEquals(0, balloonMode1.getSlowTimer());
     }
 }
