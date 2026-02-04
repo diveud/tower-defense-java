@@ -119,4 +119,15 @@ public class BoardMode2Test {
         assertTrue(board.hasBalloonsRemaining());
     }
 
+    @Test
+    void testFrozenBalloonDoesNotMove() {
+        BlueBalloon b = new BlueBalloon(new Position(5, 5), Direction.RIGHT);
+        b.freeze(3);
+        board.addBalloon(b);
+
+        double xBefore = b.getX();
+        board.tick();
+        assertEquals(xBefore, b.getX(), "Le ballon gele ne devrait pas bouger");
+    }
+
 }
