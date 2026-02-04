@@ -53,7 +53,80 @@ Un lien vers une image de l'UML doit être fourni (une photo d'un diagramme UML 
 ## Livrable 2
 ### Diagramme UML
 ![](UML/UML2.png)
+
 ### Atteinte des objectifs
+- ✅ Modélisation complète des ballons avec hiérarchie de classes
+- ✅ Deux modes de déplacement (suivi de chemin / direction)
+- ✅ Effets de statut (freeze, slow) fonctionnels
+- ✅ Système de vagues avec difficulté progressive
+- ✅ Tests unitaires pour toutes les classes principales
+
+### Difficultés rencontrées
+- Interpolation fluide du mouvement : calcul de la distance et normalisation du vecteur de déplacement pour un mouvement régulier
+- Gestion des deux modes : éviter la duplication de code tout en supportant des comportements différents
+- Génération de chemins valides : assurer que le chemin atteint toujours le bord droit sans boucle infinie
+### Choix de modélisation
+#### Architecture des Ballons
+- Nous avons opté pour une hiérarchie de classes avec héritage :
+- Balloon (classe abstraite) : contient toute la logique commune (position, vitesse, HP, effets de statut, déplacement)
+- RedBalloon, BlueBalloon, GreenBalloon : sous-classes concrètes avec des caractéristiques prédéfinies
+
+#### Système de déplacement (Mode 1 et Mode 2)
+- Pour supporter les deux types de plateaux du sujet, nous avons implémenté deux modes de déplacement dans la classe Balloon :
+- Mode 1 (move(List<Position> path)) : le ballon suit un chemin prédéfini avec interpolation fluide entre les positions. Utilise pathIndex pour suivre la progression.
+- Mode 2 (move()) : le ballon se déplace dans une direction cardinale (UP, DOWN, LEFT, RIGHT) sans chemin prédéfini.
+
+#### Effets de statut (Freeze et Slow)
+- Les ballons peuvent subir deux types d'effets :
+- Freeze : immobilise le ballon pendant N ticks (freezeTimer)
+- Slow : réduit la vitesse du ballon par un facteur (slowFactor) pendant N ticks
+
+#### Système de vagues (Wave et WaveManager)
+- Wave : représente une vague avec un nombre défini de chaque type de ballon
+- WaveManager : gère la progression des vagues avec difficulté croissante :
+- Vagues 1-3 : uniquement RedBalloon
+- Vagues 4-6 : introduction des BlueBalloon
+- Vagues 7+ : tous les types avec quantités croissantes
+### Commandes 
+#### Compilation
+- src
+```bash
+mkdir -p classes
+javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.java src/game/*.java src/util/*.java
+```
+
+- tests
+```bash
+mkdir -p test/classes
+javac -d test/classes -cp classes:junit-platform-console-standalone-1.10.0.jar -sourcepath test test/balloon/*.java test/board/*.java test/game/*.java test/util/*.java
+```
+
+#### Documentation
+```bash
+javadoc -d docs -sourcepath src -subpackages balloon:board:demo:game:util
+```
+
+#### Éxécution
+- tests
+```bash
+java -jar junit-platform-console-standalone-1.10.0.jar --class-path classes:test/classes --scan-class-path
+````
+
+- Création Jar Livrable2a
+```bash
+jar cfe livrable2a.jar demo.Livrable2a -C classes .
+```
+
+- Création Jar Livrable2b
+```bash
+jar cfe livrable2b.jar demo.Livrable2b -C classes .
+```
+
+- Éxécution des Jar
+```bash
+java -jar livrable2a.jar
+java -jar livrable2b.jar
+```
 
 ### Difficultés restant à résoudre
 
