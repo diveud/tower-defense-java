@@ -99,4 +99,13 @@ public class BoardMode2Test {
         assertFalse(board.hasBalloonsRemaining());
     }
 
+    @Test
+    void testBalloonEscapesUp() {
+        BlueBalloon b = new BlueBalloon(new Position(5, 0), Direction.UP);
+        board.addBalloon(b);
+
+        int escaped = board.tick();
+        assertEquals(1, escaped);
+        assertFalse(board.hasBalloonsRemaining());
+    }
 }
