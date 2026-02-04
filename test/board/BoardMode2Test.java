@@ -89,5 +89,14 @@ public class BoardMode2Test {
         assertFalse(board.hasBalloonsRemaining());
     }
 
+    @Test
+    void testBalloonEscapesDown() {
+        BlueBalloon b = new BlueBalloon(new Position(5, 9), Direction.DOWN);
+        board.addBalloon(b);
+
+        int escaped = board.tick();
+        assertEquals(1, escaped);
+        assertFalse(board.hasBalloonsRemaining());
+    }
 
 }
