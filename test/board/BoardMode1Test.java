@@ -47,5 +47,20 @@ class BoardMode1Test {
         boolean moved = balloon.getX() != xBefore || balloon.getY() != yBefore;
         assertTrue(moved, "Le ballon aurait du se deplacer apres un tick");
     }
+    @Test
+    void testTickDoesNotMoveFrozenBalloon() {
+        Position start = board.getPath().get(0);
+        BlueBalloon balloon = new BlueBalloon(start);
+        balloon.freeze(5);
+        board.addBalloon(balloon);
 
+        double xBefore = balloon.getX();
+        double yBefore = balloon.getY();
+
+        board.tick();
+
+        // Le Ballon ne bouge pas
+        assertEquals(xBefore, balloon.getX());
+        assertEquals(yBefore, balloon.getY());
+    }
 }
