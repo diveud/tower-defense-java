@@ -32,4 +32,15 @@ public class WaveTest {
         assertEquals(0, wave.getGreenBallonCount());
         assertEquals(0, wave.getTotalCount());
     }
+
+    @Test
+    void testWaveWithSingleType() {
+        // Cas où il n'y a que des ballons verts
+        Wave wave = new Wave(0, 0, 10);
+
+        assertEquals(0, wave.getRedBallonCount());
+        assertEquals(0, wave.getBlueBallonCount());
+        assertEquals(10, wave.getGreenBallonCount());
+        assertEquals(10, wave.getTotalCount());
+    }
 }
