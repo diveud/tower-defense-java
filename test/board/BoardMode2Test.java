@@ -164,4 +164,17 @@ public class BoardMode2Test {
         assertTrue(b3.getX() < 9);
     }
 
+    @Test
+    void testBalloonTraversesBoard() {
+        BlueBalloon b = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        board.addBalloon(b);
+
+        int totalEscaped = 0;
+        for (int i = 0; i < width * 2 && board.hasBalloonsRemaining(); i++) {
+            totalEscaped += board.tick();
+        }
+
+        assertEquals(1, totalEscaped);
+        assertFalse(board.hasBalloonsRemaining());
+    }
 }
