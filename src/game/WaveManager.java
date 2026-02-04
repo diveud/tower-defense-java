@@ -47,22 +47,22 @@ public class WaveManager {
      * @return the generated Wave
      */
     public Wave generateWave(int waveNumber) {
-        int level1Count = 0;
-        int level2Count = 0;
-        int level4Count = 0;
+        int redBalloonCount = 0;
+        int blueBalloonCount = 0;
+        int greenBalloonCount = 0;
 
         if (waveNumber <= 3) {
-            level1Count = waveNumber * 3;
+            redBalloonCount = waveNumber * 3;
         } else if (waveNumber <= 6) {
-            level1Count = waveNumber * 2;
-            level2Count = waveNumber - 3;
+            redBalloonCount = waveNumber * 2;
+            blueBalloonCount = waveNumber - 3;
         } else {
-            level1Count = waveNumber;
-            level2Count = (waveNumber - 3);
-            level4Count = (waveNumber - 6);
+            redBalloonCount = waveNumber;
+            blueBalloonCount = (waveNumber - 3);
+            greenBalloonCount = (waveNumber - 6);
         }
 
-        return new Wave(level1Count, level2Count, level4Count);
+        return new Wave(redBalloonCount, blueBalloonCount, greenBalloonCount);
     }
 
         /**
@@ -70,7 +70,7 @@ public class WaveManager {
      * @param level the balloon level (1, 2, or 4)
      * @return the created balloon
      */
-    private Balloon createBalloon(int level) {
+    public Balloon createBalloon(int level) {
 
         double defaultSpeed = 1.0;
 

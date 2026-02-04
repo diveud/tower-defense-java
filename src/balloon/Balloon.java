@@ -292,4 +292,7 @@ public abstract class Balloon {
         return slowTimer;
     }
 
+    public void setBaseSpeed(double baseSpeed) {
+        this.baseSpeed = baseSpeed;
+    }
 }
