@@ -124,4 +124,13 @@ public abstract class Board {
     public ArrayList<Balloon> getBalloons() {
         return balloons;
     }
+
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
 }

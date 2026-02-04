@@ -1,7 +1,14 @@
 package game;
 
 import balloon.Balloon;
+import balloon.BlueBalloon;
+import balloon.GreenBalloon;
+import balloon.RedBalloon;
 import board.Board;
+import board.BoardMode1;
+import util.Direction;
+import util.Position;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -59,4 +66,90 @@ public class WaveManager {
         return new Wave(level1Count, level2Count, level4Count);
     }
 
+        /**
+     * Create a balloon of the specified level at the appropriate spawn position
+     * @param level the balloon level (1, 2, or 4)
+     * @return the created balloon
+     */
+    private Balloon createBalloon(int level) {
+        if (board instanceof BoardMode1) {
+            BoardMode1 boardMode1 = (BoardMode1) board;
+            Position startPos = boardMode1.getPath().get(0);
+
+            switch (level) {
+                case 1:
+                    return new RedBalloon(startPos);
+                case 2:
+                    return new BlueBalloon(startPos);
+                case 4:
+                    return new GreenBalloon(startPos);
+                default:
+                    return new RedBalloon(startPos);
+            }
+        } else {
+            Position spawnPos = getRandomEdgePosition();
+            Direction direction = getDirectionForPosition(spawnPos);
+
+            switch (level) {
+                case 1:
+                    return new RedBalloon(spawnPos, direction);
+                case 2:
+                    return new BlueBalloon(spawnPos, direction);
+                case 4:
+                    return new GreenBalloon(spawnPos, direction);
+                default:
+                    return new RedBalloon(spawnPos, direction);
+            }
+        }
+    }
+
+    /**
+     * Get a random position on one of the board edges (Mode 2)
+     * @return a position on the edge of the board
+     */
+    private Position getRandomEdgePosition() {
+        int edge = random.nextInt(4);
+        int x, y;
+
+        switch (edge) {
+            case 0: // Left edge
+                x = 0;
+                y = random.nextInt(board.getHeight());
+                break;
+            case 1: // Right edge
+                x = board.getWidth() - 1;
+                y = random.nextInt(board.getHeight());
+                break;
+            case 2: // Top edge
+                x = random.nextInt(board.getWidth());
+                y = 0;
+                break;
+            case 3: // Bottom edge
+                x = random.nextInt(board.getWidth());
+                y = board.getHeight() - 1;
+                break;
+            default:
+                x = 0;
+                y = 0;
+        }
+
+        return new Position(x, y);
+    }
+
+    /**
+     * Get the direction a balloon should move based on its spawn position
+     * @param pos the spawn position
+     * @return the direction to move
+     */
+    private Direction getDirectionForPosition(Position pos) {
+        if (pos.getX() == 0) {
+            return Direction.RIGHT;
+        } else if (pos.getX() == board.getWidth() - 1) {
+            return Direction.LEFT;
+        } else if (pos.getY() == 0) {
+            return Direction.DOWN;
+        } else {
+            return Direction.UP;
+        }
+    }
 }
