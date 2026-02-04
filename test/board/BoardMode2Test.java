@@ -108,4 +108,15 @@ public class BoardMode2Test {
         assertEquals(1, escaped);
         assertFalse(board.hasBalloonsRemaining());
     }
+
+    @Test
+    void testBalloonDoesNotEscapeImmediatelyFromMiddle() {
+        BlueBalloon b = new BlueBalloon(new Position(5, 5), Direction.RIGHT);
+        board.addBalloon(b);
+
+        int escaped = board.tick();
+        assertEquals(0, escaped);
+        assertTrue(board.hasBalloonsRemaining());
+    }
+
 }
