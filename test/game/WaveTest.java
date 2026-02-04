@@ -16,4 +16,10 @@ public class WaveTest {
         assertEquals(3, wave.getBlueBallonCount(), "Le nombre de ballons bleus devrait être 3");
         assertEquals(2, wave.getGreenBallonCount(), "Le nombre de ballons verts devrait être 2");
     }
+
+    @Test
+    void testGetTotalCount() {
+        Wave wave = new Wave(5, 3, 2);
+        assertEquals(10, wave.getTotalCount(), "Le total devrait être la somme des trois types");
+    }
 }
