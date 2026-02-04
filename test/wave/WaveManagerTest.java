@@ -108,4 +108,21 @@ class WaveManagerTest {
         assertEquals(6, manager.getBalloonsToSpawnCount());
         assertTrue(manager.isSpawning());
     }
+
+    @Test
+    void testTickSpawnsBalloons() {
+        BoardMode1 board = new BoardMode1(10, 10);
+        WaveManager manager = new WaveManager(board);
+
+        Wave wave = new Wave(2, 0, 0);
+        manager.prepareWave(wave);
+
+        assertEquals(0, board.getBalloons().size());
+
+        manager.tick();
+        assertEquals(1, board.getBalloons().size());
+
+        manager.tick();    // SPAWN DELAY À (MODIFIÉ)
+        assertEquals(2, board.getBalloons().size());
+    }
 }
