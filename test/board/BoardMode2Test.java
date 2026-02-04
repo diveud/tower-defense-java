@@ -144,4 +144,24 @@ public class BoardMode2Test {
         assertTrue(b.getX() > xBefore, "Le ballon devrait bouger apres le degel");
     }
 
+    @Test
+    void testMultipleBalloonsMultipleDirections() {
+        BlueBalloon b1 = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        RedBalloon b2 = new RedBalloon(new Position(5, 0), Direction.DOWN);
+        GreenBalloon b3 = new GreenBalloon(new Position(9, 5), Direction.LEFT);
+
+        board.addBalloon(b1);
+        board.addBalloon(b2);
+        board.addBalloon(b3);
+
+        assertEquals(3, board.getBalloons().size());
+
+        board.tick();
+
+        // Tous les ballons se deplacent dans leur direction
+        assertTrue(b1.getX() > 0);
+        assertTrue(b2.getY() > 0);
+        assertTrue(b3.getX() < 9);
+    }
+
 }
