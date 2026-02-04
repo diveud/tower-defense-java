@@ -81,4 +81,24 @@ class BoardMode1Test {
         assertEquals(0, balloon.getFreezeTimer());
         assertFalse(balloon.isFrozen());
     }
+    @Test
+    void testBalloonEscapesAtEndOfPath() {
+        List<Position> path = board.getPath();
+        // Placer le ballon a l'avant derniere position du chemin
+        Position nearEnd = path.get(path.size() - 2);
+        BlueBalloon balloon = new BlueBalloon(nearEnd);
+        // On force le pathIndex pour qu'il soit presque a la fin
+        // On fait avancer le ballon le long du chemin jusqu'a l'avant-dernier point
+        board.addBalloon(balloon);
+
+        // Faire assez de ticks pour que le ballon atteigne la fin
+        int maxTicks = path.size() * 2;
+        int escaped = 0;
+        for (int i = 0; i < maxTicks && board.hasBalloonsRemaining(); i++) {
+            escaped += board.tick();
+        }
+
+        assertFalse(board.hasBalloonsRemaining());
+        assertTrue(escaped > 0, "Au moins un ballon devrait s'etre echappe");
+    }
 }
