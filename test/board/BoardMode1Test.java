@@ -63,4 +63,22 @@ class BoardMode1Test {
         assertEquals(xBefore, balloon.getX());
         assertEquals(yBefore, balloon.getY());
     }
+
+    @Test
+    void testTickDecrementsFreezeTimer() {
+        Position start = board.getPath().get(0);
+        BlueBalloon balloon = new BlueBalloon(start);
+        balloon.freeze(3);
+        board.addBalloon(balloon);
+
+        board.tick();
+        assertEquals(2, balloon.getFreezeTimer());
+
+        board.tick();
+        assertEquals(1, balloon.getFreezeTimer());
+
+        board.tick();
+        assertEquals(0, balloon.getFreezeTimer());
+        assertFalse(balloon.isFrozen());
+    }
 }
