@@ -21,7 +21,7 @@ public class BalloonTest {
     private List<Position> path;
 
     @BeforeEach
-    public void setUp() {
+    public void before() {
         startPos = new Position(0, 0);
         
         path = new ArrayList<>();
