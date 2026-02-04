@@ -197,4 +197,28 @@ public class WaveManager {
             ticksSinceLastSpawn = 0;
         }
     }
+
+       /**
+     * Check if there are still balloons waiting to be spawned
+     * @return true if spawning is in progress
+     */
+    public boolean isSpawning() {
+        return !balloonsToSpawn.isEmpty();
+    }
+
+    /**
+     * Get the current wave number
+     * @return the current wave number
+     */
+    public int getCurrentWaveNumber() {
+        return currentWaveNumber;
+    }
+
+    /**
+     * Get the number of balloons still waiting to spawn
+     * @return the count of balloons in the spawn queue
+     */
+    public int getBalloonsToSpawnCount() {
+        return balloonsToSpawn.size();
+    }
 }
