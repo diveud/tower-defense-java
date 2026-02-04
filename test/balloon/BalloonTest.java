@@ -6,9 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BalloonTest {
@@ -146,5 +143,134 @@ public class BalloonTest {
     @Test
     public void hasExitedBoardThrowsExceptionTest() {
         assertThrows(WrongModeException.class, () -> balloonMode1.hasExitedBoard(100, 100));
+    }
+
+
+    //Freeze test
+    @Test
+    public void freezeSetTimerTest() {
+        balloonMode1.freeze(10);
+        assertEquals(10, balloonMode1.getFreezeTimer());
+    }
+
+    @Test
+    public void isFrozenReturnsTrueTest() {
+        balloonMode1.freeze(5);
+        assertTrue(balloonMode1.isFrozen());
+    }
+
+    @Test
+    public void isFrozenReturnsFalseTest() {
+        assertFalse(balloonMode1.isFrozen());
+    }
+
+    @Test
+    public void decrementFreezeTimerTest() {
+        balloonMode1.freeze(3);
+        balloonMode1.decrementFreezeTimer();
+        assertEquals(2, balloonMode1.getFreezeTimer());
+    }
+
+
+
+    //Slow test
+    @Test
+    public void slowSetsTest() {
+        balloonMode1.slow(5, 0.5);
+        assertEquals(5, balloonMode1.getSlowTimer());
+    }
+
+    @Test
+    public void isSlowedReturnsTrueTest() {
+        balloonMode1.slow(3, 0.5);
+        assertTrue(balloonMode1.isSlowed());
+    }
+
+    @Test
+    public void isSlowedReturnsFalseTest() {
+        assertFalse(balloonMode1.isSlowed());
+    }
+
+    @Test
+    public void decrementSlowTimerTest() {
+        balloonMode1.slow(3, 0.5);
+        balloonMode1.decrementSlowTimer();
+        assertEquals(2, balloonMode1.getSlowTimer());
+    }
+
+    @Test
+    public void getEffectiveSpeedNotSlowedTest() {
+        assertEquals(1.0, balloonMode1.getEffectiveSpeed());
+    }
+
+    @Test
+    public void getEffectiveSpeedSlowedTest() {
+        balloonMode1.slow(5, 0.5);
+        assertEquals(0.5, balloonMode1.getEffectiveSpeed());
+    }
+
+
+
+    // hit test
+    @Test
+    public void takeDamageReducesHpTest() {
+        balloonMode1.takeDamage(1);
+        assertEquals(4, balloonMode1.getHp());
+    }
+
+    @Test
+    public void takeDamageReturnsTrueWhenDestroyedTest() {
+        assertTrue(balloonMode1.takeDamage(100));
+    }
+
+    @Test
+    public void takeDamageReturnsFalseWhenNotDestroyedTest() {
+        assertFalse(balloonMode1.takeDamage(1));
+    }
+
+
+
+    // getters test
+    @Test
+    public void getGridPositionReturnsCorrectPositionTest() {
+        Balloon balloon = new TestBalloon(new Position(5, 7), 100, 5.0);
+        Position gridPos = balloon.getGridPosition();
+        assertEquals(5, gridPos.getX());
+        assertEquals(7, gridPos.getY());
+    }
+
+    @Test
+    public void getXReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(new Position(5, 10), 100, 5.0);
+        assertEquals(5.0, balloon.getX());
+    }
+
+    @Test
+    public void getYReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(new Position(5, 10), 100, 5.0);
+        assertEquals(10.0, balloon.getY());
+    }
+
+    @Test
+    public void getHpReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(startPos, 100, 5.0);
+        assertEquals(100, balloon.getHp());
+    }
+
+    @Test
+    public void getBaseSpeedReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(startPos, 100, 7.5);
+        assertEquals(7.5, balloon.getBaseSpeed());
+    }
+
+    @Test
+    public void getPathIndexReturnsCorrectValueTest() {
+        assertEquals(0, balloonMode1.getPathIndex());
+    }
+
+    @Test
+    public void getDirectionReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(startPos, 100, 5, Direction.LEFT);
+        assertEquals(Direction.LEFT, balloon.getDirection());
     }
 }
