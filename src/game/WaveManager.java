@@ -6,12 +6,11 @@ import balloon.GreenBalloon;
 import balloon.RedBalloon;
 import board.Board;
 import board.BoardMode1;
-import util.Direction;
-import util.Position;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import util.Direction;
+import util.Position;
 
 /**
  * Manages wave generation and balloon spawning for the tower defense game.
@@ -151,5 +150,25 @@ public class WaveManager {
         } else {
             return Direction.UP;
         }
+    }
+
+        /**
+     * Prepare the list of balloons to spawn for the given wave
+     * @param wave the wave to prepare
+     */
+    public void prepareWave(Wave wave) {
+        balloonsToSpawn.clear();
+
+        for (int i = 0; i < wave.getRedBallonCount(); i++) {
+            balloonsToSpawn.add(createBalloon(1));
+        }
+        for (int i = 0; i < wave.getBlueBallonCount(); i++) {
+            balloonsToSpawn.add(createBalloon(2));
+        }
+        for (int i = 0; i < wave.getGreenBallonCount(); i++) {
+            balloonsToSpawn.add(createBalloon(4));
+        }
+
+        ticksSinceLastSpawn = spawnDelay;
     }
 }
