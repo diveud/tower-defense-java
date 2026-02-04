@@ -33,4 +33,12 @@ public class BoardMode2Test {
         assertEquals(1, board.getBalloons().size());
     }
 
+    @Test
+    void testTickMovesBalloonRight() {
+        BlueBalloon b = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        board.addBalloon(b);
+
+        board.tick();
+        assertTrue(b.getX() > 0, "Le ballon devrait se deplacer vers la droite");
+    }
 }
