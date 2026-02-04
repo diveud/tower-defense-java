@@ -130,4 +130,18 @@ public class BoardMode2Test {
         assertEquals(xBefore, b.getX(), "Le ballon gele ne devrait pas bouger");
     }
 
+    @Test
+    void testFrozenBalloonMovesAfterThaw() {
+        BlueBalloon b = new BlueBalloon(new Position(5, 5), Direction.RIGHT);
+        b.freeze(1);
+        board.addBalloon(b);
+
+        double xBefore = b.getX();
+        board.tick(); // gele, ne bouge pas, timer decremente a 0
+        assertEquals(xBefore, b.getX());
+
+        board.tick(); // plus gele, bouge
+        assertTrue(b.getX() > xBefore, "Le ballon devrait bouger apres le degel");
+    }
+
 }
