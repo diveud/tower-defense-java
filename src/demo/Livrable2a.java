@@ -1,14 +1,18 @@
 package demo;
 
+import balloon.Balloon;
+import balloon.RedBalloon;
 import board.BoardMode1;
+import util.Position;
+
+import java.util.Random;
 
 public class Livrable2a {
 
     public static void main(String[] args) {
-        // 1. Vérification des arguments
+
         if (args.length < 3) {
             System.out.println("Usage: java Livrable2a <largeur> <hauteur> <nbBallons>");
-            // Valeurs par défaut pour tester si pas d'arguments
             System.out.println("Utilisation des valeurs par défaut : 10 10 3");
             args = new String[]{"10", "10", "3"};
         }
@@ -17,8 +21,41 @@ public class Livrable2a {
         int height = Integer.parseInt(args[1]);
         int nbBalloons = Integer.parseInt(args[2]);
 
-        BoardMode1 board1 = new BoardMode1(width,height);
+        BoardMode1 board1 = new BoardMode1(width, height);
+        System.out.println("--- Plateau généré ---");
         board1.displayBoard();
+        System.out.println("----------------------");
 
+        Position startPos = board1.getPath().get(0);
+        Random random = new Random();
+
+        System.out.println("Création de " + nbBalloons + " ballons avec vitesses aléatoires...");
+        for (int i = 0; i < nbBalloons; i++) {
+            double randomSpeed = 0.5 + random.nextDouble();
+
+            Balloon b = new RedBalloon(startPos, randomSpeed);
+
+            board1.addBalloon(b);
+            System.out.println(" -> Ballon " + (i + 1) + " créé (Vitesse: " + String.format("%.2f", randomSpeed) + ")");
+        }
+
+        System.out.println("\n--- Début de la simulation ---");
+
+        int time = 0;
+
+        while (board1.hasBalloonsRemaining()) {
+            time++;
+
+            int escapedCount = board1.tick();
+
+            if (escapedCount > 0) {
+                for (int i = 0; i < escapedCount; i++) {
+                    System.out.println("Un ballon est sorti du chemin au temps t = " + time);
+                }
+            }
+        }
+
+        System.out.println("--- Tous les ballons ont fini leur parcours. Fin de la simulation. ---");
     }
+
 }
