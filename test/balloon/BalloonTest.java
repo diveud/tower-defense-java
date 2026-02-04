@@ -166,4 +166,11 @@ public class BalloonTest {
     public void isFrozenReturnsFalseTest() {
         assertFalse(balloonMode1.isFrozen());
     }
+
+    @Test
+    public void decrementFreezeTimerTest() {
+        balloonMode1.freeze(3);
+        balloonMode1.decrementFreezeTimer();
+        assertEquals(2, balloonMode1.getFreezeTimer());
+    }
 }
