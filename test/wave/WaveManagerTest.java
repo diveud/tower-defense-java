@@ -85,5 +85,19 @@ class WaveManagerTest {
         assertEquals(4, wave.getGreenBallonCount());
     }
 
+    @Test
+    void testStartNextWaveIncrementsWaveNumber() {
+        BoardMode1 board = new BoardMode1(10, 10);
+        WaveManager manager = new WaveManager(board);
+
+        manager.startNextWave();
+        assertEquals(1, manager.getCurrentWaveNumber());
+
+        manager.startNextWave();
+        assertEquals(2, manager.getCurrentWaveNumber());
+    }
+
+
+
 
 }
