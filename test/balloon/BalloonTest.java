@@ -64,6 +64,9 @@ public class BalloonTest {
         assertEquals(Direction.RIGHT, balloonMode2.getDirection());
     }
 
+
+
+    
     // Test des methodes move
     @Test
     public void moveThrowsExceptionMode2Test() {
@@ -96,4 +99,16 @@ public class BalloonTest {
         balloonMode1.move(path);
         assertTrue(balloonMode1.hasFinishedPath(4));
     }
+
+    @Test
+    public void hasFinishedPathReturnsFalseTest() throws WrongModeException {
+        assertFalse(balloonMode1.hasFinishedPath(4));
+    }
+
+    @Test
+    public void hasFinishedPathThrowsExceptionTest() {
+        assertThrows(WrongModeException.class, () -> balloonMode2.hasFinishedPath(4));
+    }
+
+
 }
