@@ -1,6 +1,14 @@
 package board;
 
+import balloon.BlueBalloon;
+import balloon.RedBalloon;
+import balloon.GreenBalloon;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import util.Direction;
+import util.Position;
+
 
 public class BoardMode2Test {
     private BoardMode2 board;
@@ -11,5 +19,10 @@ public class BoardMode2Test {
     void setUp() {
         board = new BoardMode2(width, height);
     }
-
+    @Test
+    void testBoardCreation() {
+        assertNotNull(board);
+        assertEquals(width, board.getWidth());
+        assertEquals(height, board.getHeight());
+    }
 }
