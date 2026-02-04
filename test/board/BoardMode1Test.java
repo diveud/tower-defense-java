@@ -1,9 +1,14 @@
 package board;
 
 import balloon.BlueBalloon;
+import balloon.RedBalloon;
+import balloon.GreenBalloon;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import util.Position;
+
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardMode1Test {
@@ -26,4 +31,21 @@ class BoardMode1Test {
         board.addBalloon(new BlueBalloon(start));
         assertTrue(board.hasBalloonsRemaining());
     }
+
+    @Test
+    void testTickMovesBalloons() {
+        Position start = board.getPath().get(0);
+        BlueBalloon balloon = new BlueBalloon(start);
+        board.addBalloon(balloon);
+
+        double xBefore = balloon.getX();
+        double yBefore = balloon.getY();
+
+        board.tick();
+
+        // Le ballon doit avoir bouger
+        boolean moved = balloon.getX() != xBefore || balloon.getY() != yBefore;
+        assertTrue(moved, "Le ballon aurait du se deplacer apres un tick");
+    }
+
 }
