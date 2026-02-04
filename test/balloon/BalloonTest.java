@@ -44,10 +44,10 @@ public class BalloonTest {
 
     @Test
     public void balloonIsCorrectAtCreationMode1Test() {
-        assertEquals(0.0, balloonMode1.getX(), 0.01);
-        assertEquals(0.0, balloonMode1.getY(), 0.01);
+        assertEquals(0.0, balloonMode1.getX());
+        assertEquals(0.0, balloonMode1.getY());
         assertEquals(5, balloonMode1.getHp());
-        assertEquals(1.0, balloonMode1.getBaseSpeed(), 0.01);
+        assertEquals(1.0, balloonMode1.getBaseSpeed());
         assertEquals(0, balloonMode1.getPathIndex());
         assertNull(balloonMode1.getDirection());
         assertEquals(0, balloonMode1.getFreezeTimer());
@@ -56,10 +56,10 @@ public class BalloonTest {
 
     @Test
     public void balloonIsCorrectAtCreationMode2Test() {
-        assertEquals(0.0, balloonMode2.getX(), 0.01);
-        assertEquals(0.0, balloonMode2.getY(), 0.01);
+        assertEquals(0.0, balloonMode2.getX());
+        assertEquals(0.0, balloonMode2.getY());
         assertEquals(5, balloonMode2.getHp());
-        assertEquals(2.0, balloonMode2.getBaseSpeed(), 0.01);
+        assertEquals(2.0, balloonMode2.getBaseSpeed());
         assertEquals(0, balloonMode2.getPathIndex());
         assertEquals(Direction.RIGHT, balloonMode2.getDirection());
     }
@@ -73,5 +73,19 @@ public class BalloonTest {
     @Test
     public void moveThrowsExceptionMode1Test() {
         assertThrows(WrongModeException.class, () -> balloonMode1.move());
+    }
+
+    @Test
+    public void moveMode1ChangePositionTest() throws WrongModeException {
+        assertEquals(0,0, balloonMode1.getX());
+        balloonMode1.move(path);
+        assertEquals(1,0, balloonMode1.getX());
+    }
+
+    @Test
+    public void moveMode2ChangePositionTest() throws WrongModeException {
+        assertEquals(0, balloonMode2.getX());
+        balloonMode2.move();
+        assertEquals(2, balloonMode2.getX());
     }
 }
