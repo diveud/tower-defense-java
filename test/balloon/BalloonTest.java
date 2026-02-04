@@ -147,4 +147,23 @@ public class BalloonTest {
     public void hasExitedBoardThrowsExceptionTest() {
         assertThrows(WrongModeException.class, () -> balloonMode1.hasExitedBoard(100, 100));
     }
+
+
+    //Test freeze 
+    @Test
+    public void freezeSetTimerTest() {
+        balloonMode1.freeze(10);
+        assertEquals(10, balloonMode1.getFreezeTimer());
+    }
+
+    @Test
+    public void isFrozenReturnsTrueTest() {
+        balloonMode1.freeze(5);
+        assertTrue(balloonMode1.isFrozen());
+    }
+
+    @Test
+    public void isFrozenReturnsFalseTest() {
+        assertFalse(balloonMode1.isFrozen());
+    }
 }
