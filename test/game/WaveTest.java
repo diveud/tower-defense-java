@@ -1,0 +1,19 @@
+package game;
+import util.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
+public class WaveTest {
+
+    @Test
+    void testWaveInitializationAndGetters() {
+        Wave wave = new Wave(5, 3, 2);
+
+        assertEquals(5, wave.getRedBallonCount(), "Le nombre de ballons rouges devrait être 5");
+        assertEquals(3, wave.getBlueBallonCount(), "Le nombre de ballons bleus devrait être 3");
+        assertEquals(2, wave.getGreenBallonCount(), "Le nombre de ballons verts devrait être 2");
+    }
+}
