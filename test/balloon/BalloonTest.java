@@ -53,4 +53,14 @@ public class BalloonTest {
         assertEquals(0, balloonMode1.getFreezeTimer());
         assertEquals(0, balloonMode1.getSlowTimer());
     }
+
+    @Test
+    public void balloonIsCorrectAtCreationMode2Test() {
+        assertEquals(0.0, balloonMode2.getX(), 0.01);
+        assertEquals(0.0, balloonMode2.getY(), 0.01);
+        assertEquals(5, balloonMode2.getHp());
+        assertEquals(2.0, balloonMode2.getBaseSpeed(), 0.01);
+        assertEquals(0, balloonMode2.getPathIndex());
+        assertEquals(Direction.RIGHT, balloonMode2.getDirection());
+    }
 }
