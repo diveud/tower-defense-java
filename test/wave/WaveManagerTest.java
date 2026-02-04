@@ -22,8 +22,8 @@ class WaveManagerTest {
 
         Wave wave = manager.generateWave(1);
 
-        assertEquals(3, wave.getBlueBallonCount());
-        assertEquals(0, wave.getRedBallonCount());
+        assertEquals(3, wave.getRedBallonCount());
+        assertEquals(0, wave.getBlueBallonCount());
         assertEquals(0, wave.getGreenBallonCount());
     }
 
@@ -34,8 +34,8 @@ class WaveManagerTest {
 
         Wave wave = manager.generateWave(3);
 
-        assertEquals(9, wave.getBlueBallonCount());
-        assertEquals(0, wave.getRedBallonCount());
+        assertEquals(9, wave.getRedBallonCount());
+        assertEquals(0, wave.getBlueBallonCount());
         assertEquals(0, wave.getGreenBallonCount());
     }
     @Test
@@ -45,8 +45,8 @@ class WaveManagerTest {
 
         Wave wave = manager.generateWave(4);
 
-        assertEquals(8, wave.getBlueBallonCount());
-        assertEquals(1, wave.getRedBallonCount());
+        assertEquals(8, wave.getRedBallonCount());
+        assertEquals(1, wave.getBlueBallonCount());
         assertEquals(0, wave.getGreenBallonCount());
     }
 }
