@@ -28,14 +28,14 @@ class BoardMode1Test {
     @Test
     void testHasBalloonsRemainingWithBalloons() {
         Position start = board.getPath().get(0);
-        board.addBalloon(new BlueBalloon(start));
+        board.addBalloon(new BlueBalloon(start,1.0));
         assertTrue(board.hasBalloonsRemaining());
     }
 
     @Test
     void testTickMovesBalloons() {
         Position start = board.getPath().get(0);
-        BlueBalloon balloon = new BlueBalloon(start);
+        BlueBalloon balloon = new BlueBalloon(start,1.0);
         board.addBalloon(balloon);
 
         double xBefore = balloon.getX();
@@ -50,7 +50,7 @@ class BoardMode1Test {
     @Test
     void testTickDoesNotMoveFrozenBalloon() {
         Position start = board.getPath().get(0);
-        BlueBalloon balloon = new BlueBalloon(start);
+        BlueBalloon balloon = new BlueBalloon(start, 1.0);
         balloon.freeze(5);
         board.addBalloon(balloon);
 
@@ -67,7 +67,7 @@ class BoardMode1Test {
     @Test
     void testTickDecrementsFreezeTimer() {
         Position start = board.getPath().get(0);
-        BlueBalloon balloon = new BlueBalloon(start);
+        BlueBalloon balloon = new BlueBalloon(start, 1.0);
         balloon.freeze(3);
         board.addBalloon(balloon);
 
@@ -86,7 +86,7 @@ class BoardMode1Test {
         List<Position> path = board.getPath();
         // Placer le ballon a l'avant derniere position du chemin
         Position nearEnd = path.get(path.size() - 2);
-        BlueBalloon balloon = new BlueBalloon(nearEnd);
+        BlueBalloon balloon = new BlueBalloon(nearEnd, 1.0);
         // On force le pathIndex pour qu'il soit presque a la fin
         // On fait avancer le ballon le long du chemin jusqu'a l'avant-dernier point
         board.addBalloon(balloon);
