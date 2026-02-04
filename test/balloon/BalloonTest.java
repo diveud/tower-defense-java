@@ -88,4 +88,12 @@ public class BalloonTest {
         balloonMode2.move();
         assertEquals(2, balloonMode2.getX());
     }
+
+    @Test
+    public void hasFinishedPathReturnsTrueTest() throws WrongModeException {
+        balloonMode1.move(path);
+        balloonMode1.move(path);
+        balloonMode1.move(path);
+        assertTrue(balloonMode1.hasFinishedPath(4));
+    }
 }
