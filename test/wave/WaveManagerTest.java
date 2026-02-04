@@ -38,4 +38,15 @@ class WaveManagerTest {
         assertEquals(0, wave.getRedBallonCount());
         assertEquals(0, wave.getGreenBallonCount());
     }
+    @Test
+    void testGenerateWave4IntroducesLevel2() {
+        BoardMode1 board = new BoardMode1(10, 10);
+        WaveManager manager = new WaveManager(board);
+
+        Wave wave = manager.generateWave(4);
+
+        assertEquals(8, wave.getBlueBallonCount());
+        assertEquals(1, wave.getRedBallonCount());
+        assertEquals(0, wave.getGreenBallonCount());
+    }
 }
