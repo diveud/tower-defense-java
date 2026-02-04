@@ -8,13 +8,12 @@ import util.Position;
 public class GreenBalloon extends Balloon{
 
     private static final int HP = 4;
-    private static final int SPEED = 1;
 
-    public GreenBalloon(Position position) {
-        super(position, HP, SPEED);
+    public GreenBalloon(Position position, double speed) {
+        super(position, HP, speed);
     }
 
-    public GreenBalloon(Position position, Direction direction) {
-        super(position, HP, SPEED, direction);
+    public GreenBalloon(Position position,double speed,  Direction direction) {
+        super(position, HP, speed, direction);
     }
 }

@@ -71,19 +71,22 @@ public class WaveManager {
      * @return the created balloon
      */
     private Balloon createBalloon(int level) {
+
+        double defaultSpeed = 1.0;
+
         if (board instanceof BoardMode1) {
             BoardMode1 boardMode1 = (BoardMode1) board;
             Position startPos = boardMode1.getPath().get(0);
 
             switch (level) {
                 case 1:
-                    return new RedBalloon(startPos);
+                    return new RedBalloon(startPos,defaultSpeed);
                 case 2:
-                    return new BlueBalloon(startPos);
+                    return new BlueBalloon(startPos, defaultSpeed);
                 case 4:
-                    return new GreenBalloon(startPos);
+                    return new GreenBalloon(startPos, defaultSpeed);
                 default:
-                    return new RedBalloon(startPos);
+                    return new RedBalloon(startPos, defaultSpeed);
             }
         } else {
             Position spawnPos = getRandomEdgePosition();
@@ -91,13 +94,13 @@ public class WaveManager {
 
             switch (level) {
                 case 1:
-                    return new RedBalloon(spawnPos, direction);
+                    return new RedBalloon(spawnPos, defaultSpeed, direction);
                 case 2:
-                    return new BlueBalloon(spawnPos, direction);
+                    return new BlueBalloon(spawnPos,defaultSpeed, direction);
                 case 4:
-                    return new GreenBalloon(spawnPos, direction);
+                    return new GreenBalloon(spawnPos,defaultSpeed, direction);
                 default:
-                    return new RedBalloon(spawnPos, direction);
+                    return new RedBalloon(spawnPos,defaultSpeed, direction);
             }
         }
     }

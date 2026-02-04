@@ -59,7 +59,7 @@ public abstract class Balloon {
      * @param speed , the speed of the balloon
      * @param direction , the direction of movement
      */
-    public Balloon(Position position, int hp, int speed, Direction direction) {
+    public Balloon(Position position, int hp, double speed, Direction direction) {
         this(position, hp, speed);
         this.direction = direction;
     }
