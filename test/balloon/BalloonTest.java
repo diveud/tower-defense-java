@@ -212,4 +212,22 @@ public class BalloonTest {
         assertEquals(0.5, balloonMode1.getEffectiveSpeed());
     }
 
+
+
+    // hit test
+    @Test
+    public void takeDamageReducesHpTest() {
+        balloonMode1.takeDamage(1);
+        assertEquals(4, balloonMode1.getHp());
+    }
+
+    @Test
+    public void takeDamageReturnsTrueWhenDestroyedTest() {
+        assertTrue(balloonMode1.takeDamage(100));
+    }
+
+    @Test
+    public void takeDamageReturnsFalseWhenNotDestroyedTest() {
+        assertFalse(balloonMode1.takeDamage(1));
+    }
 }
