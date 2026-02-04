@@ -149,7 +149,7 @@ public class BalloonTest {
     }
 
 
-    //Test freeze 
+    //Freeze test
     @Test
     public void freezeSetTimerTest() {
         balloonMode1.freeze(10);
@@ -173,4 +173,43 @@ public class BalloonTest {
         balloonMode1.decrementFreezeTimer();
         assertEquals(2, balloonMode1.getFreezeTimer());
     }
+
+
+
+    //Slow test
+    @Test
+    public void slowSetsTest() {
+        balloonMode1.slow(5, 0.5);
+        assertEquals(5, balloonMode1.getSlowTimer());
+    }
+
+    @Test
+    public void isSlowedReturnsTrueTest() {
+        balloonMode1.slow(3, 0.5);
+        assertTrue(balloonMode1.isSlowed());
+    }
+
+    @Test
+    public void isSlowedReturnsFalseTest() {
+        assertFalse(balloonMode1.isSlowed());
+    }
+
+    @Test
+    public void decrementSlowTimerTest() {
+        balloonMode1.slow(3, 0.5);
+        balloonMode1.decrementSlowTimer();
+        assertEquals(2, balloonMode1.getSlowTimer());
+    }
+
+    @Test
+    public void getEffectiveSpeedNotSlowedTest() {
+        assertEquals(1.0, balloonMode1.getEffectiveSpeed());
+    }
+
+    @Test
+    public void getEffectiveSpeedSlowedTest() {
+        balloonMode1.slow(5, 0.5);
+        assertEquals(0.5, balloonMode1.getEffectiveSpeed());
+    }
+
 }
