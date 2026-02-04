@@ -60,4 +60,13 @@ public class BoardMode2Test {
         assertTrue(b.getY() > 0, "Le ballon devrait se deplacer vers le bas");
     }
 
+    @Test
+    void testTickMovesBalloonUp() {
+        BlueBalloon b = new BlueBalloon(new Position(5, 9), Direction.UP);
+        board.addBalloon(b);
+
+        board.tick();
+        assertTrue(b.getY() < 9, "Le ballon devrait se deplacer vers le haut");
+    }
+
 }
