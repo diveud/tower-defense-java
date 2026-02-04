@@ -142,6 +142,18 @@ class WaveManagerTest {
         assertFalse(manager.isSpawning());
     }
 
+    @Test
+    void testMode2SpawnsBalloons() {
+        BoardMode2 board = new BoardMode2(10, 10);
+        WaveManager manager = new WaveManager(board);
 
+        manager.startNextWave();
+
+        while (manager.isSpawning()) {
+            manager.tick();
+        }
+
+        assertEquals(3, board.getBalloons().size());
+    }
 
 }
