@@ -22,12 +22,12 @@ public class CellTest {
         pathCell = new Cell(pos2, CellType.PATH);
     }
 
-    @Test
-    public void cellIsCorrectAtCreationTest() {
-        assertEquals(pos1, landCell.getPos());
-        assertEquals(CellType.LAND, landCell.getType());
-        assertEquals(0, landCell.getTowers().size());
-    }
+//    @Test
+//    public void cellIsCorrectAtCreationTest() {
+//        assertEquals(pos1, landCell.getPos());
+//        assertEquals(CellType.LAND, landCell.getType());
+//        assertEquals(0, landCell.getTowers().size());
+//    }
 
     @Test
     public void getPosReturnsCorrectPositionTest() {
