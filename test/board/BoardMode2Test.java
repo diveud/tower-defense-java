@@ -25,4 +25,12 @@ public class BoardMode2Test {
         assertEquals(width, board.getWidth());
         assertEquals(height, board.getHeight());
     }
+
+    @Test
+    void testAddBalloonWithDirection() {
+        BlueBalloon b = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        board.addBalloon(b);
+        assertEquals(1, board.getBalloons().size());
+    }
+
 }
