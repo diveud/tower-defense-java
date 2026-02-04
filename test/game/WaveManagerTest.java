@@ -1,8 +1,6 @@
-package wave;
+package game;
 import board.BoardMode1;
 import board.BoardMode2;
-import game.Wave;
-import game.WaveManager;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
