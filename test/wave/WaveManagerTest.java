@@ -156,4 +156,14 @@ class WaveManagerTest {
         assertEquals(3, board.getBalloons().size());
     }
 
+    @Test
+    void testMode2BalloonsHaveDirections() {
+        BoardMode2 board = new BoardMode2(10, 10);
+        WaveManager manager = new WaveManager(board);
+
+        manager.startNextWave();
+        manager.tick();
+
+        assertNotNull(board.getBalloons().get(0).getDirection());
+    }
 }
