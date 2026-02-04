@@ -66,7 +66,7 @@ public class BalloonTest {
 
 
 
-    
+
     // Test des methodes move
     @Test
     public void moveThrowsExceptionMode2Test() {
@@ -111,4 +111,40 @@ public class BalloonTest {
     }
 
 
+
+    //Test de sortie ballon
+    @Test
+    public void hasExitedBoardRightReturnsTrueTest() throws WrongModeException {
+        Balloon balloon = new TestBalloon(new Position(100, 0), 1, 1, Direction.RIGHT);
+        assertTrue(balloon.hasExitedBoard(100, 100));
+    }
+
+    @Test
+    public void hasExitedBoardLeftReturnsTrueTest() throws WrongModeException {
+        Balloon balloon = new TestBalloon(new Position(-1, 0), 1, 1, Direction.LEFT);
+        assertTrue(balloon.hasExitedBoard(100, 100));
+    }
+
+    @Test
+    public void hasExitedBoardDownReturnsTrueTest() throws WrongModeException {
+        Balloon balloon = new TestBalloon(new Position(0, 100), 1, 1, Direction.DOWN);
+        assertTrue(balloon.hasExitedBoard(100, 100));
+    }
+
+    @Test
+    public void hasExitedBoardUpReturnsTrueTest() throws WrongModeException {
+        Balloon balloon = new TestBalloon(new Position(0, -1), 1, 1, Direction.UP);
+        assertTrue(balloon.hasExitedBoard(100, 100));
+    }
+
+    @Test
+    public void hasExitedBoardReturnsFalseTest() throws WrongModeException {
+        Balloon balloon = new TestBalloon(new Position(5, 5), 1, 1, Direction.RIGHT);
+        assertFalse(balloon.hasExitedBoard(10, 10));
+    }
+
+    @Test
+    public void hasExitedBoardThrowsExceptionTest() {
+        assertThrows(WrongModeException.class, () -> balloonMode1.hasExitedBoard(100, 100));
+    }
 }
