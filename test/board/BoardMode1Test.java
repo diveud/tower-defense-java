@@ -101,4 +101,11 @@ class BoardMode1Test {
         assertFalse(board.hasBalloonsRemaining());
         assertTrue(escaped > 0, "Au moins un ballon devrait s'etre echappe");
     }
+
+    @Test
+    void testTickReturnsZeroWhenNoBalloonEscapes() {
+        Position start = board.getPath().get(0);
+        int escaped = board.tick();
+        assertEquals(0,escaped);
+    }
 }
