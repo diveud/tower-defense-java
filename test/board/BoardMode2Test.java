@@ -69,4 +69,15 @@ public class BoardMode2Test {
         assertTrue(b.getY() < 9, "Le ballon devrait se deplacer vers le haut");
     }
 
+    @Test
+    void testBalloonEscapesRight() {
+        BlueBalloon b = new BlueBalloon(new Position(9, 5), Direction.RIGHT);
+        board.addBalloon(b);
+
+        int escaped = board.tick();
+        assertEquals(1, escaped);
+        assertFalse(board.hasBalloonsRemaining());
+    }
+
+
 }
