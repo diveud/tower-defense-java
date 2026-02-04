@@ -31,4 +31,32 @@ public class WaveManager {
         this.spawnDelay = 5;
         this.ticksSinceLastSpawn = 0;
     }
+
+     /**
+     * Generate a wave based on the wave number with progressive difficulty
+     * - Waves 1-3: only BalloonLevel1 (quantity = wave * 3)
+     * - Waves 4-6: BalloonLevel1 + BalloonLevel2 introduced
+     * - Waves 7+: all types, increasing quantity
+     * @param waveNumber the wave number (1-based)
+     * @return the generated Wave
+     */
+    public Wave generateWave(int waveNumber) {
+        int level1Count = 0;
+        int level2Count = 0;
+        int level4Count = 0;
+
+        if (waveNumber <= 3) {
+            level1Count = waveNumber * 3;
+        } else if (waveNumber <= 6) {
+            level1Count = waveNumber * 2;
+            level2Count = waveNumber - 3;
+        } else {
+            level1Count = waveNumber;
+            level2Count = (waveNumber - 3);
+            level4Count = (waveNumber - 6);
+        }
+
+        return new Wave(level1Count, level2Count, level4Count);
+    }
+
 }
