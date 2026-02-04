@@ -97,7 +97,15 @@ class WaveManagerTest {
         assertEquals(2, manager.getCurrentWaveNumber());
     }
 
+    @Test
+    void testPrepareWaveCreatesBalloonsToSpawn() {
+        BoardMode1 board = new BoardMode1(10, 10);
+        WaveManager manager = new WaveManager(board);
 
+        Wave wave = new Wave(3, 2, 1);
+        manager.prepareWave(wave);
 
-
+        assertEquals(6, manager.getBalloonsToSpawnCount());
+        assertTrue(manager.isSpawning());
+    }
 }
