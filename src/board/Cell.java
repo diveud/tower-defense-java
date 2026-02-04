@@ -1,13 +1,11 @@
 package board;
 
-import java.util.ArrayList;
-
 import util.CellType;
 import util.Position;
 
 public class Cell {
     // Cell's actual emplacement
-    private Position pos;
+    private final Position pos;
     // Type of this Cell, can be PATH or LAND
     private CellType type;
     // List of Towers that are present in this Cell
@@ -90,6 +88,7 @@ public class Cell {
      * @param o , the other
      * @return true if o is a cell with the same position and the same type
      */
+    @Override
     public boolean equals(Object o) {
         if (!(o instanceof Cell)) {
             return false;
@@ -97,6 +96,12 @@ public class Cell {
         Cell obj = (Cell) o;
         return this.pos.equals(obj.pos) && this.type == obj.type;
     }
+
+    @Override
+    public int hashCode() {
+        return pos.hashCode() + type.hashCode();
+    }
+
 
     /**
      * Print a graphic visualisation of this Cell
