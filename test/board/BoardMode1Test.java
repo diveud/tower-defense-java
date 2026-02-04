@@ -108,4 +108,37 @@ class BoardMode1Test {
         int escaped = board.tick();
         assertEquals(0,escaped);
     }
+
+    @Test
+    void testMultipleBalloonsTick() {
+        Position start = board.getPath().get(0);
+        BlueBalloon b1 = new BlueBalloon(start);
+        RedBalloon b2 = new RedBalloon(start);
+        GreenBalloon b4 = new GreenBalloon(start);
+
+        board.addBalloon(b1);
+        board.addBalloon(b2);
+        board.addBalloon(b4);
+
+        assertEquals(3, board.getBalloons().size());
+
+        board.tick();
+        board.tick();
+        board.tick();
+        board.tick();
+
+        // Tous les ballons doivent encore etre presents (pas encore arrives a la fin)
+        assertEquals(3, board.getBalloons().size());
+    }
+
+    @Test
+    void testRemoveBalloon() {
+        Position start = board.getPath().get(0);
+        BlueBalloon b = new BlueBalloon(start);
+        board.addBalloon(b);
+        assertEquals(1, board.getBalloons().size());
+
+        board.removeBalloon(b);
+        assertEquals(0, board.getBalloons().size());
+    }
 }
