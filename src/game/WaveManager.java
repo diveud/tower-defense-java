@@ -34,7 +34,7 @@ public class WaveManager {
         this.currentWaveNumber = 0;
         this.random = new Random();
         this.balloonsToSpawn = new ArrayList<>();
-        this.spawnDelay = 1;
+        this.spawnDelay = 2;
         this.ticksSinceLastSpawn = 0;
     }
 

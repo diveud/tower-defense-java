@@ -122,7 +122,10 @@ class WaveManagerTest {
         manager.tick();
         assertEquals(1, board.getBalloons().size());
 
-        manager.tick();    // SPAWN DELAY À (MODIFIÉ)
+        manager.tick();
+        manager.tick();    // SPAWN DELAY À (MODIFIÉ À 2)
         assertEquals(2, board.getBalloons().size());
     }
+
+
 }
