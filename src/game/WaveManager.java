@@ -171,4 +171,30 @@ public class WaveManager {
 
         ticksSinceLastSpawn = spawnDelay;
     }
+
+    /**
+     * Start the next wave by incrementing the wave number and preparing balloons
+     */
+    public void startNextWave() {
+        currentWaveNumber++;
+        Wave wave = generateWave(currentWaveNumber);
+        prepareWave(wave);
+    }
+
+    /**
+     * Process a game tick, spawning a balloon if the delay has elapsed
+     */
+    public void tick() {
+        if (balloonsToSpawn.isEmpty()) {
+            return;
+        }
+
+        ticksSinceLastSpawn++;
+
+        if (ticksSinceLastSpawn >= spawnDelay) {
+            Balloon balloon = balloonsToSpawn.remove(0);
+            board.addBalloon(balloon);
+            ticksSinceLastSpawn = 0;
+        }
+    }
 }
