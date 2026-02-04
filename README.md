@@ -98,7 +98,7 @@ javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.
 - tests
 ```bash
 mkdir -p test/classes
-javac -d test/classes -cp classes:junit-platform-console-standalone-1.10.0.jar -sourcepath test test/balloon/*.java test/board/*.java test/game/*.java test/util/*.java
+javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/game/*.java test/util/*.java
 ```
 
 #### Documentation
@@ -109,7 +109,7 @@ javadoc -d docs -sourcepath src -subpackages balloon:board:demo:game:util
 #### Éxécution
 - tests
 ```bash
-java -jar junit-platform-console-standalone-1.10.0.jar --class-path classes:test/classes --scan-class-path
+java -jar junit-console.jar --class-path classes:test/classes --scan-class-path
 ````
 
 - Création Jar Livrable2a
