@@ -230,4 +230,50 @@ public class BalloonTest {
     public void takeDamageReturnsFalseWhenNotDestroyedTest() {
         assertFalse(balloonMode1.takeDamage(1));
     }
+
+
+
+    // getters test
+    @Test
+    public void getGridPositionReturnsCorrectPositionTest() {
+        Balloon balloon = new TestBalloon(new Position(5, 7), 100, 5.0);
+        Position gridPos = balloon.getGridPosition();
+        assertEquals(5, gridPos.getX());
+        assertEquals(7, gridPos.getY());
+    }
+
+    @Test
+    public void getXReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(new Position(5, 10), 100, 5.0);
+        assertEquals(5.0, balloon.getX());
+    }
+
+    @Test
+    public void getYReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(new Position(5, 10), 100, 5.0);
+        assertEquals(10.0, balloon.getY());
+    }
+
+    @Test
+    public void getHpReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(startPos, 100, 5.0);
+        assertEquals(100, balloon.getHp());
+    }
+
+    @Test
+    public void getBaseSpeedReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(startPos, 100, 7.5);
+        assertEquals(7.5, balloon.getBaseSpeed());
+    }
+
+    @Test
+    public void getPathIndexReturnsCorrectValueTest() {
+        assertEquals(0, balloonMode1.getPathIndex());
+    }
+
+    @Test
+    public void getDirectionReturnsCorrectValueTest() {
+        Balloon balloon = new TestBalloon(startPos, 100, 5, Direction.LEFT);
+        assertEquals(Direction.LEFT, balloon.getDirection());
+    }
 }
