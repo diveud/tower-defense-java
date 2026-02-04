@@ -49,4 +49,41 @@ class WaveManagerTest {
         assertEquals(1, wave.getBlueBallonCount());
         assertEquals(0, wave.getGreenBallonCount());
     }
+
+    @Test
+    void testGenerateWave6() {
+        BoardMode1 board = new BoardMode1(10, 10);
+        WaveManager manager = new WaveManager(board);
+
+        Wave wave = manager.generateWave(6);
+
+        assertEquals(12, wave.getRedBallonCount());
+        assertEquals(3, wave.getBlueBallonCount());
+        assertEquals(0, wave.getGreenBallonCount());
+    }
+    @Test
+    void testGenerateWave7IntroducesLevel4() {
+        BoardMode1 board = new BoardMode1(10, 10);
+        WaveManager manager = new WaveManager(board);
+
+        Wave wave = manager.generateWave(7);
+
+        assertEquals(7, wave.getRedBallonCount());
+        assertEquals(4, wave.getBlueBallonCount());
+        assertEquals(1, wave.getGreenBallonCount());
+    }
+
+    @Test
+    void testGenerateWave10() {
+        BoardMode1 board = new BoardMode1(10, 10);
+        WaveManager manager = new WaveManager(board);
+
+        Wave wave = manager.generateWave(10);
+
+        assertEquals(10, wave.getRedBallonCount());
+        assertEquals(7, wave.getBlueBallonCount());
+        assertEquals(4, wave.getGreenBallonCount());
+    }
+
+
 }
