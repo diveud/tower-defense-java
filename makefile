@@ -4,16 +4,16 @@ all: doc test clean
 compile:
 	@echo "Compilation en cours"
 	@mkdir -p classes
-	javac -sourcepath src src/board/*.java src/util/*.java -d classes
+	javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.java src/game/*.java src/util/*.java
 
 compile-tests: compile
 	@echo "Compilation des tests en cours"
 	@mkdir -p test/classes
-	javac -classpath junit-console.jar:classes test/board/*.java test/util/*.java -d test/classes
+	javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/game/*.java test/util/*.java
 
 doc:
 	@echo "Génération de la doc"
-	javadoc -sourcepath src -subpackages board:util -d docs
+	javadoc -d docs -sourcepath src -subpackages balloon:board:demo:game:util
 
 test: compile-tests
 	java -jar junit-console.jar -classpath test/classes:classes -scan-classpath
