@@ -75,8 +75,8 @@ class BoardTest {
     void testPathStartAndEndEdges() {
         List<Position> path = board.getPath();
 
-        Position start = path.getFirst();
-        Position end = path.getLast();
+        Position start = path.get(0);
+        Position end = path.get(path.size()-1);
 
         assertEquals(0, start.getX());
         assertEquals(width - 1, end.getX());
