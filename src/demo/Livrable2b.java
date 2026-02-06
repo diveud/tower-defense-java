@@ -31,7 +31,7 @@ public class Livrable2b {
 
         System.out.println("Création de " + nbChemin + " ballons avec vitesses aléatoires...");
         for (int i = 0; i < nbChemin; i++) {
-            double randomSpeed = 0.5 + random.nextDouble(3);
+            double randomSpeed = 0.5 + random.nextDouble();
 
             Balloon b = manager.createBalloon(1);
             b.setBaseSpeed(randomSpeed);
