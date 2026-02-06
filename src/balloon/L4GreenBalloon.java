@@ -5,24 +5,24 @@ import util.Position;
 /**
  * A Classe for Level 3 Balloon ( hp = 4)
  */
-public class GreenBalloon extends Balloon{
+public class L4GreenBalloon extends Balloon{
 
     private static final int HP = 4;
     private static final int SPEED = 1;
 
-    public GreenBalloon(Position position, double speed) {
+    public L4GreenBalloon(Position position, double speed) {
         super(position, HP, speed);
     }
 
-    public GreenBalloon(Position position,double speed,  Direction direction) {
+    public L4GreenBalloon(Position position,double speed,  Direction direction) {
         super(position, HP, speed, direction);
     }
 
-    public GreenBalloon(Position position) {
+    public L4GreenBalloon(Position position) {
         super(position, HP, SPEED);
     }
 
-    public GreenBalloon(Position position,  Direction direction) {
+    public L4GreenBalloon(Position position,  Direction direction) {
         super(position, HP, SPEED, direction);
     }
 }

@@ -1,8 +1,8 @@
 package board;
 
-import balloon.BlueBalloon;
-import balloon.RedBalloon;
-import balloon.GreenBalloon;
+import balloon.L2BlueBalloon;
+import balloon.L1RedBalloon;
+import balloon.L4GreenBalloon;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -28,14 +28,14 @@ public class BoardLinearTest {
 
     @Test
     void testAddBalloonWithDirection() {
-        BlueBalloon b = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(0, 5), Direction.RIGHT);
         board.addBalloon(b);
         assertEquals(1, board.getBalloons().size());
     }
 
     @Test
     void testTickMovesBalloonRight() {
-        BlueBalloon b = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(0, 5), Direction.RIGHT);
         board.addBalloon(b);
 
         board.tick();
@@ -44,7 +44,7 @@ public class BoardLinearTest {
 
     @Test
     void testTickMovesBalloonLeft() {
-        BlueBalloon b = new BlueBalloon(new Position(9, 5), Direction.LEFT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(9, 5), Direction.LEFT);
         board.addBalloon(b);
 
         board.tick();
@@ -53,7 +53,7 @@ public class BoardLinearTest {
 
     @Test
     void testTickMovesBalloonDown() {
-        BlueBalloon b = new BlueBalloon(new Position(5, 0), Direction.DOWN);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(5, 0), Direction.DOWN);
         board.addBalloon(b);
 
         board.tick();
@@ -62,7 +62,7 @@ public class BoardLinearTest {
 
     @Test
     void testTickMovesBalloonUp() {
-        BlueBalloon b = new BlueBalloon(new Position(5, 9), Direction.UP);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(5, 9), Direction.UP);
         board.addBalloon(b);
 
         board.tick();
@@ -71,7 +71,7 @@ public class BoardLinearTest {
 
     @Test
     void testBalloonEscapesRight() {
-        BlueBalloon b = new BlueBalloon(new Position(9, 5), Direction.RIGHT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(9, 5), Direction.RIGHT);
         board.addBalloon(b);
 
         int escaped = board.tick();
@@ -81,7 +81,7 @@ public class BoardLinearTest {
 
     @Test
     void testBalloonEscapesLeft() {
-        BlueBalloon b = new BlueBalloon(new Position(0, 5), Direction.LEFT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(0, 5), Direction.LEFT);
         board.addBalloon(b);
 
         int escaped = board.tick();
@@ -91,7 +91,7 @@ public class BoardLinearTest {
 
     @Test
     void testBalloonEscapesDown() {
-        BlueBalloon b = new BlueBalloon(new Position(5, 9), Direction.DOWN);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(5, 9), Direction.DOWN);
         board.addBalloon(b);
 
         int escaped = board.tick();
@@ -101,7 +101,7 @@ public class BoardLinearTest {
 
     @Test
     void testBalloonEscapesUp() {
-        BlueBalloon b = new BlueBalloon(new Position(5, 0), Direction.UP);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(5, 0), Direction.UP);
         board.addBalloon(b);
 
         int escaped = board.tick();
@@ -111,7 +111,7 @@ public class BoardLinearTest {
 
     @Test
     void testBalloonDoesNotEscapeImmediatelyFromMiddle() {
-        BlueBalloon b = new BlueBalloon(new Position(5, 5), Direction.RIGHT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(5, 5), Direction.RIGHT);
         board.addBalloon(b);
 
         int escaped = board.tick();
@@ -121,7 +121,7 @@ public class BoardLinearTest {
 
     @Test
     void testFrozenBalloonDoesNotMove() {
-        BlueBalloon b = new BlueBalloon(new Position(5, 5), Direction.RIGHT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(5, 5), Direction.RIGHT);
         b.freeze(3);
         board.addBalloon(b);
 
@@ -132,7 +132,7 @@ public class BoardLinearTest {
 
     @Test
     void testFrozenBalloonMovesAfterThaw() {
-        BlueBalloon b = new BlueBalloon(new Position(5, 5), Direction.RIGHT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(5, 5), Direction.RIGHT);
         b.freeze(1);
         board.addBalloon(b);
 
@@ -146,9 +146,9 @@ public class BoardLinearTest {
 
     @Test
     void testMultipleBalloonsMultipleDirections() {
-        BlueBalloon b1 = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
-        RedBalloon b2 = new RedBalloon(new Position(5, 0), Direction.DOWN);
-        GreenBalloon b3 = new GreenBalloon(new Position(9, 5), Direction.LEFT);
+        L2BlueBalloon b1 = new L2BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        L1RedBalloon b2 = new L1RedBalloon(new Position(5, 0), Direction.DOWN);
+        L4GreenBalloon b3 = new L4GreenBalloon(new Position(9, 5), Direction.LEFT);
 
         board.addBalloon(b1);
         board.addBalloon(b2);
@@ -166,7 +166,7 @@ public class BoardLinearTest {
 
     @Test
     void testBalloonTraversesBoard() {
-        BlueBalloon b = new BlueBalloon(new Position(0, 5), Direction.RIGHT);
+        L2BlueBalloon b = new L2BlueBalloon(new Position(0, 5), Direction.RIGHT);
         board.addBalloon(b);
 
         int totalEscaped = 0;

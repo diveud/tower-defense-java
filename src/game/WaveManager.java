@@ -1,9 +1,9 @@
 package game;
 
 import balloon.Balloon;
-import balloon.BlueBalloon;
-import balloon.GreenBalloon;
-import balloon.RedBalloon;
+import balloon.L2BlueBalloon;
+import balloon.L4GreenBalloon;
+import balloon.L1RedBalloon;
 import board.Board;
 import board.BoardRandom;
 import java.util.ArrayList;
@@ -80,13 +80,13 @@ public class WaveManager {
 
             switch (level) {
                 case 1:
-                    return new RedBalloon(startPos,defaultSpeed);
+                    return new L1RedBalloon(startPos,defaultSpeed);
                 case 2:
-                    return new BlueBalloon(startPos, defaultSpeed);
+                    return new L2BlueBalloon(startPos, defaultSpeed);
                 case 4:
-                    return new GreenBalloon(startPos, defaultSpeed);
+                    return new L4GreenBalloon(startPos, defaultSpeed);
                 default:
-                    return new RedBalloon(startPos, defaultSpeed);
+                    return new L1RedBalloon(startPos, defaultSpeed);
             }
         } else {
             Position spawnPos = getRandomEdgePosition();
@@ -94,13 +94,13 @@ public class WaveManager {
 
             switch (level) {
                 case 1:
-                    return new RedBalloon(spawnPos, defaultSpeed, direction);
+                    return new L1RedBalloon(spawnPos, defaultSpeed, direction);
                 case 2:
-                    return new BlueBalloon(spawnPos,defaultSpeed, direction);
+                    return new L2BlueBalloon(spawnPos,defaultSpeed, direction);
                 case 4:
-                    return new GreenBalloon(spawnPos,defaultSpeed, direction);
+                    return new L4GreenBalloon(spawnPos,defaultSpeed, direction);
                 default:
-                    return new RedBalloon(spawnPos,defaultSpeed, direction);
+                    return new L1RedBalloon(spawnPos,defaultSpeed, direction);
             }
         }
     }

@@ -1,7 +1,7 @@
 package demo;
 
 import balloon.Balloon;
-import balloon.RedBalloon;
+import balloon.L1RedBalloon;
 import board.BoardRandom;
 import util.Position;
 
@@ -33,7 +33,7 @@ public class Livrable2a {
         for (int i = 0; i < nbBalloons; i++) {
             double randomSpeed = 0.5 + random.nextDouble();
 
-            Balloon b = new RedBalloon(startPos, randomSpeed);
+            Balloon b = new L1RedBalloon(startPos, randomSpeed);
 
             board1.addBalloon(b);
             System.out.println(" -> Ballon " + (i + 1) + " créé (Vitesse: " + String.format("%.2f", randomSpeed) + ")");

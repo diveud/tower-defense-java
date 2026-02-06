@@ -1,7 +1,7 @@
 package demo;
 
 import balloon.Balloon;
-import balloon.RedBalloon;
+import balloon.L1RedBalloon;
 import board.BoardRandom;
 import board.BoardLinear;
 import game.Wave;

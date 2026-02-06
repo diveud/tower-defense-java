@@ -1,8 +1,8 @@
 package board;
 
-import balloon.BlueBalloon;
-import balloon.RedBalloon;
-import balloon.GreenBalloon;
+import balloon.L2BlueBalloon;
+import balloon.L1RedBalloon;
+import balloon.L4GreenBalloon;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import util.Position;
@@ -28,14 +28,14 @@ class BoardRandomTest {
     @Test
     void testHasBalloonsRemainingWithBalloons() {
         Position start = board.getPath().get(0);
-        board.addBalloon(new BlueBalloon(start,1.0));
+        board.addBalloon(new L2BlueBalloon(start,1.0));
         assertTrue(board.hasBalloonsRemaining());
     }
 
     @Test
     void testTickMovesBalloons() {
         Position start = board.getPath().get(0);
-        BlueBalloon balloon = new BlueBalloon(start,1.0);
+        L2BlueBalloon balloon = new L2BlueBalloon(start,1.0);
         board.addBalloon(balloon);
 
         double xBefore = balloon.getX();
@@ -50,7 +50,7 @@ class BoardRandomTest {
     @Test
     void testTickDoesNotMoveFrozenBalloon() {
         Position start = board.getPath().get(0);
-        BlueBalloon balloon = new BlueBalloon(start, 1.0);
+        L2BlueBalloon balloon = new L2BlueBalloon(start, 1.0);
         balloon.freeze(5);
         board.addBalloon(balloon);
 
@@ -67,7 +67,7 @@ class BoardRandomTest {
     @Test
     void testTickDecrementsFreezeTimer() {
         Position start = board.getPath().get(0);
-        BlueBalloon balloon = new BlueBalloon(start, 1.0);
+        L2BlueBalloon balloon = new L2BlueBalloon(start, 1.0);
         balloon.freeze(3);
         board.addBalloon(balloon);
 
@@ -86,7 +86,7 @@ class BoardRandomTest {
         List<Position> path = board.getPath();
         // Placer le ballon a l'avant derniere position du chemin
         Position nearEnd = path.get(path.size() - 2);
-        BlueBalloon balloon = new BlueBalloon(nearEnd, 1.0);
+        L2BlueBalloon balloon = new L2BlueBalloon(nearEnd, 1.0);
         // On force le pathIndex pour qu'il soit presque a la fin
         // On fait avancer le ballon le long du chemin jusqu'a l'avant-dernier point
         board.addBalloon(balloon);
@@ -112,9 +112,9 @@ class BoardRandomTest {
     @Test
     void testMultipleBalloonsTick() {
         Position start = board.getPath().get(0);
-        BlueBalloon b1 = new BlueBalloon(start);
-        RedBalloon b2 = new RedBalloon(start);
-        GreenBalloon b4 = new GreenBalloon(start);
+        L2BlueBalloon b1 = new L2BlueBalloon(start);
+        L1RedBalloon b2 = new L1RedBalloon(start);
+        L4GreenBalloon b4 = new L4GreenBalloon(start);
 
         board.addBalloon(b1);
         board.addBalloon(b2);
@@ -134,7 +134,7 @@ class BoardRandomTest {
     @Test
     void testRemoveBalloon() {
         Position start = board.getPath().get(0);
-        BlueBalloon b = new BlueBalloon(start);
+        L2BlueBalloon b = new L2BlueBalloon(start);
         board.addBalloon(b);
         assertEquals(1, board.getBalloons().size());
 
