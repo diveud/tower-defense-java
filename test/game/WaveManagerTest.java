@@ -1,6 +1,6 @@
 package game;
-import board.BoardMode1;
-import board.BoardMode2;
+import board.BoardRandom;
+import board.BoardLinear;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -8,14 +8,14 @@ class WaveManagerTest {
 
     @Test
     void testInitialWaveNumber() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         assertEquals(0, manager.getCurrentWaveNumber());
     }
     @Test
     void testGenerateWave1() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = manager.generateWave(1);
@@ -27,7 +27,7 @@ class WaveManagerTest {
 
     @Test
     void testGenerateWave3() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = manager.generateWave(3);
@@ -38,7 +38,7 @@ class WaveManagerTest {
     }
     @Test
     void testGenerateWave4IntroducesLevel2() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = manager.generateWave(4);
@@ -50,7 +50,7 @@ class WaveManagerTest {
 
     @Test
     void testGenerateWave6() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = manager.generateWave(6);
@@ -61,7 +61,7 @@ class WaveManagerTest {
     }
     @Test
     void testGenerateWave7IntroducesLevel4() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = manager.generateWave(7);
@@ -73,7 +73,7 @@ class WaveManagerTest {
 
     @Test
     void testGenerateWave10() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = manager.generateWave(10);
@@ -85,7 +85,7 @@ class WaveManagerTest {
 
     @Test
     void testStartNextWaveIncrementsWaveNumber() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         manager.startNextWave();
@@ -97,7 +97,7 @@ class WaveManagerTest {
 
     @Test
     void testPrepareWaveCreatesBalloonsToSpawn() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = new Wave(3, 2, 1);
@@ -109,7 +109,7 @@ class WaveManagerTest {
 
     @Test
     void testTickSpawnsBalloons() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = new Wave(2, 0, 0);
@@ -127,7 +127,7 @@ class WaveManagerTest {
 
     @Test
     void testIsSpawningReturnsFalseWhenEmpty() {
-        BoardMode1 board = new BoardMode1(10, 10);
+        BoardRandom board = new BoardRandom(10, 10);
         WaveManager manager = new WaveManager(board);
 
         Wave wave = new Wave(1, 0, 0);
@@ -142,7 +142,7 @@ class WaveManagerTest {
 
     @Test
     void testMode2SpawnsBalloons() {
-        BoardMode2 board = new BoardMode2(10, 10);
+        BoardLinear board = new BoardLinear(10, 10);
         WaveManager manager = new WaveManager(board);
 
         manager.startNextWave();
@@ -156,7 +156,7 @@ class WaveManagerTest {
 
     @Test
     void testMode2BalloonsHaveDirections() {
-        BoardMode2 board = new BoardMode2(10, 10);
+        BoardLinear board = new BoardLinear(10, 10);
         WaveManager manager = new WaveManager(board);
 
         manager.startNextWave();

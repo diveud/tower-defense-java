@@ -11,13 +11,13 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BoardMode1Test {
+class BoardRandomTest {
 
-    private BoardMode1 board;
+    private BoardRandom board;
 
     @BeforeEach
     void setUp() {
-        board = new BoardMode1(10, 10);
+        board = new BoardRandom(10, 10);
     }
 
     @Test

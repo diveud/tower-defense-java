@@ -5,7 +5,7 @@ import balloon.BlueBalloon;
 import balloon.GreenBalloon;
 import balloon.RedBalloon;
 import board.Board;
-import board.BoardMode1;
+import board.BoardRandom;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -74,8 +74,8 @@ public class WaveManager {
 
         double defaultSpeed = 1.0;
 
-        if (board instanceof BoardMode1) {
-            BoardMode1 boardMode1 = (BoardMode1) board;
+        if (board instanceof BoardRandom) {
+            BoardRandom boardMode1 = (BoardRandom) board;
             Position startPos = boardMode1.getPath().get(0);
 
             switch (level) {

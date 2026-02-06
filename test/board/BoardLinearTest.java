@@ -10,14 +10,14 @@ import util.Direction;
 import util.Position;
 
 
-public class BoardMode2Test {
-    private BoardMode2 board;
+public class BoardLinearTest {
+    private BoardLinear board;
     private final int width = 10;
     private final int height = 10;
 
     @BeforeEach
     void setUp() {
-        board = new BoardMode2(width, height);
+        board = new BoardLinear(width, height);
     }
     @Test
     void testBoardCreation() {

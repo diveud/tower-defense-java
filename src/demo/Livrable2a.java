@@ -2,7 +2,7 @@ package demo;
 
 import balloon.Balloon;
 import balloon.RedBalloon;
-import board.BoardMode1;
+import board.BoardRandom;
 import util.Position;
 
 import java.util.Random;
@@ -21,7 +21,7 @@ public class Livrable2a {
         int height = Integer.parseInt(args[1]);
         int nbBalloons = Integer.parseInt(args[2]);
 
-        BoardMode1 board1 = new BoardMode1(width, height);
+        BoardRandom board1 = new BoardRandom(width, height);
         System.out.println("--- Plateau généré ---");
         board1.displayBoard();
         System.out.println("----------------------");

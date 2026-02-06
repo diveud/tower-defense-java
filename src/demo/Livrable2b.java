@@ -2,8 +2,8 @@ package demo;
 
 import balloon.Balloon;
 import balloon.RedBalloon;
-import board.BoardMode1;
-import board.BoardMode2;
+import board.BoardRandom;
+import board.BoardLinear;
 import game.Wave;
 import game.WaveManager;
 
@@ -21,7 +21,7 @@ public class Livrable2b {
         int height = Integer.parseInt(args[1]);
         int nbChemin = Integer.parseInt(args[2]);
 
-        BoardMode2 board = new BoardMode2(width, height);
+        BoardLinear board = new BoardLinear(width, height);
         System.out.println("--- Plateau généré ---");
         board.displayBoard();
         System.out.println("----------------------");

@@ -4,8 +4,8 @@ import java.util.Iterator;
 
 import balloon.Balloon;
 
-public class BoardMode2  extends Board {
-    public BoardMode2(int width, int height) {
+public class BoardLinear  extends Board {
+    public BoardLinear(int width, int height) {
         super(width, height);
     }
 

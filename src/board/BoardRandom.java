@@ -8,7 +8,7 @@ import java.util.Random;
 import util.CellType;
 import util.Position;
 
-public class BoardMode1 extends Board {
+public class BoardRandom extends Board {
 
     // Random generator for path generation
     private final Random random = new Random();
@@ -20,7 +20,7 @@ public class BoardMode1 extends Board {
      * @param width , the width of the board
      * @param height , the height of the board
      */
-    public BoardMode1(int width, int height) {
+    public BoardRandom(int width, int height) {
         super(width, height);
 
         initPath();

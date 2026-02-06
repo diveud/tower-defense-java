@@ -11,14 +11,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
 
-    private BoardMode1 board;
+    private BoardRandom board;
     private final int width = 6;
     private final int height = 10;
 
     @BeforeEach
     void setUp() {
         // Initialize a BoardMode1 instance before each test
-        board = new BoardMode1(width, height);
+        board = new BoardRandom(width, height);
     }
 
     // --- General Board Tests ---
