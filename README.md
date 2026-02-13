@@ -131,6 +131,14 @@ java -jar livrable2b.jar
 ### Difficultés restant à résoudre
 
 ## Livrable 3
+#### Journal de bord
+- Semaine 1 : 
+Quelque changements sur le code + redéfinitions des noms de classes + début de Réfléxion pour la classe Tower.
+
+- Semaine 2 : 
+Réorganisation de l'UML(flèches d'associations) + avancement sur Towers.
+
+#### Diagramme UML
 
 ### Atteinte des objectifs
 
