@@ -25,6 +25,10 @@ public class BoardLinear  extends Board {
         initLinearPaths(nbChemin);
     }
 
+    /**
+     * initialise linear paths
+     * @param nbChemin number of linear paths
+     */
     public void initLinearPaths(int nbChemin) {
         Random random = new Random();
         for (int i = 0; i < nbChemin; i++) {
@@ -93,18 +97,69 @@ public class BoardLinear  extends Board {
     }
 
     @Override
-    public Position getStartPos() {
-        return null; 
-    }
+    public boolean openWall(int x, int y, String edge) {
+        for (int i = 0; i < pathStarts.size(); i++) {
+            Position start = pathStarts.get(i);
+            Direction dir = pathDirections.get(i);
 
-    @Override
-    public Position getEndPos() {
-        return null;
+            if (dir == Direction.RIGHT && start.getY() == y) {
+                if (edge.equals("LEFT") && x == 0){
+                    return true;
+                }  
+                if (edge.equals("RIGHT") && x == width - 1) {
+                    return true;
+                }
+            }
+            if (dir == Direction.LEFT && start.getY() == y) {
+                if (edge.equals("RIGHT") && x == width - 1){
+                    return true;
+                }
+                if (edge.equals("LEFT") && x == 0) {
+                    return true;
+                }
+            }
+        
+            if (dir == Direction.DOWN && start.getX() == x) {
+                if (edge.equals("TOP") && y == 0) {
+                    return true;
+                } 
+                if (edge.equals("BOTTOM") && y == height - 1){
+                    return true;
+                } 
+            }
+            if (dir == Direction.UP && start.getX() == x) {
+                if (edge.equals("BOTTOM") && y == height - 1){
+                    return true;
+                }
+                if (edge.equals("TOP") && y == 0){
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     @Override
     protected boolean areConnectedInPath(int x1, int y1, int x2, int y2) {
-        return getCell(new util.Position(x1, y1)).getType() == util.CellType.PATH && 
-               getCell(new util.Position(x2, y2)).getType() == util.CellType.PATH;
+        if (getCell(new Position(x1, y1)).getType() != util.CellType.PATH || 
+            getCell(new Position(x2, y2)).getType() != util.CellType.PATH) {
+            return false;
+        }
+
+        if (x1 == x2) {
+            for (int i = 0; i < pathStarts.size(); i++) {
+                if ((pathDirections.get(i) == Direction.DOWN || pathDirections.get(i) == Direction.UP) && pathStarts.get(i).getX() == x1) {
+                    return true;
+                }
+            }
+        }
+        else if (y1 == y2) {
+            for (int i = 0; i < pathStarts.size(); i++) {
+                if ((pathDirections.get(i) == Direction.RIGHT || pathDirections.get(i) == Direction.LEFT) && pathStarts.get(i).getY() == y1) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

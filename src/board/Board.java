@@ -80,34 +80,27 @@ public abstract class Board {
     }
 
     /**
-     * Get the starting position of the path
-     * @return the starting Position
-     */
-    public abstract Position getStartPos();
-
-    /**
-     * Get the ending position of the path 
-     * @return the ending Position
-     */
-    public abstract Position getEndPos();
-
-    /**
      * Check if two cells are connected in a path
      */
     protected abstract boolean areConnectedInPath(int x1, int y1, int x2, int y2);
 
     /**
+     * return true if the wall should be open
+     * @param edge edge
+     */
+    public abstract boolean openWall(int x, int y, String edge);
+
+    /**
      * Display the board in the console
      */
     public void displayBoard() {
-        Position startPos = this.getStartPos();
-        Position endPos = this.getEndPos();
-
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 System.out.print("+");
                 boolean topWall = true;
-                if (y > 0 && this.areConnectedInPath(x, y, x, y-1)) {
+                if (y == 0 && openWall(x, y, "TOP")) {
+                    topWall = false; 
+                } else if (y > 0 && this.areConnectedInPath(x, y, x, y-1)) {
                     topWall = false; 
                 }
                 System.out.print(topWall ? "---" : "   ");
@@ -117,10 +110,9 @@ public abstract class Board {
             for (int x = 0; x < width; x++) {
                 boolean leftWall = true;
                 
-                if (x == 0 && startPos != null && startPos.getY() == y) {
+                if (x == 0 && openWall(x, y, "LEFT")) {
                     leftWall = false; 
-                }
-                else if (x > 0 && this.areConnectedInPath(x, y, x-1, y)) {
+                } else if (x > 0 && this.areConnectedInPath(x, y, x-1, y)) {
                     leftWall = false; 
                 }
                 
@@ -128,7 +120,7 @@ public abstract class Board {
 
                 if (hasBalloon(x, y)) {
                     System.out.print(" B "); 
-                } else if (grid[x][y].getType() == CellType.PATH) {
+                } else if (grid[x][y].getType() == util.CellType.PATH) {
                     System.out.print("   "); 
                 } else {
                     System.out.print(" . ");
@@ -136,7 +128,7 @@ public abstract class Board {
             }
             
             boolean rightWall = true;
-            if (endPos != null && endPos.getX() == width - 1 && endPos.getY() == y) {
+            if (openWall(width - 1, y, "RIGHT")) {
                 rightWall = false; 
             }
             System.out.println(rightWall ? "|" : " ");
@@ -144,7 +136,11 @@ public abstract class Board {
 
         for (int x = 0; x < width; x++) {
             System.out.print("+");
-            System.out.print("---");
+            boolean bottomWall = true;
+            if (openWall(x, height - 1, "BOTTOM")) {
+                bottomWall = false;
+            }
+            System.out.print(bottomWall ? "---" : "   ");
         }
         System.out.println("+");
     }
@@ -217,7 +213,7 @@ public abstract class Board {
     /**
      * Count ballons at coordinates
      * @param x x coordinate
-     * @param y t coordinate
+     * @param y y coordinate
      * @return amount of balloons
      */
     public int countBalloons(int x, int y) {

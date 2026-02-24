@@ -120,19 +120,21 @@ public class BoardRandom extends Board {
     }
 
     @Override
-    public Position getStartPos() {
-        if (path != null && !path.isEmpty()) {
-            return path.get(0);
+    public boolean openWall(int x, int y, String edge) {
+        if (path == null || path.isEmpty()){
+            return false;
         }
-        return null;
-    }
-
-    @Override
-    public Position getEndPos() {
-        if (path != null && !path.isEmpty()) {
-            return path.get(path.size() - 1);
+        Position start = path.get(0);
+        Position end = path.get(path.size() - 1);
+        
+        if (edge.equals("LEFT") && start.getX() == x && start.getY() == y){
+            return true;
         }
-        return null;
+        if (edge.equals("RIGHT") && end.getX() == x && end.getY() == y){
+            return true;
+        } 
+        
+        return false;
     }
 
     @Override
