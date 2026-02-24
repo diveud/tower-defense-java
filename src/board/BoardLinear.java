@@ -96,6 +96,9 @@ public class BoardLinear  extends Board {
         return escaped;
     }
 
+    /**
+     * return true if the wall should be open for the linear board
+     */
     @Override
     public boolean openWall(int x, int y, String edge) {
         for (int i = 0; i < pathStarts.size(); i++) {
@@ -139,10 +142,13 @@ public class BoardLinear  extends Board {
         return false;
     }
 
+    /**
+     * Check if two cells are connected in a path
+     */
     @Override
     protected boolean areConnectedInPath(int x1, int y1, int x2, int y2) {
-        if (getCell(new Position(x1, y1)).getType() != util.CellType.PATH || 
-            getCell(new Position(x2, y2)).getType() != util.CellType.PATH) {
+        if (getCell(new Position(x1, y1)).getType() != CellType.PATH || 
+            getCell(new Position(x2, y2)).getType() != CellType.PATH) {
             return false;
         }
 

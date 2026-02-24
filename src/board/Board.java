@@ -120,7 +120,7 @@ public abstract class Board {
 
                 if (hasBalloon(x, y)) {
                     System.out.print(" B "); 
-                } else if (grid[x][y].getType() == util.CellType.PATH) {
+                } else if (grid[x][y].getType() == CellType.PATH) {
                     System.out.print("   "); 
                 } else {
                     System.out.print(" . ");

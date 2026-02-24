@@ -119,6 +119,9 @@ public class BoardRandom extends Board {
         return path;
     }
 
+    /**
+     * return true if the wall should be open for the random board
+     */
     @Override
     public boolean openWall(int x, int y, String edge) {
         if (path == null || path.isEmpty()){
@@ -137,6 +140,9 @@ public class BoardRandom extends Board {
         return false;
     }
 
+    /**
+     * Check if two cells are connected in a path
+     */
     @Override
     protected boolean areConnectedInPath(int x1, int y1, int x2, int y2) {
         if (path != null) {
