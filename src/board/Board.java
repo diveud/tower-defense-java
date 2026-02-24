@@ -126,6 +126,14 @@ public abstract class Board {
                 
                 System.out.print(leftWall ? "|" : " ");
 
+                if (hasBalloon(x, y)) {
+                    System.out.print(" B "); 
+                } else if (grid[x][y].getType() == CellType.PATH) {
+                    System.out.print("   "); 
+                } else {
+                    System.out.print(" . ");
+                }
+
                 if (grid[x][y].getType() == CellType.PATH) {
                     System.out.print("   ");
                 } else {
