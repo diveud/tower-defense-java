@@ -47,6 +47,14 @@ public class BoardLinear  extends Board {
             }
         }
     }
+    
+    public List<Position> getPathStarts() {
+        return pathStarts; 
+    }
+
+    public List<Direction> getPathDirections() {
+        return pathDirections; 
+    }
 
     /**
      * Advance the game by one tick for Mode 2.
