@@ -188,4 +188,17 @@ public abstract class Board {
     public int getHeight() {
         return height;
     }
+
+    /**
+     * return true if position has balloon
+     * @return true if position has balloon
+     */
+    private boolean hasBalloon(int x, int y) {
+        for (Balloon b : balloons) {
+            if (b.getX() == x && b.getY() == y) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
