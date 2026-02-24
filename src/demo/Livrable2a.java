@@ -45,12 +45,14 @@ public class Livrable2a {
 
         while (board1.hasBalloonsRemaining()) {
             time++;
-
             int escapedCount = board1.tick();
+
+            System.out.println("\n--- Temps t = " + time + " ---");
+            board1.displayBoard();
 
             if (escapedCount > 0) {
                 for (int i = 0; i < escapedCount; i++) {
-                    System.out.println("Un ballon est sorti du chemin au temps t = " + time);
+                    System.out.println("Un ballon est sorti du plateau au temps t = " + time);
                 }
             }
         }

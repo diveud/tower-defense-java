@@ -133,12 +133,6 @@ public abstract class Board {
                 } else {
                     System.out.print(" . ");
                 }
-
-                if (grid[x][y].getType() == CellType.PATH) {
-                    System.out.print("   ");
-                } else {
-                    System.out.print(" . ");
-                }
             }
             
             boolean rightWall = true;
