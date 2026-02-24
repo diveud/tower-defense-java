@@ -197,7 +197,7 @@ public abstract class Board {
      */
     private boolean hasBalloon(int x, int y) {
         for (Balloon b : balloons) {
-            if (b.getX() == x && b.getY() == y) {
+            if ((int)b.getX() == x && (int)b.getY() == y) {
                 return true;
             }
         }
