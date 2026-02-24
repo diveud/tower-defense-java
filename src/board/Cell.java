@@ -102,17 +102,4 @@ public class Cell {
         return pos.hashCode() + type.hashCode();
     }
 
-
-    /**
-     * Print a graphic visualisation of this Cell
-     */
-    public void display() {
-        String cell;
-        if (this.isBuildable()) {
-            cell = "| . |";
-        } else {
-            cell = "| X |";
-        }
-        System.out.print(cell);
-    }
 }
