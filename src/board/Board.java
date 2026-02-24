@@ -203,4 +203,20 @@ public abstract class Board {
         }
         return false;
     }
+
+    /**
+     * Count ballons at coordinates
+     * @param x x coordinate
+     * @param y t coordinate
+     * @return amount of balloons
+     */
+    public int countBalloons(int x, int y) {
+        int cpt = 0;
+        for (Balloon b : balloons) {
+            if ((int) b.getX() == x && (int) b.getY() == y) {
+                cpt++;
+            }
+        }
+        return cpt;
+    }
 }
