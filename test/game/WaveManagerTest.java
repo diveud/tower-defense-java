@@ -142,7 +142,7 @@ class WaveManagerTest {
 
     @Test
     void testMode2SpawnsBalloons() {
-        BoardLinear board = new BoardLinear(10, 10);
+        BoardLinear board = new BoardLinear(10, 10,2);
         WaveManager manager = new WaveManager(board);
 
         manager.startNextWave();
@@ -156,7 +156,7 @@ class WaveManagerTest {
 
     @Test
     void testMode2BalloonsHaveDirections() {
-        BoardLinear board = new BoardLinear(10, 10);
+        BoardLinear board = new BoardLinear(10, 10,2);
         WaveManager manager = new WaveManager(board);
 
         manager.startNextWave();

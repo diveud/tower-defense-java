@@ -17,7 +17,7 @@ public class BoardLinearTest {
 
     @BeforeEach
     void setUp() {
-        board = new BoardLinear(width, height);
+        board = new BoardLinear(width, height,2);
     }
     @Test
     void testBoardCreation() {
