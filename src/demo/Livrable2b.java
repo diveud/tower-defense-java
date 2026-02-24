@@ -6,6 +6,8 @@ import board.BoardRandom;
 import board.BoardLinear;
 import game.Wave;
 import game.WaveManager;
+import util.Direction;
+import util.Position;
 
 import java.util.Random;
 
@@ -21,23 +23,24 @@ public class Livrable2b {
         int height = Integer.parseInt(args[1]);
         int nbChemin = Integer.parseInt(args[2]);
 
-        BoardLinear board = new BoardLinear(width, height);
+        BoardLinear board = new BoardLinear(width, height, nbChemin);
         System.out.println("--- Plateau généré ---");
         board.displayBoard();
         System.out.println("----------------------");
-        Wave wave = new Wave(nbChemin,0,0);
-        WaveManager manager = new WaveManager(board);
         Random random = new Random();
 
         System.out.println("Création de " + nbChemin + " ballons avec vitesses aléatoires...");
         for (int i = 0; i < nbChemin; i++) {
             double randomSpeed = 0.5 + random.nextDouble();
+            
+            Position startPos = board.getPathStarts().get(i);
+            Direction dir = board.getPathDirections().get(i);
 
-            Balloon b = manager.createBalloon(1);
-            b.setBaseSpeed(randomSpeed);
+ 
+            Balloon b = new L1RedBalloon(startPos, randomSpeed, dir);
 
             board.addBalloon(b);
-            System.out.println(" -> Ballon " + (i + 1) + " créé (Vitesse: " + String.format("%.2f", randomSpeed) + ") avec la direction "+ b.getDirection());
+            System.out.println(" -> Ballon " + (i + 1) + " créé en (" + startPos.getX() + "," + startPos.getY() + ") - Vitesse: " + String.format("%.2f", randomSpeed) + " - Direction: " + dir);
         }
 
         System.out.println("\n--- Début de la simulation ---");
@@ -57,9 +60,10 @@ public class Livrable2b {
                     System.out.println(">>> Un ballon est sorti du plateau au temps t = " + time);
                 }
             }
+        } 
 
         System.out.println("--- Tous les ballons ont fini leur parcours. Fin de la simulation. ---");
-    }
-    }
+    } 
 }
+
 
