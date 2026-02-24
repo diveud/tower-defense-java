@@ -49,15 +49,17 @@ public class Livrable2b {
 
             int escapedCount = board.tick();
 
+            System.out.println("\n--- Temps t = " + time + " ---");
+            board.displayBoard();
+
             if (escapedCount > 0) {
                 for (int i = 0; i < escapedCount; i++) {
-                    System.out.println("Un ballon est sorti du chemin au temps t = " + time);
+                    System.out.println(">>> Un ballon est sorti du plateau au temps t = " + time);
                 }
             }
-        }
 
         System.out.println("--- Tous les ballons ont fini leur parcours. Fin de la simulation. ---");
     }
-
+    }
 }
 

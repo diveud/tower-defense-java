@@ -1,14 +1,26 @@
 package board;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
+
+import util.Direction;
 import util.Position;
 
 
 import balloon.Balloon;
 
 public class BoardLinear  extends Board {
-    public BoardLinear(int width, int height) {
+
+    // path start
+    private List<Position> pathStarts;
+    // path direction
+    private List<Direction> pathDirections;
+
+    public BoardLinear(int width, int height, int nbChemin) {
         super(width, height);
+        this.pathStarts = new ArrayList<>();
+        this.pathDirections = new ArrayList<>();
     }
 
 
