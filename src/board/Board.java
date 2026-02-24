@@ -161,9 +161,19 @@ public abstract class Board {
     /**
      * Add a Balloon to the board
      * @param balloon , the balloon to add
+     * @return true if ballon can be placed
      */
-    public void addBalloon(Balloon balloon) {
-        this.balloons.add(balloon);
+    public boolean addBalloon(Balloon balloon) {
+        int x = (int) balloon.getX();
+        int y = (int) balloon.getY();
+        
+        if (countBalloons(x, y) < 10) {
+            this.balloons.add(balloon);
+            return true;
+        } else {
+            System.out.println("La case de départ contient déjà 10 ballons (limite 10 par case)");
+            return false;
+        }
     }
 
     /**

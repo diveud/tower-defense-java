@@ -35,8 +35,13 @@ public class Livrable2a {
 
             Balloon b = new L1RedBalloon(startPos, randomSpeed);
 
-            board1.addBalloon(b);
-            System.out.println(" -> Ballon " + (i + 1) + " créé (Vitesse: " + String.format("%.2f", randomSpeed) + ")");
+            boolean isAdded = board1.addBalloon(b);
+            
+            if (isAdded) {
+                System.out.println(" -> Ballon " + (i + 1) + " créé (Vitesse: " + String.format("%.2f", randomSpeed) + ")");
+            } else {
+                System.out.println(" -> Impossible de créer le Ballon " + (i + 1) + " : Case de départ pleine.");
+            }
         }
 
         System.out.println("\n--- Début de la simulation ---");
