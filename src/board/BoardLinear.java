@@ -3,7 +3,8 @@ package board;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-
+import java.util.Random;
+import util.CellType;
 import util.Direction;
 import util.Position;
 
@@ -21,8 +22,31 @@ public class BoardLinear  extends Board {
         super(width, height);
         this.pathStarts = new ArrayList<>();
         this.pathDirections = new ArrayList<>();
+        initLinearPaths(nbChemin);
     }
 
+    public void initLinearPaths(int nbChemin) {
+        Random random = new Random();
+        for (int i = 0; i < nbChemin; i++) {
+            boolean isHorizontal = random.nextBoolean();
+            
+            if (isHorizontal) {
+                int y = random.nextInt(height);
+                for (int x = 0; x < width; x++) {
+                    getCell(new Position(x, y)).setType(CellType.PATH);
+                }
+                pathStarts.add(new Position(0, y)); 
+                pathDirections.add(Direction.RIGHT);
+            } else {
+                int x = random.nextInt(width);
+                for (int y = 0; y < height; y++) {
+                    getCell(new Position(x, y)).setType(CellType.PATH);
+                }
+                pathStarts.add(new Position(x, 0)); 
+                pathDirections.add(Direction.DOWN);
+            }
+        }
+    }
 
     /**
      * Advance the game by one tick for Mode 2.
