@@ -119,4 +119,34 @@ public class BoardRandom extends Board {
         return path;
     }
 
+    @Override
+    public Position getStartPos() {
+        if (path != null && !path.isEmpty()) {
+            return path.get(0);
+        }
+        return null;
+    }
+
+    @Override
+    public Position getEndPos() {
+        if (path != null && !path.isEmpty()) {
+            return path.get(path.size() - 1);
+        }
+        return null;
+    }
+
+    @Override
+    protected boolean areConnectedInPath(int x1, int y1, int x2, int y2) {
+        if (path != null) {
+            for (int i = 0; i < path.size() - 1; i++) {
+                Position curr = path.get(i);
+                Position next = path.get(i + 1);
+                if ((curr.getX() == x1 && curr.getY() == y1 && next.getX() == x2 && next.getY() == y2) ||
+                    (curr.getX() == x2 && curr.getY() == y2 && next.getX() == x1 && next.getY() == y1)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

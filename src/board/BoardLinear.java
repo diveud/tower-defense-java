@@ -1,6 +1,8 @@
 package board;
 
 import java.util.Iterator;
+import util.Position;
+
 
 import balloon.Balloon;
 
@@ -46,4 +48,19 @@ public class BoardLinear  extends Board {
         return escaped;
     }
 
+    @Override
+    public Position getStartPos() {
+        return null; 
+    }
+
+    @Override
+    public Position getEndPos() {
+        return null;
+    }
+
+    @Override
+    protected boolean areConnectedInPath(int x1, int y1, int x2, int y2) {
+        return getCell(new util.Position(x1, y1)).getType() == util.CellType.PATH && 
+               getCell(new util.Position(x2, y2)).getType() == util.CellType.PATH;
+    }
 }

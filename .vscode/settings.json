@@ -1,5 +1,4 @@
 {
-    "makefile.configureOnOpen": false,
     "java.project.sourcePaths": [
         "src",
         "test"

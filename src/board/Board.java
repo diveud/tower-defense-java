@@ -80,16 +80,71 @@ public abstract class Board {
     }
 
     /**
+     * Get the starting position of the path
+     * @return the starting Position
+     */
+    public abstract Position getStartPos();
+
+    /**
+     * Get the ending position of the path 
+     * @return the ending Position
+     */
+    public abstract Position getEndPos();
+
+    /**
+     * Check if two cells are connected in a path
+     */
+    protected abstract boolean areConnectedInPath(int x1, int y1, int x2, int y2);
+
+    /**
      * Display the board in the console
      */
     public void displayBoard() {
+        Position startPos = this.getStartPos();
+        Position endPos = this.getEndPos();
+
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                Cell cell = grid[x][y];
-                cell.display();
+                System.out.print("+");
+                boolean topWall = true;
+                if (y > 0 && this.areConnectedInPath(x, y, x, y-1)) {
+                    topWall = false; 
+                }
+                System.out.print(topWall ? "---" : "   ");
             }
-            System.out.println();
+            System.out.println("+"); 
+
+            for (int x = 0; x < width; x++) {
+                boolean leftWall = true;
+                
+                if (x == 0 && startPos != null && startPos.getY() == y) {
+                    leftWall = false; 
+                }
+                else if (x > 0 && this.areConnectedInPath(x, y, x-1, y)) {
+                    leftWall = false; 
+                }
+                
+                System.out.print(leftWall ? "|" : " ");
+
+                if (grid[x][y].getType() == CellType.PATH) {
+                    System.out.print("   ");
+                } else {
+                    System.out.print(" . ");
+                }
+            }
+            
+            boolean rightWall = true;
+            if (endPos != null && endPos.getX() == width - 1 && endPos.getY() == y) {
+                rightWall = false; 
+            }
+            System.out.println(rightWall ? "|" : " ");
         }
+
+        for (int x = 0; x < width; x++) {
+            System.out.print("+");
+            System.out.print("---");
+        }
+        System.out.println("+");
     }
 
     /**
