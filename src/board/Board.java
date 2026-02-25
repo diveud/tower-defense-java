@@ -16,6 +16,9 @@ public abstract class Board {
     // List of Balloon present on the board
     private final ArrayList<Balloon> balloons;
 
+    // List of Towers
+    private final ArrayList<Tower> towers = new ArrayList<>();
+
     /**
      * Create a Board with given width and height, all Cells are initialized as LAND
      * @param width , the width of the board
@@ -226,5 +229,13 @@ public abstract class Board {
             }
         }
         return cpt;
+    }
+
+    /**
+     * add a tower to board
+     * @param t
+     */
+    public void addTower(Tower t) {
+        this.towers.add(t);
     }
 }
