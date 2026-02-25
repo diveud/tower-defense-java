@@ -33,14 +33,13 @@ public class BoardRandom extends Board {
      */
     @Override
     public int tick() {
+        attack();
         for (Balloon balloon : getBalloons()) {
             if (!balloon.isFrozen()) {
                 balloon.move(path);
             }
         }
-
         updateBalloonTimers();
-
         return removeFinishedBalloons();
     }
 
@@ -57,6 +56,7 @@ public class BoardRandom extends Board {
             if (balloon.hasFinishedPath(path.size())) {
                 iterator.remove();
                 escaped++;
+                System.out.println("Un ballon est sorti du plateau");
             }
         }
         return escaped;

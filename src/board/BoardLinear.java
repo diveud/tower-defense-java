@@ -67,6 +67,7 @@ public class BoardLinear  extends Board {
      */
     @Override
     public int tick() {
+        attack();
         for (Balloon balloon : getBalloons()) {
             if (!balloon.isFrozen()) {
                 balloon.move();
@@ -91,6 +92,7 @@ public class BoardLinear  extends Board {
             if (balloon.hasExitedBoard(width, height)) {
                 iterator.remove();
                 escaped++;
+                System.out.println("Un ballon est sorti du plateau");
             }
         }
         return escaped;
