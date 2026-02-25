@@ -138,6 +138,12 @@ Quelque changements sur le code + redéfinitions des noms de classes + début de
 - Semaine 2 : 
 Réorganisation de l'UML(flèches d'associations) + avancement sur Towers.
 
+- Semaine 3 : 
+Avancement le diagramme UML
+
+- Semaine 4 : 
+Ajouts des nouvelles classes dans le code et modifications des autres si nécéssaire
+
 #### Diagramme UML
 ![](UML/UML3.png)
 
