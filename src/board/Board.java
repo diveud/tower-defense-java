@@ -238,4 +238,17 @@ public abstract class Board {
     public void addTower(Tower t) {
         this.towers.add(t);
     }
+
+    /**
+     * return true if board has tower
+     * @param x coordinate
+     * @param y coordinate
+     * @return true if board has tower
+     */
+    public boolean hasTower(int x, int y) {
+        for (tower.Tower t : towers) {
+            if ((int)t.getPos().getX() == x && (int)t.getPos().getY() == y) return true;
+        }
+        return false;
+    }
 }
