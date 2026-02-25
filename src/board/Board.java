@@ -238,4 +238,32 @@ public abstract class Board {
     public void addTower(Tower t) {
         this.towers.add(t);
     }
+
+    /**
+     * return true if board has tower
+     * @param x coordinate
+     * @param y coordinate
+     * @return true if board has tower
+     */
+    public boolean hasTower(int x, int y) {
+        for (Tower t : towers) {
+            if ((int)t.getPos().getX() == x && (int)t.getPos().getY() == y) return true;
+        }
+        return false;
+    }
+
+    protected void attack() {
+        for (Tower t : towers) {
+            t.tick();
+        }
+        
+        java.util.Iterator<Balloon> iterator = balloons.iterator();
+        while (iterator.hasNext()) {
+            Balloon b = iterator.next();
+            if (b.getHp() <= 0) {
+                System.out.println("Un ballon a été détruit");
+                iterator.remove();
+            }
+        }
+    }
 }
