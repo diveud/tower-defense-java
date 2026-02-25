@@ -271,4 +271,12 @@ public abstract class Board {
             }
         }
     }
+
+    /**
+     * A FAIRE
+     * @param amount
+     */
+    public void placeRandomTowers(int amount){
+        //TODO
+    }
 }
