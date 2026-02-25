@@ -1,0 +1,39 @@
+package tower;
+
+import balloon.Balloon;
+import util.Position;
+import java.util.List;
+
+/** La tour qui envoie des bombes — effet à distance (damage=2, range=150, cadence=18, cost=600) */
+public class BombTower extends Tower {
+
+    /** Blast radius around the primary target */
+    private static final double BLAST_RADIUS = 1.5;
+
+    public BombTower(Position pos) {
+        super(pos, 150, 18, 600, 2);
+    }
+
+    @Override
+    public void tick(List<Balloon> balloons, int time) {
+        if (cooldown > 0) {
+            cooldown--;
+            return;
+        }
+        List<Balloon> inRange = getBalloonsInRange(balloons);
+        Balloon target = getMostAdvanced(inRange);
+        if (target != null) {
+            // Area-of-effect: hit all balloons within BLAST_RADIUS of the target
+            for (Balloon b : balloons) {
+                double dx = b.getX() - target.getX();
+                double dy = b.getY() - target.getY();
+                double dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist <= BLAST_RADIUS) {
+                    b.takeDamage(damage);
+                    System.out.println("[t=" + time + "] Bombe: ballon touché");
+                }
+            }
+            cooldown = cadence;
+        }
+    }
+}

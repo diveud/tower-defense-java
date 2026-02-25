@@ -2,6 +2,15 @@ package board;
 
 import balloon.Balloon;
 import java.util.ArrayList;
+import java.util.Random;
+import tower.Tower;
+import tower.MonkeyTower;
+import tower.NeedleTurret;
+import tower.SniperMonkey;
+import tower.BombTower;
+import tower.Gorilla;
+import tower.IceTower;
+import tower.SlowTower;
 import util.CellType;
 import util.Position;
 
@@ -18,6 +27,9 @@ public abstract class Board {
 
     // List of Towers
     private final ArrayList<Tower> towers = new ArrayList<>();
+
+    // Current tick counter
+    protected int tickCount = 0;
 
     /**
      * Create a Board with given width and height, all Cells are initialized as LAND
@@ -54,9 +66,9 @@ public abstract class Board {
         for (Balloon balloon : balloons) {
             boolean wasFrozen = balloon.isFrozen();
             balloon.updateTimers();
-            
+
             if (wasFrozen && !balloon.isFrozen()) {
-                System.out.println("Un ballon a redémarré");
+                System.out.println("[t=" + tickCount + "] Un ballon a redémarré");
             }
         }
     }
@@ -107,39 +119,39 @@ public abstract class Board {
                 System.out.print("+");
                 boolean topWall = true;
                 if (y == 0 && openWall(x, y, "TOP")) {
-                    topWall = false; 
+                    topWall = false;
                 } else if (y > 0 && this.areConnectedInPath(x, y, x, y-1)) {
-                    topWall = false; 
+                    topWall = false;
                 }
                 System.out.print(topWall ? "---" : "   ");
             }
-            System.out.println("+"); 
+            System.out.println("+");
 
             for (int x = 0; x < width; x++) {
                 boolean leftWall = true;
-                
+
                 if (x == 0 && openWall(x, y, "LEFT")) {
-                    leftWall = false; 
+                    leftWall = false;
                 } else if (x > 0 && this.areConnectedInPath(x, y, x-1, y)) {
-                    leftWall = false; 
+                    leftWall = false;
                 }
-                
+
                 System.out.print(leftWall ? "|" : " ");
 
                 if (hasBalloon(x, y)) {
-                    System.out.print(" B "); 
+                    System.out.print(" B ");
                 } else if (hasTower(x, y)) {
                     System.out.print(" T ");
                 } else if (grid[x][y].getType() == CellType.PATH) {
-                    System.out.print("   "); 
+                    System.out.print("   ");
                 } else {
                     System.out.print(" . ");
                 }
             }
-            
+
             boolean rightWall = true;
             if (openWall(width - 1, y, "RIGHT")) {
-                rightWall = false; 
+                rightWall = false;
             }
             System.out.println(rightWall ? "|" : " ");
         }
@@ -172,7 +184,7 @@ public abstract class Board {
     public boolean addBalloon(Balloon balloon) {
         int x = (int) balloon.getX();
         int y = (int) balloon.getY();
-        
+
         if (countBalloons(x, y) < 10) {
             this.balloons.add(balloon);
             return true;
@@ -257,26 +269,54 @@ public abstract class Board {
         return false;
     }
 
+    /**
+     * Let all towers fire, then remove destroyed balloons.
+     */
     protected void attack() {
+        tickCount++;
         for (Tower t : towers) {
-            t.tick();
+            t.tick(getBalloons(), tickCount);
         }
-        
+
         java.util.Iterator<Balloon> iterator = balloons.iterator();
         while (iterator.hasNext()) {
             Balloon b = iterator.next();
             if (b.getHp() <= 0) {
-                System.out.println("Un ballon a été détruit");
+                System.out.println("[t=" + tickCount + "] Un ballon a été détruit");
                 iterator.remove();
             }
         }
     }
 
     /**
-     * A FAIRE
-     * @param amount
+     * Place amountPerType towers of each of the 7 types on random buildable cells.
+     * @param amountPerType number of towers to place per tower type
      */
-    public void placeRandomTowers(int amount){
-        //TODO
+    public void placeRandomTowers(int amountPerType) {
+        Random random = new Random();
+        for (int type = 0; type < 7; type++) {
+            int placed = 0;
+            int attempts = 0;
+            while (placed < amountPerType && attempts < 10000) {
+                attempts++;
+                int x = random.nextInt(width);
+                int y = random.nextInt(height);
+                Position pos = new Position(x, y);
+                if (getCell(pos).isBuildable()) {
+                    Tower t;
+                    switch (type) {
+                        case 0:  t = new MonkeyTower(pos);  break;
+                        case 1:  t = new NeedleTurret(pos); break;
+                        case 2:  t = new SniperMonkey(pos); break;
+                        case 3:  t = new BombTower(pos);    break;
+                        case 4:  t = new Gorilla(pos);      break;
+                        case 5:  t = new IceTower(pos);     break;
+                        default: t = new SlowTower(pos);    break;
+                    }
+                    addTower(t);
+                    placed++;
+                }
+            }
+        }
     }
 }

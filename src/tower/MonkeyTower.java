@@ -1,0 +1,28 @@
+package tower;
+
+import balloon.Balloon;
+import util.Position;
+import java.util.List;
+
+/** Le singe qui envoie des fléchettes (damage=1, range=100, cadence=10, cost=200) */
+public class MonkeyTower extends Tower {
+
+    public MonkeyTower(Position pos) {
+        super(pos, 100, 10, 200, 1);
+    }
+
+    @Override
+    public void tick(List<Balloon> balloons, int time) {
+        if (cooldown > 0) {
+            cooldown--;
+            return;
+        }
+        List<Balloon> inRange = getBalloonsInRange(balloons);
+        Balloon target = getMostAdvanced(inRange);
+        if (target != null) {
+            target.takeDamage(damage);
+            System.out.println("[t=" + time + "] Singe: ballon touché");
+            cooldown = cadence;
+        }
+    }
+}

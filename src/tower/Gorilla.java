@@ -1,0 +1,28 @@
+package tower;
+
+import balloon.Balloon;
+import util.Position;
+import java.util.List;
+
+/** Le gorille — fléchettes pointues, très haute cadence (damage=2, range=200, cadence=3, cost=1200) */
+public class Gorilla extends Tower {
+
+    public Gorilla(Position pos) {
+        super(pos, 200, 3, 1200, 2);
+    }
+
+    @Override
+    public void tick(List<Balloon> balloons, int time) {
+        if (cooldown > 0) {
+            cooldown--;
+            return;
+        }
+        List<Balloon> inRange = getBalloonsInRange(balloons);
+        Balloon target = getMostAdvanced(inRange);
+        if (target != null) {
+            target.takeDamage(damage);
+            System.out.println("[t=" + time + "] Gorille: ballon touché");
+            cooldown = cadence;
+        }
+    }
+}

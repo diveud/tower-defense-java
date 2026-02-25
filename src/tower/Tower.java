@@ -1,0 +1,126 @@
+package tower;
+
+import balloon.Balloon;
+import util.Position;
+import java.util.ArrayList;
+import java.util.List;
+
+public abstract class Tower {
+
+    /** Position of the tower on the grid */
+    protected Position pos;
+
+    /** Range of the tower (-1 = infinite) */
+    protected double range;
+
+    /** Delay in ticks between shots */
+    protected int cadence;
+
+    /** Cost to buy this tower */
+    protected int cost;
+
+    /** Damage dealt by this tower's projectile */
+    protected int damage;
+
+    /** Ticks remaining before the tower can fire again (0 = ready) */
+    protected int cooldown;
+
+    /**
+     * Create a Tower at the given position with the given attributes.
+     * @param pos     position on the grid
+     * @param range   firing range (-1 = infinite)
+     * @param cadence delay in ticks between shots
+     * @param cost    purchase cost
+     * @param damage  projectile damage level
+     */
+    public Tower(Position pos, double range, int cadence, int cost, int damage) {
+        this.pos = pos;
+        this.range = range;
+        this.cadence = cadence;
+        this.cost = cost;
+        this.damage = damage;
+        this.cooldown = 0;
+    }
+
+    /**
+     * Advance the tower logic by one tick: decrement cooldown or fire.
+     * @param balloons all balloons currently on the board
+     * @param time     current tick number (for log messages)
+     */
+    public abstract void tick(List<Balloon> balloons, int time);
+
+    /**
+     * Filter the given balloon list to those within this tower's range.
+     * If range == -1, all balloons are returned.
+     * @param allBalloons full balloon list
+     * @return balloons within range
+     */
+    protected List<Balloon> getBalloonsInRange(List<Balloon> allBalloons) {
+        if (range < 0) {
+            return new ArrayList<>(allBalloons);
+        }
+        List<Balloon> inRange = new ArrayList<>();
+        for (Balloon b : allBalloons) {
+            if (distanceTo(b) <= range) {
+                inRange.add(b);
+            }
+        }
+        return inRange;
+    }
+
+    /**
+     * Return the most-advanced balloon in the list (closest to its path end).
+     * Mode 1 (direction == null): highest pathIndex wins.
+     * Mode 2: RIGHT → highest x, LEFT → lowest x, DOWN → highest y, UP → lowest y.
+     * @param balloons list of candidate balloons
+     * @return the most advanced balloon, or null if list is empty
+     */
+    protected Balloon getMostAdvanced(List<Balloon> balloons) {
+        if (balloons.isEmpty()) return null;
+        Balloon best = null;
+        for (Balloon b : balloons) {
+            if (best == null) {
+                best = b;
+            } else if (b.getDirection() == null) {
+                if (b.getPathIndex() > best.getPathIndex()) {
+                    best = b;
+                }
+            } else {
+                switch (b.getDirection()) {
+                    case RIGHT:
+                        if (b.getX() > best.getX()) best = b;
+                        break;
+                    case LEFT:
+                        if (b.getX() < best.getX()) best = b;
+                        break;
+                    case DOWN:
+                        if (b.getY() > best.getY()) best = b;
+                        break;
+                    case UP:
+                        if (b.getY() < best.getY()) best = b;
+                        break;
+                }
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Euclidean distance from this tower to a balloon's current position.
+     * @param b the balloon
+     * @return distance in grid units
+     */
+    protected double distanceTo(Balloon b) {
+        double dx = b.getX() - pos.getX();
+        double dy = b.getY() - pos.getY();
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    public Position getPos() {
+        return pos;
+    }
+
+    public int getCost() {
+        return cost;
+    }
+}

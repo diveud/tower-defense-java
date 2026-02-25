@@ -1,5 +1,7 @@
 package board;
 
+import java.util.ArrayList;
+import tower.Tower;
 import util.CellType;
 import util.Position;
 
@@ -46,7 +48,7 @@ public class Cell {
     }
 
     /**
-    * Get this Cell Position
+    * Get this Cell towers
     *
     * @return this.towers
     */
@@ -59,7 +61,7 @@ public class Cell {
     *
     * @param t , the added tower
     */
-    public addTower(Tower t) {
+    public void addTower(Tower t) {
         this.towers.add(t);
     }
 
@@ -68,7 +70,7 @@ public class Cell {
     *
     * @param t , the removed tower
     */
-    public removeTower(Tower t) {
+    public void removeTower(Tower t) {
         this.towers.remove(t);
     }
 
