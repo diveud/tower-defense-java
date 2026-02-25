@@ -24,6 +24,7 @@ public class Livrable2b {
         int nbChemin = Integer.parseInt(args[2]);
 
         BoardLinear board = new BoardLinear(width, height, nbChemin);
+        board.placeRandomTowers(2);
         System.out.println("--- Plateau généré ---");
         board.displayBoard();
         System.out.println("----------------------");
@@ -49,17 +50,10 @@ public class Livrable2b {
 
         while (board.hasBalloonsRemaining()) {
             time++;
-
-            int escapedCount = board.tick();
+            board.tick();
 
             System.out.println("\n--- Temps t = " + time + " ---");
             board.displayBoard();
-
-            if (escapedCount > 0) {
-                for (int i = 0; i < escapedCount; i++) {
-                    System.out.println(">>> Un ballon est sorti du plateau au temps t = " + time);
-                }
-            }
         } 
 
         System.out.println("--- Tous les ballons ont fini leur parcours. Fin de la simulation. ---");
