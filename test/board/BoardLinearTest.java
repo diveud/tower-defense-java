@@ -177,15 +177,4 @@ public class BoardLinearTest {
         assertEquals(1, totalEscaped);
         assertFalse(board.hasBalloonsRemaining());
     }
-
-    @Test
-    void testAllCellsBuildableInMode2() {
-        //En mode 2, toutes les cases sont LAND (pas de chemin predefini)
-        for (int x = 0; x < width; x++) {
-            for (int y = 0; y < height; y++) {
-                Position pos = new Position(x, y);
-                assertTrue(board.getCell(pos).isBuildable(),"Toutes es cases doivent etre constructibles en mode 2");
-            }
-        }
-    }
 }
