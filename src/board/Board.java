@@ -120,6 +120,8 @@ public abstract class Board {
 
                 if (hasBalloon(x, y)) {
                     System.out.print(" B "); 
+                } else if (hasTower(x, y)) {
+                    System.out.print(" T ");
                 } else if (grid[x][y].getType() == CellType.PATH) {
                     System.out.print("   "); 
                 } else {
