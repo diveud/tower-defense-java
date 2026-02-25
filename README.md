@@ -139,6 +139,43 @@ Quelque changements sur le code + redéfinitions des noms de classes + début de
 Réorganisation de l'UML(flèches d'associations) + avancement sur Towers.
 
 #### Diagramme UML
+![](UML/UML3.png)
+
+#### Choix de modélisation
+
+Pour ce livrable, nous avons dû structurer le code pour gérer les 7 types de tours demandés et leurs projectiles respectifs. Voici les choix que nous avons faits.
+
+#### 1. Gestion des Tours : Utilisation de l'héritage
+Nous avons remarqué que toutes les tours (Singe, Canon, Glace, etc.) partagent les mêmes données de base :
+* Une position sur le plateau.
+* Une portée de tir (**range**).
+* Des dégâts (**damage**).
+* Une vitesse de tir (**fireRate**).
+
+Au lieu de recopier ces attributs dans chaque classe, nous avons créé une **classe abstraite `Tower`**.
+
+* Cela permet de "factoriser" le code. Par exemple, la gestion du temps de rechargement (le cooldown) est codée une seule fois dans la classe mère `Tower`.
+* Toutes les tours spécifiques (`DartMonkey`, `BombTower`, etc.) héritent de `Tower`. Elles n'ont plus qu'à définir leur comportement spécifique via une méthode abstraite `action()`.
+
+#### 2. Séparation Tours / Projectiles
+Nous avons décidé de séparer la logique de la tour et celle du projectile. La tour agit comme une "usine" : son seul rôle est de viser et de créer un objet `Projectile`.
+
+Nous avons créé une classe abstraite **`Projectile`**.
+* **Indépendance :** Une fois tiré, le projectile vit sa propre vie. Il a sa propre vitesse et se déplace vers la cible indépendamment de la tour.
+* **Types de dégâts :** Cela nous permet de gérer facilement les différences :
+    * Les **projectiles classiques** (Fléchettes, Aiguilles) touchent une seule cible et disparaissent.
+    * Les **projectiles de zone** (Bombes) utilisent une méthode `hit()` différente qui inflige des dégâts à tous les ballons dans un certain rayon autour de l'impact.
+
+#### 3. La Logique de Tir (Game Loop)
+Comme le jeu fonctionne en temps réel (le sujet précise "à chaque tic d'horloge"), nous avons intégré la gestion des tirs dans la méthode `tick()` du `Board`.
+
+Le fonctionnement est le suivant :
+1.  À chaque appel de `tick()`, on diminue le compteur de rechargement (`cooldown`) de chaque tour.
+2.  Si le compteur arrive à 0, la tour cherche une cible.
+3.  Règle de ciblage : On respecte la consigne en cherchant le ballon qui est "le plus proche de la fin du parcours" dans le rayon d'action.
+4.  Si une cible est trouvée, la méthode `action()` est appelée (création du projectile ou effet immédiat).
+
+Ce système nous semble le plus robuste pour garantir que les tours tirent au bon rythme tout en continuant de faire avancer les ballons.
 
 ### Atteinte des objectifs
 
