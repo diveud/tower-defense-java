@@ -52,7 +52,12 @@ public abstract class Board {
      */
     protected void updateBalloonTimers() {
         for (Balloon balloon : balloons) {
+            boolean wasFrozen = balloon.isFrozen();
             balloon.updateTimers();
+            
+            if (wasFrozen && !balloon.isFrozen()) {
+                System.out.println("Un ballon a redémarré");
+            }
         }
     }
 
