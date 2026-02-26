@@ -8,7 +8,7 @@ import util.Position;
  * Represents an abstract projectile fired by a tower.
  * Handles the physical movement towards a target and the impact logic.
  */
-public class Projectile {
+public abstract class Projectile {
     /** Current x coordinate of the projectile */
     protected double x;
 
@@ -26,4 +26,22 @@ public class Projectile {
 
     /** Flag indicating whether the projectile has reached its target */
     protected boolean hasHitTarget;
+
+    /**
+     * Create a Projectile at the given starting position.
+     * * @param startPos the initial position of the projectile (usually the tower's position)
+     * @param target   the balloon targeted by this projectile
+     * @param damage   the level of damage it will inflict on the balloon
+     * @param speed    the speed at which the projectile travels per tick
+     */
+    public Projectile(Position startPos, Balloon target, int damage, double speed) {
+        this.x = startPos.getX();
+        this.y = startPos.getY();
+        this.target = target;
+        this.damage = damage;
+        this.speed = speed;
+        this.hasHitTarget = false;
+    }
+
+    
 }
