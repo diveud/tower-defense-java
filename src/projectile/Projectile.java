@@ -74,4 +74,8 @@ public abstract class Projectile {
      */
     protected abstract void hit(List<Balloon> balloons);
 
+    public boolean hasHit(){
+        return hasHitTarget;
+    }
+
 }
