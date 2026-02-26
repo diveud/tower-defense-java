@@ -289,7 +289,7 @@ public abstract class Board {
         Iterator<Projectile> it = projectiles.iterator();
         while (it.hasNext()) {
             Projectile p = it.next();
-            p.move();
+            p.move(getBalloons());
             // on retire le projectile quand il a finit
             if (p.hasHit()) {
                 it.remove();
