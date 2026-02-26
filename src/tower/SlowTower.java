@@ -1,6 +1,7 @@
 package tower;
 
 import balloon.Balloon;
+import projectile.Projectile;
 import util.Position;
 import java.util.List;
 
