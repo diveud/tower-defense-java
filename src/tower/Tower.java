@@ -46,9 +46,24 @@ public abstract class Tower {
      * Advance the tower logic by one tick: decrement cooldown or fire.
      * @param balloons all balloons currently on the board
      * @param time     current tick number (for log messages)
+     * @return a Projectile if the tower shot, null if not
      */
-    public abstract void tick(List<Balloon> balloons, int time);
+    public Projectile tick(List<Balloon> balloons, int time) {
+        if (cooldown > 0) {
+            cooldown--;
+            return null;
+        }
 
+        List<Balloon> inRange = getBalloonsInRange(balloons);
+        Balloon target = getMostAdvanced(inRange);
+
+        if (target != null) {
+            cooldown = cadence;
+            return action(target);
+        }
+
+        return null;
+    }
     /**
      * Filter the given balloon list to those within this tower's range.
      * If range == -1, all balloons are returned.
