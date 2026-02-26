@@ -12,17 +12,23 @@ public class SniperMonkey extends Tower {
     }
 
     @Override
-    public void tick(List<Balloon> balloons, int time) {
-        if (cooldown > 0) {
-            cooldown--;
-            return;
-        }
-        List<Balloon> inRange = getBalloonsInRange(balloons);
-        Balloon target = getMostAdvanced(inRange);
-        if (target != null) {
-            target.takeDamage(damage);
-            System.out.println("[t=" + time + "] Sniper: ballon touché");
-            cooldown = cadence;
-        }
+    public Projectile action(Balloon target, int time) {
+        System.out.println("[t=" + time + "] Sniper: tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        return new VerySharpDartProjectile(this.pos, target, this.damage);
     }
+
+//    @Override
+//    public void tick(List<Balloon> balloons, int time) {
+//        if (cooldown > 0) {
+//            cooldown--;
+//            return;
+//        }
+//        List<Balloon> inRange = getBalloonsInRange(balloons);
+//        Balloon target = getMostAdvanced(inRange);
+//        if (target != null) {
+//            target.takeDamage(damage);
+//            System.out.println("[t=" + time + "] Sniper: ballon touché");
+//            cooldown = cadence;
+//        }
+//    }
 }

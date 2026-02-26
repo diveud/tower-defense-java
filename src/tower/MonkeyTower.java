@@ -11,18 +11,22 @@ public class MonkeyTower extends Tower {
         super(pos, 100, 10, 200, 1);
     }
 
-    @Override
-    public void tick(List<Balloon> balloons, int time) {
-        if (cooldown > 0) {
-            cooldown--;
-            return;
-        }
-        List<Balloon> inRange = getBalloonsInRange(balloons);
-        Balloon target = getMostAdvanced(inRange);
-        if (target != null) {
-            target.takeDamage(damage);
-            System.out.println("[t=" + time + "] Singe: ballon touché");
-            cooldown = cadence;
-        }
+    public Projectile action(Balloon target, int time) {
+        System.out.println("[t=" + time + "] Singe:  tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        return new DartProjectile(this.pos, target, this.damage);
     }
+//    @Override
+//    public void tick(List<Balloon> balloons, int time) {
+//        if (cooldown > 0) {
+//            cooldown--;
+//            return;
+//        }
+//        List<Balloon> inRange = getBalloonsInRange(balloons);
+//        Balloon target = getMostAdvanced(inRange);
+//        if (target != null) {
+//            target.takeDamage(damage);
+//            System.out.println("[t=" + time + "] Singe: ballon touché");
+//            cooldown = cadence;
+//        }
+//    }
 }

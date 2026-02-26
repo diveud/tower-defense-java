@@ -14,20 +14,12 @@ public class IceTower extends Tower {
     }
 
     @Override
-    public void tick(List<Balloon> balloons, int time) {
-        if (cooldown > 0) {
-            cooldown--;
-            return;
+    public Projectile action(Balloon target, int time) {
+        if (!target.isFrozen()) {
+            target.freeze(FREEZE_DURATION);
+            System.out.println("[t=" + time + "] Glace: ballon : " + target +" gelé");
+            return null;
         }
-        List<Balloon> inRange = getBalloonsInRange(balloons);
-        if (!inRange.isEmpty()) {
-            for (Balloon b : inRange) {
-                if (!b.isFrozen()) {
-                    b.freeze(FREEZE_DURATION);
-                    System.out.println("[t=" + time + "] Glace: ballon arrêté");
-                }
-            }
-            cooldown = cadence;
-        }
+        return null;
     }
 }

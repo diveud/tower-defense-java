@@ -11,18 +11,22 @@ public class NeedleTurret extends Tower {
         super(pos, 80, 12, 350, 1);
     }
 
-    @Override
-    public void tick(List<Balloon> balloons, int time) {
-        if (cooldown > 0) {
-            cooldown--;
-            return;
-        }
-        List<Balloon> inRange = getBalloonsInRange(balloons);
-        Balloon target = getMostAdvanced(inRange);
-        if (target != null) {
-            target.takeDamage(damage);
-            System.out.println("[t=" + time + "] Tourelle: ballon touché");
-            cooldown = cadence;
-        }
+    public Projectile action(Balloon target, int time) {
+        System.out.println("[t=" + time + "] Tourelle: tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        return new NeedleProjectile(this.pos, target, this.damage);
     }
+//    @Override
+//    public void tick(List<Balloon> balloons, int time) {
+//        if (cooldown > 0) {
+//            cooldown--;
+//            return;
+//        }
+//        List<Balloon> inRange = getBalloonsInRange(balloons);
+//        Balloon target = getMostAdvanced(inRange);
+//        if (target != null) {
+//            target.takeDamage(damage);
+//            System.out.println("[t=" + time + "] Tourelle: ballon touché");
+//            cooldown = cadence;
+//        }
+//    }
 }

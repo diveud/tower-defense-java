@@ -12,17 +12,22 @@ public class Gorilla extends Tower {
     }
 
     @Override
-    public void tick(List<Balloon> balloons, int time) {
-        if (cooldown > 0) {
-            cooldown--;
-            return;
-        }
-        List<Balloon> inRange = getBalloonsInRange(balloons);
-        Balloon target = getMostAdvanced(inRange);
-        if (target != null) {
-            target.takeDamage(damage);
-            System.out.println("[t=" + time + "] Gorille: ballon touché");
-            cooldown = cadence;
-        }
+    public Projectile action(Balloon target, int time) {
+        System.out.println("[t=" + time + "] Gorille: tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        return new SharpDartProjectile(this.pos, target, this.damage);
     }
+//    @Override
+//    public void tick(List<Balloon> balloons, int time) {
+//        if (cooldown > 0) {
+//            cooldown--;
+//            return;
+//        }
+//        List<Balloon> inRange = getBalloonsInRange(balloons);
+//        Balloon target = getMostAdvanced(inRange);
+//        if (target != null) {
+//            target.takeDamage(damage);
+//            System.out.println("[t=" + time + "] Gorille: ballon touché");
+//            cooldown = cadence;
+//        }
+//    }
 }

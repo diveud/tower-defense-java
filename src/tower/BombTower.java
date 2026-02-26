@@ -15,25 +15,31 @@ public class BombTower extends Tower {
     }
 
     @Override
-    public void tick(List<Balloon> balloons, int time) {
-        if (cooldown > 0) {
-            cooldown--;
-            return;
-        }
-        List<Balloon> inRange = getBalloonsInRange(balloons);
-        Balloon target = getMostAdvanced(inRange);
-        if (target != null) {
-            // Area-of-effect: hit all balloons within BLAST_RADIUS of the target
-            for (Balloon b : balloons) {
-                double dx = b.getX() - target.getX();
-                double dy = b.getY() - target.getY();
-                double dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist <= BLAST_RADIUS) {
-                    b.takeDamage(damage);
-                    System.out.println("[t=" + time + "] Bombe: ballon touché");
-                }
-            }
-            cooldown = cadence;
-        }
+    public Projectile action(Balloon target, int time) {
+        System.out.println("[t=" + time + "] Canon: tir bombe vers " + target);
+        return new BombProjectile(this.pos, target, this.damage);
     }
+
+//    @Override
+//    public void tick(List<Balloon> balloons, int time) {
+//        if (cooldown > 0) {
+//            cooldown--;
+//            return;
+//        }
+//        List<Balloon> inRange = getBalloonsInRange(balloons);
+//        Balloon target = getMostAdvanced(inRange);
+//        if (target != null) {
+//            // Area-of-effect: hit all balloons within BLAST_RADIUS of the target
+//            for (Balloon b : balloons) {
+//                double dx = b.getX() - target.getX();
+//                double dy = b.getY() - target.getY();
+//                double dist = Math.sqrt(dx * dx + dy * dy);
+//                if (dist <= BLAST_RADIUS) {
+//                    b.takeDamage(damage);
+//                    System.out.println("[t=" + time + "] Bombe: ballon touché");
+//                }
+//            }
+//            cooldown = cadence;
+//        }
+//    }
 }

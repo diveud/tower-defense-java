@@ -59,7 +59,7 @@ public abstract class Tower {
 
         if (target != null) {
             cooldown = cadence;
-            return action(target);
+            return action(target, time);
         }
 
         return null;
@@ -70,7 +70,7 @@ public abstract class Tower {
      * @param target the chosen target
      * @return the projectile if needed (freezing doesn't need a projectile)
      */
-    public abstract Projectile action(Balloon target);
+    public abstract Projectile action(Balloon target,int time);
 
     /**
      * Filter the given balloon list to those within this tower's range.
