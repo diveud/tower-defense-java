@@ -45,6 +45,10 @@ public abstract class Projectile {
         this.hasHitTarget = false;
     }
 
+    /**
+     * Check if the projectile has successfully hit its target.
+     * * @return true if the target has been hit, false otherwise
+     */
     public void move(List<Balloon> balloons){
         if (hasHitTarget || target == null) return;
         double dx = target.getX() - this.x;
@@ -62,6 +66,12 @@ public abstract class Projectile {
         }
     }
 
+
+    /**
+     * The specific action applied when the projectile hits its destination.
+     * Must be implemented by subclasses to define single-target or area-of-effect damage.
+     * * @param balloons the full list of balloons to allow for area-of-effect (AoE) logic
+     */
     protected abstract void hit(List<Balloon> balloons);
 
 }
