@@ -4,6 +4,8 @@ import balloon.Balloon;
 import board.Board;
 import util.Position;
 
+import java.util.List;
+
 /**
  * Represents an abstract projectile fired by a tower.
  * Handles the physical movement towards a target and the impact logic.
@@ -43,5 +45,23 @@ public abstract class Projectile {
         this.hasHitTarget = false;
     }
 
-    
+    public void move(List<Balloon> balloons){
+        if (hasHitTarget || target == null) return;
+        double dx = target.getX() - this.x;
+        double dy = target.getY() - this.y;
+        double distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance <= speed) {
+            this.x = target.getX();
+            this.y = target.getY();
+            this.hit(balloons);
+            this.hasHitTarget = true;
+        } else {
+            this.x += (dx / distance) * speed;
+            this.y += (dy / distance) * speed;
+        }
+    }
+
+    protected abstract void hit(List<Balloon> balloons);
+
 }

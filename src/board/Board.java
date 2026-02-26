@@ -1,5 +1,5 @@
 package board;
-
+import projectile.Projectile;
 import balloon.Balloon;
 import java.util.ArrayList;
 import java.util.Iterator;
