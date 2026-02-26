@@ -2,6 +2,7 @@ package board;
 
 import balloon.Balloon;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.Random;
 import tower.Tower;
 import tower.MonkeyTower;
@@ -23,11 +24,13 @@ public abstract class Board {
     private final Cell[][] grid;
 
     // List of Balloon present on the board
-    private final ArrayList<Balloon> balloons;
+    private final ArrayList<Balloon> balloons = new ArrayList<>();
 
     // List of Towers
     private final ArrayList<Tower> towers = new ArrayList<>();
 
+    // List of every present projectile
+    private final ArrayList<Projectile> projectiles = new ArrayList<>();
     // Current tick counter
     protected int tickCount = 0;
 
@@ -46,7 +49,6 @@ public abstract class Board {
                 grid[x][y] = new Cell(new Position(x, y), CellType.LAND);
             }
         }
-        this.balloons = new ArrayList<>();
     }
 
      /**
@@ -274,20 +276,36 @@ public abstract class Board {
      */
     protected void attack() {
         tickCount++;
+
+        //on ajoute les projectiles sur le board
         for (Tower t : towers) {
-            t.tick(getBalloons(), tickCount);
+            Projectile p = t.tick(getBalloons(), tickCount);
+            if (p != null) {
+                this.projectiles.add(p);
+            }
         }
 
-        java.util.Iterator<Balloon> iterator = balloons.iterator();
-        while (iterator.hasNext()) {
-            Balloon b = iterator.next();
+        // on deplace les projectiles
+        Iterator<Projectile> it = projectiles.iterator();
+        while (it.hasNext()) {
+            Projectile p = it.next();
+            p.move();
+            // on retire le projectile quand il a finit
+            if (p.hasHit()) {
+                it.remove();
+            }
+        }
+
+        // on enlève les ballons qui ont éclaté
+        Iterator<Balloon> itBalloon = balloons.iterator();
+        while (itBalloon.hasNext()) {
+            Balloon b = itBalloon.next();
             if (b.getHp() <= 0) {
-                System.out.println("[t=" + tickCount + "] Un ballon a été détruit");
-                iterator.remove();
+                itBalloon.remove();
+                System.out.println("[t=" + tickCount + "] Un ballon a été détruit ! Ballons restant : " + balloons.size());
             }
         }
     }
-
     /**
      * Place amountPerType towers of each of the 7 types on random buildable cells.
      * @param amountPerType number of towers to place per tower type
