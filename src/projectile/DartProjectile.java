@@ -10,6 +10,10 @@ public class DartProjectile extends Projectile {
 
         super(startPos,target,damage,2.0);
     }
-
+    @Override
+    protected void hit(List<Balloon> balloons) {
+        target.takeDamage(this.damage);
+        System.out.println("   -> Fléchette : impact sur le ballon ! (" + damage + " dégâts)");
+    }
 
 }
