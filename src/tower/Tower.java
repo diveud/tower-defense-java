@@ -64,6 +64,14 @@ public abstract class Tower {
 
         return null;
     }
+
+    /**
+     * The specific action of the tower (shot, freeze, slow...)
+     * @param target the chosen target
+     * @return the projectile if needed (freezing doesn't need a projectile)
+     */
+    public abstract Projectile action(Balloon target);
+
     /**
      * Filter the given balloon list to those within this tower's range.
      * If range == -1, all balloons are returned.
