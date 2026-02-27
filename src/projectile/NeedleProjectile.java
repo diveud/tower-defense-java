@@ -9,7 +9,7 @@ import java.util.List;
  * This projectile travels faster than a standard dart towards a single target
  * and deals direct damage upon impact.
  */
-public class NeedleProjectile extends Projectile {
+public class NeedleProjectile extends DirectProjectile {
 
     /**
      * Create a NeedleProjectile at the given starting position.
@@ -19,17 +19,7 @@ public class NeedleProjectile extends Projectile {
      * @param damage   the amount of damage inflicted on the target balloon
      */
     public NeedleProjectile(Position startPos, Balloon target, int damage) {
-        super(startPos, target, damage, 2.5);
+        super(startPos, target, damage, 2.5, "Aiguille");
     }
 
-    /**
-     * Trigger the impact effect upon reaching the target.
-     * The needle deals its damage exclusively to its tracked target.
-     * * @param balloons the full list of balloons currently on the board (ignored by single-target projectiles)
-     */
-    @Override
-    protected void hit(List<Balloon> balloons) {
-        target.takeDamage(this.damage);
-        System.out.println("   -> Aiguille : impact sur le ballon ! (" + damage + " dégâts)");
-    }
 }

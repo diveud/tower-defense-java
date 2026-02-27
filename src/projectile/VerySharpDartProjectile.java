@@ -9,7 +9,7 @@ import java.util.List;
  * This projectile travels extremely fast towards a single target
  * and deals heavy direct damage upon impact.
  */
-public class VerySharpDartProjectile extends Projectile {
+public class VerySharpDartProjectile extends DirectProjectile {
 
     /**
      * Create a VerySharpDartProjectile at the given starting position.
@@ -20,17 +20,8 @@ public class VerySharpDartProjectile extends Projectile {
      * @param damage   the amount of damage inflicted on the target balloon
      */
     public VerySharpDartProjectile(Position startPos, Balloon target, int damage) {
-        super(startPos, target, damage, 6.0);
+        super(startPos, target, damage, 6.0, "Fléchette de sniper");
     }
 
-    /**
-     * Trigger the impact effect upon reaching the target.
-     * The very sharp dart deals its heavy damage exclusively to its tracked target.
-     * * @param balloons the full list of balloons currently on the board (ignored by single-target projectiles)
-     */
-    @Override
-    protected void hit(List<Balloon> balloons) {
-        target.takeDamage(this.damage);
-        System.out.println("   -> Fléchette de sniper : impact fatal ! (" + damage + " dégâts)");
-    }
+
 }

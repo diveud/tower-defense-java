@@ -9,7 +9,7 @@ import java.util.List;
  * This projectile travels faster than standard darts towards a single target
  * and deals direct damage upon impact.
  */
-public class SharpDartProjectile extends Projectile {
+public class SharpDartProjectile extends DirectProjectile {
 
     /**
      * Create a SharpDartProjectile at the given starting position.
@@ -19,17 +19,6 @@ public class SharpDartProjectile extends Projectile {
      * @param damage   the amount of damage inflicted on the target balloon
      */
     public SharpDartProjectile(Position startPos, Balloon target, int damage) {
-        super(startPos, target, damage, 3.0);
-    }
-
-    /**
-     * Trigger the impact effect upon reaching the target.
-     * The sharp dart deals its damage exclusively to its tracked target.
-     * * @param balloons the full list of balloons currently on the board (ignored by single-target projectiles)
-     */
-    @Override
-    protected void hit(List<Balloon> balloons) {
-        target.takeDamage(this.damage);
-        System.out.println("   -> Fléchette pointue : impact sur le ballon ! (" + damage + " dégâts)");
+        super(startPos, target, damage, 3.0, "Fléchette pointue");
     }
 }
