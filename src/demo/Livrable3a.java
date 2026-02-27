@@ -5,6 +5,7 @@ import balloon.L1RedBalloon;
 import balloon.L2BlueBalloon;
 import balloon.L4GreenBalloon;
 import board.BoardRandom;
+import tower.*;
 import util.Position;
 import java.util.Random;
 
@@ -32,29 +33,45 @@ public class Livrable3a {
         board.displayBoard();
         System.out.println("----------------------");
 
-        Position startPos = board.getPath().get(0);
-        Random random = new Random();
 
-        System.out.println("Création de " + nbBalloons + " ballons...");
-        for (int i = 0; i < nbBalloons; i++) {
-            double speed = 0.3 + random.nextDouble() * 0.7;
-            int type = random.nextInt(3);
-            Balloon b;
-            switch (type) {
-                case 0:  b = new L1RedBalloon(startPos, speed);  break;
-                case 1:  b = new L2BlueBalloon(startPos, speed); break;
-                default: b = new L4GreenBalloon(startPos, speed);
+        // placements des differenycs types de tours
+        System.out.println("\n--- Placement des tours (2 de chaque type) ---");
+
+        // Liste des noms de classes ou types pour l'affichage
+        String[] towerTypes = {"Monkey", "Gorilla", "Bomb", "Ice", "Slow", "Needle", "Sniper"};
+        Random rand = new Random();
+
+        for (String type : towerTypes) {
+            int placedCount = 0;
+
+            while (placedCount < 2) {
+
+                int x = rand.nextInt(width);
+                int y = rand.nextInt(height);
+                Position pos = new Position(x, y);
+
+                if (board.getCell(pos).isBuildable() && !board.hasTower(x, y)) {
+
+                    Tower t = null;
+                    switch (type) {
+                        case "Monkey": t = new MonkeyTower(pos); break;
+                        case "Gorilla": t = new Gorilla(pos); break;
+                        case "Bomb": t = new BombTower(pos); break;
+                        case "Ice": t = new IceTower(pos); break;
+                        case "Slow": t = new SlowTower(pos); break;
+                        case "Needle": t = new NeedleTurret(pos); break;
+                        case "Sniper": t = new SniperMonkey(pos); break;
+                    }
+
+                    if (t != null) {
+                        board.addTower(t);
+                        board.getCell(pos).addTower(t);
+                        placedCount++;
+                    }
+                }
             }
-            board.addBalloon(b);
-            System.out.println(" -> Ballon " + (i + 1)
-                    + " (niveau " + (type == 0 ? 1 : type == 1 ? 2 : 4) + ")"
-                    + " vitesse=" + String.format("%.2f", speed));
+            if (placedCount < 2) {
+                System.out.println("Attention : Pas assez de place pour toutes les tours de type " + type);
+            }
         }
-
-        System.out.println("\n--- Début de la simulation ---");
-        while (board.hasBalloonsRemaining()) {
-            board.tick();
-        }
-        System.out.println("--- Fin de la simulation ---");
-    }
 }
