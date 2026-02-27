@@ -43,11 +43,12 @@ public class Livrable3b {
             double speed = 0.3 + random.nextDouble() * 0.7;
             int type = random.nextInt(3);
             Balloon b;
-            switch (type) {
+            switch (type){
                 case 0:  b = new L1RedBalloon(starts.get(i),  speed, directions.get(i)); break;
                 case 1:  b = new L2BlueBalloon(starts.get(i), speed, directions.get(i)); break;
                 default: b = new L4GreenBalloon(starts.get(i), speed, directions.get(i));
             }
+
             board.addBalloon(b);
             System.out.println(" -> Ballon " + (i + 1)
                     + " (niveau " + (type == 0 ? 1 : type == 1 ? 2 : 4) + ")"
@@ -55,10 +56,22 @@ public class Livrable3b {
                     + " vitesse=" + String.format("%.2f", speed));
         }
 
-        System.out.println("\n--- Début de la simulation ---");
-        while (board.hasBalloonsRemaining()) {
+        // 5. Boucle de simulation
+        System.out.println("\n--- DÉBUT DE LA SIMULATION ---");
+        board.displayBoard();
+
+        int tickCount = 0;
+        int maxTicks = 10000; // Sécurité anti-boucle infinie
+
+        while (board.hasBalloonsRemaining() && tickCount < maxTicks) {
+            tickCount++;
             board.tick();
+            board.displayBoard();
         }
-        System.out.println("--- Fin de la simulation ---");
+
+        System.out.println("--- FIN DE LA SIMULATION (Total ticks: " + tickCount + ") ---");
+        if (tickCount >= maxTicks) {
+            System.out.println("Arrêt forcé : simulation trop longue.");
+        }
     }
 }
