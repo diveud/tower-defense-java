@@ -85,7 +85,6 @@ public class Livrable3a {
         Position startPos = board.getPath().get(0);
 
         for (int i = 0; i < nbBalloons; i++) {
-            // Vitesse aléatoire entre 0.5 et 1.2 par exemple
             double speed = 0.5 + rand.nextDouble() * 0.7;
             int balloonType = rand.nextInt(3); // 0, 1 ou 2
 
