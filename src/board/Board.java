@@ -277,7 +277,6 @@ public abstract class Board {
     protected void attack() {
         tickCount++;
 
-        //on ajoute les projectiles sur le board
         for (Tower t : towers) {
             Projectile p = t.tick(getBalloons(), tickCount);
             if (p != null) {
@@ -285,24 +284,21 @@ public abstract class Board {
             }
         }
 
-        // on deplace les projectiles
         Iterator<Projectile> it = projectiles.iterator();
         while (it.hasNext()) {
             Projectile p = it.next();
             p.move(getBalloons());
-            // on retire le projectile quand il a finit
             if (p.hasHit()) {
                 it.remove();
             }
         }
 
-        // on enlève les ballons qui ont éclaté
         Iterator<Balloon> itBalloon = balloons.iterator();
         while (itBalloon.hasNext()) {
             Balloon b = itBalloon.next();
             if (b.getHp() <= 0) {
                 itBalloon.remove();
-                System.out.println("[t=" + tickCount + "] Un ballon a été détruit ! Ballons restant : " + balloons.size());
+                System.out.println("[t=" + tickCount + "] Un ballon a été détruit !");
             }
         }
     }

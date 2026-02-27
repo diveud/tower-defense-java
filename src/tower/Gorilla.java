@@ -15,7 +15,7 @@ public class Gorilla extends Tower {
 
     @Override
     public Projectile action(Balloon target, int time) {
-        System.out.println("[t=" + time + "] Gorille: tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        //System.out.println("[t=" + time + "] Gorille: tir vers" + target + "(PV restants: " + target.getHp() + ")");
         return new SharpDartProjectile(this.pos, target, this.damage);
     }
 //    @Override

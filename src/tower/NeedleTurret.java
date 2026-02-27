@@ -14,7 +14,7 @@ public class NeedleTurret extends Tower {
     }
 
     public Projectile action(Balloon target, int time) {
-        System.out.println("[t=" + time + "] Tourelle: tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        //System.out.println("[t=" + time + "] Tourelle: tir vers" + target + "(PV restants: " + target.getHp() + ")");
         return new NeedleProjectile(this.pos, target, this.damage);
     }
 //    @Override

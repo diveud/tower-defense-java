@@ -101,6 +101,24 @@ public class Livrable3a {
                 System.out.println(" -> Ballon " + (i+1) + " (Type: " + b.getClass().getSimpleName() + ", PV: " + b.getHp() + ")");
             }
         }
+
+        // 5. Boucle de simulation
+        System.out.println("\n--- DÉBUT DE LA SIMULATION ---");
+        board.displayBoard();
+
+        int tickCount = 0;
+        int maxTicks = 10000; // Sécurité anti-boucle infinie
+
+        while (board.hasBalloonsRemaining() && tickCount < maxTicks) {
+            tickCount++;
+            board.tick();
+            board.displayBoard();
+        }
+
+        System.out.println("--- FIN DE LA SIMULATION (Total ticks: " + tickCount + ") ---");
+        if (tickCount >= maxTicks) {
+            System.out.println("Arrêt forcé : simulation trop longue.");
+        }
+    }
     }
 
-}
