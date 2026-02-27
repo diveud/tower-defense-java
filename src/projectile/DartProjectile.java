@@ -8,7 +8,7 @@ import java.util.List;
  * Represents a standard dart projectile fired by basic towers (e.g., MonkeyTower).
  * This projectile travels towards a single target and deals direct damage upon impact.
  */
-public class DartProjectile extends Projectile {
+public class DartProjectile extends DirectProjectile {
 
     /**
      * Create a DartProjectile at the given starting position.
@@ -19,18 +19,9 @@ public class DartProjectile extends Projectile {
      */
     public DartProjectile(Position startPos, Balloon target, int damage){
 
-        super(startPos,target,damage,2.0);
+        super(startPos,target,damage,2.0, "Fléchette");
     }
 
-    /**
-     * Trigger the impact effect upon reaching the target.
-     * The dart deals its damage exclusively to its tracked target.
-     * * @param balloons the full list of balloons currently on the board (ignored by single-target projectiles)
-     */
-    @Override
-    protected void hit(List<Balloon> balloons) {
-        target.takeDamage(this.damage);
-        System.out.println("   -> Fléchette : impact sur le ballon ! (" + damage + " dégâts)");
-    }
+
 
 }
