@@ -74,4 +74,33 @@ public class Livrable3a {
                 System.out.println("Attention : Pas assez de place pour toutes les tours de type " + type);
             }
         }
+
+        //Création et ajout des ballons
+        System.out.println("--- Création de " + nbBalloons + " ballons ---");
+        if (board.getPath().isEmpty()) {
+            System.out.println("Erreur critique : Pas de chemin généré !");
+            return;
+        }
+
+        Position startPos = board.getPath().get(0);
+
+        for (int i = 0; i < nbBalloons; i++) {
+            // Vitesse aléatoire entre 0.5 et 1.2 par exemple
+            double speed = 0.5 + rand.nextDouble() * 0.7;
+            int balloonType = rand.nextInt(3); // 0, 1 ou 2
+
+            Balloon b;
+            switch (balloonType) {
+                case 0: b = new L1RedBalloon(startPos, speed); break;
+                case 1: b = new L2BlueBalloon(startPos, speed); break;
+                default: b = new L4GreenBalloon(startPos, speed); break;
+            }
+
+            boolean added = board.addBalloon(b);
+            if (added) {
+                System.out.println(" -> Ballon " + (i+1) + " (Type: " + b.getClass().getSimpleName() + ", PV: " + b.getHp() + ")");
+            }
+        }
+    }
+
 }
