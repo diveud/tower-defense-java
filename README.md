@@ -142,7 +142,7 @@ Réorganisation de l'UML(flèches d'associations) + avancement sur Towers.
 Avancement le diagramme UML
 
 - Semaine 4 : 
-Ajouts des nouvelles classes dans le code et modifications des autres si nécéssaire
+Ajouts des nouvelles classes dans le code et modifications des autres si nécéssaire, nous avons eu pas mal de soucis d'organisation autour des modélisations des tours/projectile, ce qui fais que nous avons eu du retard pour rendre ce livrable, veuillez nous excuser.
 
 #### Diagramme UML
 ![](UML/UML3.png)

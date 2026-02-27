@@ -13,8 +13,8 @@ docs:
 	javadoc -d docs -sourcepath src -subpackages balloon:board:demo:game:util
 
 jar:
-	jar cfe livrable2a.jar demo.Livrable2a -C classes .
-	jar cfe livrable2b.jar demo.Livrable2b -C classes .
+	jar cfe livrable3a.jar demo.Livrable3a -C classes .
+	jar cfe livrable3b.jar demo.Livrable3b -C classes .
 
 runtests :
 	java -jar junit-console.jar --class-path classes:test/classes --scan-class-path
@@ -24,4 +24,5 @@ clean:
 	rm -rf classes
 	rm -rf test/classes
 	rm -rf out/
+	rm -rf *.jar
 
