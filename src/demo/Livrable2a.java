@@ -22,7 +22,6 @@ public class Livrable2a {
         int nbBalloons = Integer.parseInt(args[2]);
 
         BoardRandom board1 = new BoardRandom(width, height);
-        board1.placeRandomTowers(2);
         System.out.println("--- Plateau généré ---");
         board1.displayBoard();
         System.out.println("----------------------");
