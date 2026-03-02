@@ -24,7 +24,6 @@ public class Livrable2b {
         int nbChemin = Integer.parseInt(args[2]);
 
         BoardLinear board = new BoardLinear(width, height, nbChemin);
-        board.placeRandomTowers(2);
         System.out.println("--- Plateau généré ---");
         board.displayBoard();
         System.out.println("----------------------");
