@@ -1,5 +1,5 @@
 .PHONY: all
-all: docs tests clean
+all: classes docs
 
 classes:
 	@mkdir -p classes
@@ -24,5 +24,6 @@ clean:
 	rm -rf classes
 	rm -rf test/classes
 	rm -rf out/
-	rm -rf *.jar
+	rm -rf livrable3a.jar
+	rm -rf livrable3b.jar
 
