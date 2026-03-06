@@ -186,6 +186,9 @@ Ce système nous semble le plus robuste pour garantir que les tours tirent au bo
 ### Atteinte des objectifs
 
 ### Difficultés restant à résoudre
+- Répétition de code dans les livrables
+- Limiter le nb de chemins 
+- Vérifier que l'uml est bien décrit (pour les sous-classes de Projectile et Tower)
 
 ## Livrable 4
 
