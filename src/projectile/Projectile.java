@@ -74,9 +74,7 @@ public abstract class Projectile {
      */
     protected abstract void hit(List<Balloon> balloons);
 
-    /**
-     * L'effet spécifique à appliquer lors de l'impact (dégâts, explosion, etc.)
-     */
+
     public boolean hasHit(){
         return hasHitTarget;
     }
