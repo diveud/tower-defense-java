@@ -268,6 +268,18 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+
+- Début du travail sur le **livrable 4** concernant la **gestion des évolutions des tours**.
+- Réflexion en équipe sur la **modélisation des améliorations des tours** dans le jeu.
+- Mise à jour et discussion autour du **diagramme UML** afin d’intégrer les différentes évolutions possibles (augmentation de la **portée**, de la **cadence**, de la **puissance**, ou **changement de projectile**).
+- Début de la réflexion sur **l’implémentation des améliorations dans le code**, notamment :
+  - comment appliquer une amélioration à une tour existante,
+  - comment gérer le **coût des évolutions**,
+  - comment gérer les **restrictions selon le type de tour**.
+- Travail sur la **correction du livrable 3** en prenant en compte les remarques du professeur.
+- Discussion en équipe pour **analyser les retours du professeur** et décider des modifications à apporter.
+- Échanges au sein du groupe pour **clarifier certains choix de conception** et **répartir les tâches** pour la suite du projet.
+- 
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine et répartition du travail par membre
