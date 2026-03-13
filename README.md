@@ -291,7 +291,15 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+- Création de l'architecture pour les évolutions des tours (Livrable 4) avec une classe abstraite `Evolution`.
+- Création de deux types d'évolutions : une pour les statistiques (`StatEvolution`) et une pour changer d'arme (`ProjectileEvolution`).
+- Mise à jour de la classe `Tower` pour ajouter les listes des évolutions disponibles et appliquées, et les méthodes pour les équiper/retirer.
+- Ajout des valeurs exactes du sujet (coûts, bonus de portée/cadence/puissance) dans les constructeurs de chaque tour.
+- debut du code
+- applications des remarques données par la prof sur les livrables précedents
+
 ### Difficultés rencontrées
+- Trouver la meilleure façon de coder l'amélioration de la `BombTower` (Extra bombe) sans tout mélanger avec les améliorations de statistiques classiques.
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
