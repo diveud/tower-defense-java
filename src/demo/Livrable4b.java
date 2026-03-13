@@ -26,6 +26,11 @@ public class Livrable4b {
             System.out.println("Usage: java demo.Livrable3b <largeur> <hauteur> <nbChemins>");
             System.out.println("Valeurs par défaut : 12 8 4");
         }
+        if (nbPaths > (width * height)){
+            System.out.println("Le nombre de chemins depase la limite");
+            System.out.println("Utilisaton de valeur par defaut : 4");
+            nbPaths = 4;
+        }
 
         BoardLinear board = new BoardLinear(width, height, nbPaths);
         board.placeRandomTowers(2);
@@ -38,8 +43,8 @@ public class Livrable4b {
         List<Direction> directions = board.getPathDirections();
         Random random = new Random();
 
-        System.out.println("Création d'un ballon par chemin (" + starts.size() + " chemins)...");
-        for (int i = 0; i < starts.size(); i++) {
+        System.out.println("Création d'un ballon par chemin (" + nbPaths + " chemins)...");
+        for (int i = 0; i < nbPaths; i++) {
             double speed = 0.3 + random.nextDouble() * 0.7;
             int type = random.nextInt(3);
             Balloon b;
