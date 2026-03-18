@@ -26,7 +26,7 @@ public class Livrable4b {
             System.out.println("Usage: java demo.Livrable3b <largeur> <hauteur> <nbChemins>");
             System.out.println("Valeurs par défaut : 12 8 4");
         }
-        if (nbPaths > (width * height)){
+        if (nbPaths > (width + height)){
             System.out.println("Le nombre de chemins depase la limite");
             System.out.println("Utilisaton de valeur par defaut : 4");
             nbPaths = 4;
