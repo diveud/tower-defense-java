@@ -43,9 +43,10 @@ public class Livrable4a {
 
         for (String type : towerTypes) {
             int placedCount = 0;
+            int attempts = 0;
 
-            while (placedCount < 2) {
-
+            while (placedCount < 2 && attempts < 100) {
+                attempts++;
                 int x = rand.nextInt(width);
                 int y = rand.nextInt(height);
                 Position pos = new Position(x, y);

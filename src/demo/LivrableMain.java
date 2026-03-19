@@ -17,6 +17,8 @@ public class LivrableMain {
         while (board.hasBalloonsRemaining() && tickCount < maxTicks) {
             tickCount++;
             board.tick();
+            System.out.println("\n");
+            System.out.println("========== " + (tickCount * TICK_MS) + "ms ==========");
             board.displayBoard();
 
             try {
