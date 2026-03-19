@@ -15,7 +15,7 @@ public class SniperMonkey extends Tower {
 
     @Override
     public Projectile action(Balloon target, int time) {
-        //System.out.println("[t=" + time + "] Sniper: tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        //System.out.println("[t=" + (time * 100) + "ms] Sniper: tir vers" + target + "(PV restants: " + target.getHp() + ")");
         return new VerySharpDartProjectile(this.pos, target, this.damage);
     }
 

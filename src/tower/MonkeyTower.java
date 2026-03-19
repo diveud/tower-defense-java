@@ -14,7 +14,7 @@ public class MonkeyTower extends Tower {
     }
 
     public Projectile action(Balloon target, int time) {
-        //System.out.println("[t=" + time + "] Singe:  tir vers" + target + "(PV restants: " + target.getHp() + ")");
+        //System.out.println("[t=" + (time * 100) + "ms] Singe:  tir vers" + target + "(PV restants: " + target.getHp() + ")");
         return new DartProjectile(this.pos, target, this.damage);
     }
 //    @Override

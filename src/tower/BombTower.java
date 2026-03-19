@@ -18,7 +18,7 @@ public class BombTower extends Tower {
 
     @Override
     public Projectile action(Balloon target, int time) {
-        //System.out.println("[t=" + time + "] Canon: tir bombe vers " + target);
+        //System.out.println("[t=" + (time * 100) + "ms] Canon: tir bombe vers " + target);
         return new BombProjectile(this.pos, target, this.damage);
     }
 
