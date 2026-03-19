@@ -70,7 +70,7 @@ public abstract class Board {
             balloon.updateTimers();
 
             if (wasFrozen && !balloon.isFrozen()) {
-                System.out.println("[t=" + tickCount + "] Un ballon a redémarré");
+                System.out.println(t() + " Un ballon a redémarré");
             }
         }
     }
@@ -251,6 +251,14 @@ public abstract class Board {
     }
 
     /**
+     * ticks en ms
+     * @return ticks en ms
+     */
+    protected String t() {
+        return "[t = " + (tickCount * 100) + "ms]";
+    }
+
+    /**
      * add a tower to board
      * @param t
      */
@@ -298,7 +306,7 @@ public abstract class Board {
             Balloon b = itBalloon.next();
             if (b.getHp() <= 0) {
                 itBalloon.remove();
-                System.out.println("[t=" + tickCount + "] Un ballon a été détruit !");
+                System.out.println(t() + " Un ballon a été détruit !");
             }
         }
     }

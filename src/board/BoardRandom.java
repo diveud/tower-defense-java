@@ -56,7 +56,7 @@ public class BoardRandom extends Board {
             if (balloon.hasFinishedPath(path.size())) {
                 iterator.remove();
                 escaped++;
-                System.out.println("[t=" + tickCount + "] Un ballon est sorti du plateau");
+                System.out.println(t() + "Un ballon est sorti du plateau");
             }
         }
         return escaped;
