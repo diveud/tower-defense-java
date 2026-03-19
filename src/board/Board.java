@@ -187,11 +187,11 @@ public abstract class Board {
         int x = (int) balloon.getX();
         int y = (int) balloon.getY();
 
-        if (countBalloons(x, y) < 10) {
+        if (balloons.size() < 100) {
             this.balloons.add(balloon);
             return true;
         } else {
-            System.out.println("La case de départ contient déjà 10 ballons (limite 10 par case)");
+            System.out.println("LIMITE 100 BALLONS PAR PLATEAU");
             return false;
         }
     }

@@ -99,6 +99,8 @@ public class Livrable4a {
             boolean added = board.addBalloon(b);
             if (added) {
                 System.out.println(" -> Ballon " + (i+1) + " (Type: " + b.getClass().getSimpleName() + ", PV: " + b.getHp() + ")");
+            } else {
+                break;
             }
         }
 
