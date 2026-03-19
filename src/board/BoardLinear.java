@@ -39,15 +39,27 @@ public class BoardLinear  extends Board {
                 for (int x = 0; x < width; x++) {
                     getCell(new Position(x, y)).setType(CellType.PATH);
                 }
-                pathStarts.add(new Position(0, y)); 
-                pathDirections.add(Direction.RIGHT);
+                boolean leftRight = random.nextBoolean();
+                if (leftRight) {
+                    pathStarts.add(new Position(0, y));
+                    pathDirections.add(Direction.RIGHT);
+                } else {
+                    pathStarts.add(new Position(width - 1, y));
+                    pathDirections.add(Direction.LEFT);
+                }
             } else {
                 int x = random.nextInt(width);
                 for (int y = 0; y < height; y++) {
                     getCell(new Position(x, y)).setType(CellType.PATH);
                 }
-                pathStarts.add(new Position(x, 0)); 
-                pathDirections.add(Direction.DOWN);
+                boolean upDown = random.nextBoolean();
+                if (upDown) {
+                    pathStarts.add(new Position(x, 0));
+                    pathDirections.add(Direction.DOWN);
+                } else {
+                    pathStarts.add(new Position(x, height - 1));
+                    pathDirections.add(Direction.UP);
+                }
             }
         }
     }
