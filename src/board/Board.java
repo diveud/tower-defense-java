@@ -314,31 +314,5 @@ public abstract class Board {
      * Place amountPerType towers of each of the 7 types on random buildable cells.
      * @param amountPerType number of towers to place per tower type
      */
-    public void placeRandomTowers(int amountPerType) {
-        Random random = new Random();
-        for (int type = 0; type < 7; type++) {
-            int placed = 0;
-            int attempts = 0;
-            while (placed < amountPerType && attempts < 10000) {
-                attempts++;
-                int x = random.nextInt(width);
-                int y = random.nextInt(height);
-                Position pos = new Position(x, y);
-                if (getCell(pos).isBuildable()) {
-                    Tower t;
-                    switch (type) {
-                        case 0:  t = new MonkeyTower(pos);  break;
-                        case 1:  t = new NeedleTurret(pos); break;
-                        case 2:  t = new SniperMonkey(pos); break;
-                        case 3:  t = new BombTower(pos);    break;
-                        case 4:  t = new Gorilla(pos);      break;
-                        case 5:  t = new IceTower(pos);     break;
-                        default: t = new SlowTower(pos);    break;
-                    }
-                    addTower(t);
-                    placed++;
-                }
-            }
-        }
-    }
+    protected abstract void placeRandomTowers(int amountPerType);
 }
