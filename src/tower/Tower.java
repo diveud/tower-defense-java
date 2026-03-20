@@ -178,4 +178,28 @@ public abstract class Tower {
     public double getRange(){
         return this.range;
     }
+
+    /**
+     * change tower damage
+     * @param d new damage
+     */
+    public void setDamage(int d){
+        this.damage = d;
+    }
+
+    /**
+     * change tower cadence 
+     * @param c new cadence
+     */
+    public void setCadence(int c){
+        this.cadence = c;
+    }
+
+    /**
+     * change tower range
+     * @param r range
+     */
+    public void setRange(double r){
+        this.range = r;
+    }
 }
