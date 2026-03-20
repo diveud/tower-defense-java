@@ -307,8 +307,15 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+- correction des bugs d'affichage dans BoardLinear: les chemains peuvent plus se superposer
+- correction du placement des tours : on peut desormais placer des tours sur les chemains de boardlinear
+- un peu de nettoyage dans les main et creation d'une classe mere `LivrableMain`
+- code de la classe `Evolution` et `StatEvolution` qui gerent les calculs
+- debut de code de `ProjectileEvolution`
+
 ### Difficultés rencontrées
 
+- Faire attention avec les types en Java (`double` vs `int`) quand on calcule les pourcentages d'amélioration pour la cadence.
 ### Objectifs pour la semaine et répartition du travail par membre
 
 ## Semaine 10
