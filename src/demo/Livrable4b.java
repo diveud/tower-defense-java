@@ -44,7 +44,7 @@ public class Livrable4b {
         Random random = new Random();
 
         System.out.println("Création d'un ballon par chemin (" + nbPaths + " chemins)...");
-        for (int i = 0; i < nbPaths; i++) {
+        for (int i = 0; i < starts.size(); i++) {
             double speed = 0.3 + random.nextDouble() * 0.7;
             int type = random.nextInt(3);
             Balloon b;

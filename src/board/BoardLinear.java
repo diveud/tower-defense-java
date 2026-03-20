@@ -39,34 +39,46 @@ public class BoardLinear  extends Board {
      */
     public void initLinearPaths(int nbChemin) {
         Random random = new Random();
-        for (int i = 0; i < nbChemin; i++) {
+        List<Integer> rows = new ArrayList<>();
+        List<Integer> cols = new ArrayList<>();
+        int placed = 0;
+        while (placed < nbChemin) {
             boolean isHorizontal = random.nextBoolean();
             
             if (isHorizontal) {
                 int y = random.nextInt(height);
-                for (int x = 0; x < width; x++) {
+                if(!rows.contains(y)){
+                    rows.add(y);
+                    for (int x = 0; x < width; x++) {
                     getCell(new Position(x, y)).setType(CellType.PATH);
+                    }
+                    boolean leftRight = random.nextBoolean();
+                    if (leftRight) {
+                        pathStarts.add(new Position(0, y));
+                        pathDirections.add(Direction.RIGHT);
+                    } else {
+                        pathStarts.add(new Position(width - 1, y));
+                        pathDirections.add(Direction.LEFT);
+                    }
+                    placed++;
                 }
-                boolean leftRight = random.nextBoolean();
-                if (leftRight) {
-                    pathStarts.add(new Position(0, y));
-                    pathDirections.add(Direction.RIGHT);
-                } else {
-                    pathStarts.add(new Position(width - 1, y));
-                    pathDirections.add(Direction.LEFT);
-                }
+                
             } else {
                 int x = random.nextInt(width);
-                for (int y = 0; y < height; y++) {
+                if(!cols.contains(x)){
+                    cols.add(x);
+                    for (int y = 0; y < height; y++) {
                     getCell(new Position(x, y)).setType(CellType.PATH);
-                }
-                boolean upDown = random.nextBoolean();
-                if (upDown) {
-                    pathStarts.add(new Position(x, 0));
-                    pathDirections.add(Direction.DOWN);
-                } else {
-                    pathStarts.add(new Position(x, height - 1));
-                    pathDirections.add(Direction.UP);
+                    }
+                    boolean upDown = random.nextBoolean();
+                    if (upDown) {
+                        pathStarts.add(new Position(x, 0));
+                        pathDirections.add(Direction.DOWN);
+                    } else {
+                        pathStarts.add(new Position(x, height - 1));
+                        pathDirections.add(Direction.UP);
+                    }
+                    placed++;
                 }
             }
         }
