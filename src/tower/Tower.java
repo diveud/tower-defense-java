@@ -170,4 +170,12 @@ public abstract class Tower {
     public int getCadence(){
         return this.cadence;
     }
+
+    /**
+     * tower range
+     * @return range
+     */
+    public double getRange(){
+        return this.range;
+    }
 }
