@@ -139,11 +139,35 @@ public abstract class Tower {
         return Math.sqrt(dx * dx + dy * dy);
     }
 
+    /**
+     * tower position
+     * @return position
+     */
     public Position getPos() {
         return pos;
     }
 
+    /**
+     * tower cost
+     * @return cost
+     */
     public int getCost() {
         return cost;
+    }
+
+    /**
+     * getter damage
+     * @return damage
+     */
+    public int getDamage(){
+        return this.damage;
+    }
+
+    /**
+     * tower cadence
+     * @return cadence
+     */
+    public int getCadence(){
+        return this.cadence;
     }
 }
