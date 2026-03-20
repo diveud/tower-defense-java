@@ -312,7 +312,7 @@ Pour chaque semaine on y trouvera :
 - un peu de nettoyage dans les main et creation d'une classe mere `LivrableMain`
 - code de la classe `Evolution` et `StatEvolution` qui gerent les calculs
 - debut de code de `ProjectileEvolution`
-
+- Correction complète de l'UML
 ### Difficultés rencontrées
 
 - Faire attention avec les types en Java (`double` vs `int`) quand on calcule les pourcentages d'amélioration pour la cadence.
