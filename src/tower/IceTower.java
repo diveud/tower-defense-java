@@ -18,7 +18,6 @@ public class IceTower extends Tower {
     public Projectile action(Balloon target, int time) {
         if (!target.isFrozen()) {
             target.freeze(FREEZE_DURATION);
-            System.out.println("[t=" + (time * 100) + "ms] Glace: ballon : " + target +" gelé");
             return null;
         }
         return null;

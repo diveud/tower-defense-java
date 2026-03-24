@@ -19,7 +19,6 @@ public class SlowTower extends Tower {
     public Projectile action(Balloon target, int time) {
         if (!target.isSlowed()) {
             target.slow(SLOW_DURATION,SLOW_FACTOR);
-            System.out.println("[t=" + (time * 100) + "ms] Glu: ballon : " + target + " ralenti");
             return null;
         }
         return null;

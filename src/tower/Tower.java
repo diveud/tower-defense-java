@@ -207,6 +207,20 @@ public abstract class Tower {
         this.range = r;
     }
 
+    /**
+     * @return the list of evolutions that have been applied to this tower
+     */
+    public List<Evolution> getAppliedEvolutions() {
+        return appliedEvolutions;
+    }
+
+    /**
+     * @return the list of evolutions still available (not yet applied)
+     */
+    public List<Evolution> getAvailableEvolutions() {
+        return availableEvolutions;
+    }
+
     public Evolution getLastAppliedEvolution(){
         if (this.appliedEvolutions.isEmpty()){
             return null;
