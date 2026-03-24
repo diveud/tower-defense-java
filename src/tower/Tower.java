@@ -1,4 +1,5 @@
 package tower;
+import evolution.Evolution;
 import projectile.Projectile;
 import balloon.Balloon;
 import util.Position;
@@ -24,6 +25,9 @@ public abstract class Tower {
 
     /** Ticks remaining before the tower can fire again (0 = ready) */
     protected int cooldown;
+
+    protected List<Evolution> availableEvolutions = new ArrayList<>();
+    protected List<Evolution> appliedEvolutions = new ArrayList<>();
 
     /**
      * Create a Tower at the given position with the given attributes.
@@ -202,4 +206,14 @@ public abstract class Tower {
     public void setRange(double r){
         this.range = r;
     }
+
+    public Evolution getLastAppliedEvolution(){
+        if (this.appliedEvolutions.isEmpty()){
+            return null;
+        }
+        return this.appliedEvolutions.get(this.appliedEvolutions.size() - 1);
+    }
+
 }
+
+
