@@ -1,17 +1,11 @@
 package board;
-import projectile.Projectile;
 import balloon.Balloon;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Random;
+import java.util.Map;
+import projectile.Projectile;
 import tower.Tower;
-import tower.MonkeyTower;
-import tower.NeedleTurret;
-import tower.SniperMonkey;
-import tower.BombTower;
-import tower.Gorilla;
-import tower.IceTower;
-import tower.SlowTower;
 import util.CellType;
 import util.Position;
 
@@ -280,7 +274,8 @@ public abstract class Board {
     }
 
     /**
-     * Let all towers fire, then remove destroyed balloons.
+     * Let all towers fire, move projectiles, then detect and print events:
+     * touché, détruit, arrêté (freeze), ralenti (slow).
      */
     protected void attack() {
         tickCount++;
@@ -292,6 +287,16 @@ public abstract class Board {
             }
         }
 
+        // balloon states before projectiles move
+        Map<Balloon, Integer> hpBefore     = new HashMap<>();
+        Map<Balloon, Boolean> frozenBefore = new HashMap<>();
+        Map<Balloon, Boolean> slowedBefore = new HashMap<>();
+        for (Balloon b : balloons) {
+            hpBefore.put(b, b.getHp());
+            frozenBefore.put(b, b.isFrozen());
+            slowedBefore.put(b, b.isSlowed());
+        }
+
         Iterator<Projectile> it = projectiles.iterator();
         while (it.hasNext()) {
             Projectile p = it.next();
@@ -301,14 +306,46 @@ public abstract class Board {
             }
         }
 
+        // Detect events by comparing states
         Iterator<Balloon> itBalloon = balloons.iterator();
         while (itBalloon.hasNext()) {
             Balloon b = itBalloon.next();
             if (b.getHp() <= 0) {
                 itBalloon.remove();
                 System.out.println(t() + " Un ballon a été détruit !");
+            } else {
+                if (hpBefore.containsKey(b) && b.getHp() < hpBefore.get(b)) {
+                    System.out.println(t() + " Un ballon a été touché !");
+                }
+                if (!frozenBefore.getOrDefault(b, false) && b.isFrozen()) {
+                    System.out.println(t() + " Un ballon a été arrêté !");
+                }
+                if (!slowedBefore.getOrDefault(b, false) && b.isSlowed()) {
+                    System.out.println(t() + " Un ballon a été ralenti !");
+                }
             }
         }
+    }
+
+    /**
+     * Remove all balloons from the board (use between rounds).
+     */
+    public void clearBalloons() {
+        balloons.clear();
+    }
+
+    /**
+     * Remove all projectiles from the board (use between rounds).
+     */
+    public void clearProjectiles() {
+        projectiles.clear();
+    }
+
+    /**
+     * Reset the tick counter to 0 (use between rounds).
+     */
+    public void resetTickCount() {
+        tickCount = 0;
     }
     /**
      * Place amountPerType towers of each of the 7 types on random buildable cells.
