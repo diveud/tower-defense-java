@@ -61,4 +61,50 @@ public class StatEvolutionTest {
         assertEquals(5, tower.getDamage());
     }
 
+    // revert
+    @Test
+    void revertRestoresInitialRange() {
+        StatEvolution evo = new StatEvolution("RangeUp", 100, 2.0, 1.0, 0);
+        evo.apply(tower);
+        evo.revert(tower);
+        assertEquals(150.0, tower.getRange());
+    }
+
+    @Test
+    void revertRestoresInitialCadence() {
+        StatEvolution evo = new StatEvolution("SpeedUp", 100, 1.0, 2.0, 0);
+        evo.apply(tower);
+        evo.revert(tower);
+        assertEquals(18, tower.getCadence());
+    }
+
+    @Test
+    void revertRestoresInitialDamage() {
+        StatEvolution evo = new StatEvolution("DmgUp", 100, 1.0, 1.0, 10);
+        evo.apply(tower);
+        evo.revert(tower);
+        assertEquals(2, tower.getDamage());
+    }
+
+    @Test
+    void revertRestoresAllStats() {
+        StatEvolution evo = new StatEvolution("All", 300, 1.5, 2.0, 3);
+        evo.apply(tower);
+        evo.revert(tower);
+        assertEquals(150.0, tower.getRange(),   1e-9);
+        assertEquals(18,    tower.getCadence());
+        assertEquals(2,     tower.getDamage());
+    }
+
+    @Test
+    void applyThenRevertTwiceStatsUnchanged() {
+        StatEvolution evo = new StatEvolution("Twice", 50, 2.0, 2.0, 5);
+        evo.apply(tower);
+        evo.revert(tower);
+        evo.apply(tower);
+        evo.revert(tower);
+        assertEquals(150.0, tower.getRange());
+        assertEquals(18,    tower.getCadence());
+        assertEquals(2,     tower.getDamage());
+    }
 }
