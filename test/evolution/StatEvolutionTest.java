@@ -30,4 +30,35 @@ public class StatEvolutionTest {
         assertEquals(200, evo.getCost());
     }
 
+    // Apply
+    @Test
+    void applyMultipliesRange() {
+        StatEvolution evo = new StatEvolution("RangeUp", 100, 2.0, 1.0, 0);
+        evo.apply(tower);
+        assertEquals(300.0, tower.getRange(), 1e-9);
+    }
+
+    @Test
+    void applyMultipliesCadence() {
+        StatEvolution evo = new StatEvolution("SpeedUp", 100, 1.0, 2.0, 0);
+        evo.apply(tower);
+        assertEquals(36, tower.getCadence());
+    }
+
+    @Test
+    void applyAddsDamageBonus() {
+        StatEvolution evo = new StatEvolution("DmgUp", 100, 1.0, 1.0, 10);
+        evo.apply(tower);
+        assertEquals(12, tower.getDamage());
+    }
+
+    @Test
+    void applyAppliesAllStatsAtOnce() {
+        StatEvolution evo = new StatEvolution("All", 300, 1.5, 2.0, 3);
+        evo.apply(tower);
+        assertEquals(225.0, tower.getRange());
+        assertEquals(36, tower.getCadence());
+        assertEquals(5, tower.getDamage());
+    }
+
 }
