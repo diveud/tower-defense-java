@@ -315,4 +315,8 @@ public abstract class Board {
      * @param amountPerType number of towers to place per tower type
      */
     protected abstract void placeRandomTowers(int amountPerType);
+
+    public ArrayList<Tower> getTowers(){
+        return towers;
+    }
 }
