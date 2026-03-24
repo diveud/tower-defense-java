@@ -3,11 +3,11 @@ all: classes docs
 
 classes:
 	@mkdir -p classes
-	javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.java src/game/*.java src/util/*.java
+	javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.java src/evolution/*.java src/game/*.java src/projectile/*.java src/tower/*.java src/util/*.java
 
 tests:
 	@mkdir -p test/classes
-	javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/game/*.java test/util/*.java
+	javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/game/*.java test/projectile/*.java test/tower/*.java test/util/*.java
 
 docs:
 	javadoc -d docs -sourcepath src -subpackages balloon:board:demo:game:util
