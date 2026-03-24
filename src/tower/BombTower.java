@@ -1,6 +1,8 @@
 package tower;
 
 import balloon.Balloon;
+import evolution.ProjectileEvolution;
+import evolution.StatEvolution;
 import projectile.BombProjectile;
 import projectile.Projectile;
 import util.Position;
@@ -13,7 +15,12 @@ public class BombTower extends Tower {
     private static final double BLAST_RADIUS = 1.5;
 
     public BombTower(Position pos) {
+
         super(pos, 150, 18, 600, 2);
+        this.availableEvolutions.add(new StatEvolution("Puissance +1", 200, 1.0, 1.0, 1));
+        this.availableEvolutions.add(new StatEvolution("Portée +50%", 250, 1.5, 1.0, 0));
+        this.availableEvolutions.add(new StatEvolution("Cadence +25%", 300, 1.0, 0.8, 0));
+        this.availableEvolutions.add(new ProjectileEvolution("Extra bombe", 400));
     }
 
     @Override

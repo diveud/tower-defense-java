@@ -1,6 +1,7 @@
 package tower;
 
 import balloon.Balloon;
+import evolution.StatEvolution;
 import projectile.NeedleProjectile;
 import projectile.Projectile;
 import util.Position;
@@ -10,7 +11,11 @@ import java.util.List;
 public class NeedleTurret extends Tower {
 
     public NeedleTurret(Position pos) {
+
         super(pos, 80, 12, 350, 1);
+
+        this.availableEvolutions.add(new StatEvolution("Portée +20%", 150, 1.2, 1.0, 0));
+        this.availableEvolutions.add(new StatEvolution("Cadence +25%", 200, 1.0, 0.25, 0));
     }
 
     public Projectile action(Balloon target, int time) {

@@ -1,6 +1,7 @@
 package tower;
 
 import balloon.Balloon;
+import evolution.StatEvolution;
 import projectile.Projectile;
 import projectile.VerySharpDartProjectile;
 import util.Position;
@@ -10,7 +11,10 @@ import java.util.List;
 public class SniperMonkey extends Tower {
 
     public SniperMonkey(Position pos) {
+
         super(pos, -1, 20, 500, 4);
+        this.availableEvolutions.add(new StatEvolution("Cadence +25%", 200, 1.0, 0.8, 0));
+        this.availableEvolutions.add(new StatEvolution("Puissance +2", 300, 1.0, 1.0, 2));
     }
 
     @Override
