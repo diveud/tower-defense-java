@@ -5,25 +5,29 @@ import balloon.L1RedBalloon;
 import balloon.L2BlueBalloon;
 import balloon.L4GreenBalloon;
 import board.BoardRandom;
-import tower.*;
+import evolution.Evolution;
+import tower.Tower;
 import util.Position;
+
+import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 /**
- * Livrable 3a — démo du mode 1 (BoardRandom) avec tours et tirs.
- * Usage : java demo.Livrable3a <largeur> <hauteur> <nbBallons>
+ * Livrable 4a — Mode 1 (BoardRandom) avec tours, évolutions et 10 manches.
+ * Usage : java demo.Livrable4a &lt;largeur&gt; &lt;hauteur&gt; &lt;nbBallons&gt;
  */
 public class Livrable4a {
 
     public static void main(String[] args) {
-        int width = 10, height = 10, nbBalloons = 5;
+        int width = 15, height = 10, nbBalloons = 5;
         if (args.length >= 3) {
             width      = Integer.parseInt(args[0]);
             height     = Integer.parseInt(args[1]);
             nbBalloons = Integer.parseInt(args[2]);
         } else {
-            System.out.println("Usage: java demo.Livrable3a <largeur> <hauteur> <nbBallons>");
-            System.out.println("Valeurs par défaut : 10 10 5");
+            System.out.println("Usage: java demo.Livrable4a <largeur> <hauteur> <nbBallons>");
+            System.out.println("Valeurs par défaut : 15 10 5");
         }
 
         BoardRandom board = new BoardRandom(width, height);
@@ -33,78 +37,84 @@ public class Livrable4a {
         board.displayBoard();
         System.out.println("----------------------");
 
-
-        // placements des differenycs types de tours
-        System.out.println("\n--- Placement des tours (2 de chaque type) ---");
-
-        // Liste des noms de classes ou types pour l'affichage
-        String[] towerTypes = {"Monkey", "Gorilla", "Bomb", "Ice", "Slow", "Needle", "Sniper"};
-        Random rand = new Random();
-
-        for (String type : towerTypes) {
-            int placedCount = 0;
-            int attempts = 0;
-
-            while (placedCount < 2 && attempts < 100) {
-                attempts++;
-                int x = rand.nextInt(width);
-                int y = rand.nextInt(height);
-                Position pos = new Position(x, y);
-
-                if (board.getCell(pos).isBuildable() && !board.hasTower(x, y)) {
-
-                    Tower t = null;
-                    switch (type) {
-                        case "Monkey": t = new MonkeyTower(pos); break;
-                        case "Gorilla": t = new Gorilla(pos); break;
-                        case "Bomb": t = new BombTower(pos); break;
-                        case "Ice": t = new IceTower(pos); break;
-                        case "Slow": t = new SlowTower(pos); break;
-                        case "Needle": t = new NeedleTurret(pos); break;
-                        case "Sniper": t = new SniperMonkey(pos); break;
-                    }
-
-                    if (t != null) {
-                        board.addTower(t);
-                        board.getCell(pos).addTower(t);
-                        placedCount++;
-                    }
-                }
-            }
-            if (placedCount < 2) {
-                System.out.println("Attention : Pas assez de place pour toutes les tours de type " + type);
-            }
-        }
-
-        //Création et ajout des ballons
-        System.out.println("--- Création de " + nbBalloons + " ballons ---");
         if (board.getPath().isEmpty()) {
-            System.out.println("Erreur critique : Pas de chemin généré !");
+            System.out.println("Erreur : aucun chemin généré.");
             return;
         }
 
+        Random rand = new Random();
         Position startPos = board.getPath().get(0);
 
-        for (int i = 0; i < nbBalloons; i++) {
-            double speed = 0.5 + rand.nextDouble() * 0.7;
-            int balloonType = rand.nextInt(3); // 0, 1 ou 2
+        for (int manche = 1; manche <= 10; manche++) {
+            System.out.println("\n========== MANCHE " + manche + "/10 ==========");
 
-            Balloon b;
-            switch (balloonType) {
-                case 0: b = new L1RedBalloon(startPos, speed); break;
-                case 1: b = new L2BlueBalloon(startPos, speed); break;
-                default: b = new L4GreenBalloon(startPos, speed); break;
-            }
-
-            boolean added = board.addBalloon(b);
-            if (added) {
-                System.out.println(" -> Ballon " + (i+1) + " (Type: " + b.getClass().getSimpleName() + ", PV: " + b.getHp() + ")");
+            if (manche <= 5) {
+                applyEvolutions(board);
             } else {
-                break;
+                revertEvolutions(board);
             }
+            displayEvolutions(board);
+
+            // Créer les ballons pour cette manche
+            for (int i = 0; i < nbBalloons; i++) {
+                double speed = 0.3 + rand.nextDouble() * 0.7;
+                int type = rand.nextInt(3);
+                Balloon b;
+                switch (type) {
+                    case 0:  b = new L1RedBalloon(startPos, speed); break;
+                    case 1:  b = new L2BlueBalloon(startPos, speed); break;
+                    default: b = new L4GreenBalloon(startPos, speed);
+                }
+                board.addBalloon(b);
+            }
+
+            // Boucle de jeu de la manche
+            int ticks = 0;
+            int maxTicks = 10000;
+            while (board.hasBalloonsRemaining() && ticks < maxTicks) {
+                board.tick();
+                ticks++;
+            }
+            if (ticks >= maxTicks) {
+                System.out.println("[Arrêt forcé : manche trop longue]");
+            }
+
+            System.out.println("--- Fin de la manche " + manche + " ---");
+            board.clearBalloons();
+            board.clearProjectiles();
+            board.resetTickCount();
         }
 
-        LivrableMain.lancerSimulation(board);
+        System.out.println("\n=== Fin de la partie ===");
+    }
+
+    private static void applyEvolutions(BoardRandom board) {
+        for (Tower t : board.getTowers()) {
+            boolean ok = t.applyNextEvolution();
+            if (ok) {
+                System.out.println("  [" + t.getClass().getSimpleName()
+                    + "] Evolution appliquée : " + t.getLastAppliedEvolution().getName());
+            }
+        }
+    }
+
+    private static void revertEvolutions(BoardRandom board) {
+        for (Tower t : board.getTowers()) {
+            Evolution last = t.getLastAppliedEvolution();
+            boolean ok = t.removeLastEvolution();
+            if (ok && last != null) {
+                System.out.println("  [" + t.getClass().getSimpleName()
+                    + "] Evolution retirée : " + last.getName());
+            }
+        }
+    }
+
+    private static void displayEvolutions(BoardRandom board) {
+        for (Tower t : board.getTowers()) {
+            List<Evolution> applied = t.getAppliedEvolutions();
+            String evos = applied.isEmpty() ? "aucune"
+                : applied.stream().map(Evolution::getName).collect(Collectors.joining(", "));
+            System.out.println("  [" + t.getClass().getSimpleName() + "] Evolutions actives : " + evos);
+        }
     }
 }
-
