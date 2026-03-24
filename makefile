@@ -7,14 +7,16 @@ classes:
 
 tests:
 	@mkdir -p test/classes
-	javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/game/*.java test/projectile/*.java test/tower/*.java test/util/*.java
+	javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/evolution/*.java test/game/*.java test/projectile/*.java test/tower/*.java test/util/*.java
 
 docs:
-	javadoc -d docs -sourcepath src -subpackages balloon:board:demo:game:util
+	javadoc -d docs -sourcepath src -subpackages balloon:board:demo:evolution:game:projectile:tower:util
 
 jar:
 	jar cfe livrable3a.jar demo.Livrable3a -C classes .
 	jar cfe livrable3b.jar demo.Livrable3b -C classes .
+	jar cfe livrable4a.jar demo.Livrable4a -C classes .
+	jar cfe livrable4b.jar demo.Livrable4b -C classes .
 
 runtests :
 	java -jar junit-console.jar --class-path classes:test/classes --scan-class-path
@@ -24,6 +26,5 @@ clean:
 	rm -rf classes
 	rm -rf test/classes
 	rm -rf out/
-	rm -rf livrable3a.jar
-	rm -rf livrable3b.jar
+	rm -rf livrable3a.jar livrable3b.jar livrable4a.jar livrable4b.jar
 
