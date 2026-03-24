@@ -7,7 +7,6 @@ import projectile.BombProjectile;
 import projectile.ExtraBombProjectile;
 import projectile.Projectile;
 import util.Position;
-import java.util.List;
 
 /** La tour qui envoie des bombes — effet à distance (damage=2, range=150, cadence=18, cost=600) */
 public class BombTower extends Tower {

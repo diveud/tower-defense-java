@@ -5,7 +5,6 @@ import evolution.StatEvolution;
 import projectile.DartProjectile;
 import projectile.Projectile;
 import util.Position;
-import java.util.List;
 
 /** Le singe qui envoie des fléchettes (damage=1, range=100, cadence=10, cost=200) */
 public class MonkeyTower extends Tower {

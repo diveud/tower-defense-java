@@ -5,7 +5,6 @@ import evolution.StatEvolution;
 import projectile.NeedleProjectile;
 import projectile.Projectile;
 import util.Position;
-import java.util.List;
 
 /** La tourelle qui envoie des aiguilles (damage=1, range=80, cadence=12, cost=350) */
 public class NeedleTurret extends Tower {

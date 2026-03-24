@@ -5,7 +5,6 @@ import evolution.StatEvolution;
 import projectile.Projectile;
 import projectile.SharpDartProjectile;
 import util.Position;
-import java.util.List;
 
 /** Le gorille — fléchettes pointues, très haute cadence (damage=2, range=200, cadence=3, cost=1200) */
 public class Gorilla extends Tower {

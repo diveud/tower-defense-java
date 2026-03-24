@@ -5,7 +5,6 @@ import evolution.StatEvolution;
 import projectile.Projectile;
 import projectile.VerySharpDartProjectile;
 import util.Position;
-import java.util.List;
 
 /** Le singe tireur d'élite (damage=4, range=infinie, cadence=20, cost=500) */
 public class SniperMonkey extends Tower {
