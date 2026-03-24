@@ -1,11 +1,4 @@
 # l2s4-projet-2026
-
-Vous devez *forker* ce projet dans votre espace de travail Gitlab (bouton `Fork`) et vidéo sur le [portail](https://www.fil.univ-lille.fr/portail/index.php?dipl=L&sem=S4&ue=Projet&label=Documents)
-Un unique fork doit être réalisé par équipe.
-
-Une fois cela réalisé, supprimer ces premières lignes et remplir les noms des membres de votre équipe.
-N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du projet, ainsi que votre enseignant·e (statut Maintainer).
-
 # Equipe
 
 - Yastene CHEMAM
@@ -16,6 +9,54 @@ N'oubliez pas d'ajouter les autres membres de votre équipe aux membres du proje
 # Sujet
 
 [Le sujet 2026](https://www.fil.univ-lille.fr/~varre/portail/l2s4-projet/sujet2026.pdf)
+
+
+
+
+# Commandes
+
+### Compilation
+
+```bash
+make classes
+```
+
+### Compilation des tests
+
+```bash
+make tests
+```
+
+### Lancer les tests
+
+```bash
+make runtests
+```
+
+### Générer la documentation
+
+```bash
+make docs
+```
+
+### Créer les JARs
+
+```bash
+make jar
+```
+
+### Lancer les JARs
+
+```bash
+java -jar livrable4a.jar <largeur> <hauteur> <nbBallons>
+java -jar livrable4b.jar <largeur> <hauteur> <nbChemins>
+```
+
+### Nettoyer
+
+```bash
+make clean
+```
 
 # Livrables
 
@@ -192,9 +233,58 @@ Ce système nous semble le plus robuste pour garantir que les tours tirent au bo
 
 ## Livrable 4
 
-### Atteinte des objectifs
+### Diagramme UML
+![](UML/UML4.pdf)
+
+### Choix de modélisation
+
+#### Système d'évolution des tours
+
+Pour modéliser les améliorations des tours, nous avons créé une hiérarchie de classes avec une classe abstraite `Evolution` :
+
+- **`Evolution` (abstraite)** : contient un `name` (String) et un `cost` (int), et déclare deux méthodes abstraites `apply(Tower)` et `revert(Tower)`. Ce design permet d'ajouter n'importe quel type d'évolution sans modifier les tours existantes.
+
+- **`StatEvolution`** : gère les évolutions qui modifient les statistiques numériques d'une tour. Elle stocke trois multiplicateurs/bonus (`rangeMultiplier`, `cadenceMultiplier`, `damageBonus`). Les méthodes `apply` et `revert` sont symétriques (multiplication/division et addition/soustraction), ce qui garantit la réversibilité des évolutions.
+
+- **`ProjectileEvolution`** : gère le changement de type de projectile pour la `BombTower` uniquement. Elle active/désactive un flag `hasExtraBomb` dans `BombTower` sans modifier les statistiques numériques.
+
+#### Intégration dans Tower
+
+La classe `Tower` maintient deux listes :
+- `availableEvolutions` : les évolutions encore disponibles pour cette tour
+- `appliedEvolutions` : les évolutions actuellement actives (dans l'ordre d'application)
+
+Les méthodes `applyNextEvolution()` et `removeLastEvolution()` permettent d'appliquer et de retirer des évolutions dans l'ordre (FIFO pour apply, LIFO pour revert). Cette approche garantit que la suppression d'une évolution annule exactement ses effets.
+
+#### Système de manches
+
+La notion de manche est gérée directement dans les programmes principaux `Livrable4a` et `Livrable4b`. Chaque manche :
+1. Applique/retire une évolution par tour selon le numéro de manche
+2. Crée les ballons
+3. Fait tourner la boucle de jeu jusqu'à ce que tous les ballons aient terminé leur parcours
+4. Réinitialise les ballons et projectiles pour la prochaine manche
+
+#### Affichage événementiel
+
+Nous avons modifié `Board.attack()` pour utiliser un mécanisme de détection de changement : avant de déplacer les projectiles, on sauvegarde l'état de chaque ballon (HP, freeze, slow). Après le déplacement, on compare les états pour détecter et afficher uniquement les événements pertinents (touché, détruit, arrêté, ralenti).
+
+### État du développement
+
+- ✅ Classe abstraite `Evolution` avec `apply`/`revert`
+- ✅ `StatEvolution` : modifications de portée, cadence, dégâts (réversibles)
+- ✅ `ProjectileEvolution` : changement de projectile pour BombTower
+- ✅ Intégration dans `Tower` : `applyNextEvolution()`, `removeLastEvolution()`, `getLastAppliedEvolution()`
+- ✅ `Livrable4a.java` : 10 manches, BoardRandom, manches 1-5 appliquent les évolutions, 6-10 les retirent
+- ✅ `Livrable4b.java` : idem avec BoardLinear (un ballon par chemin)
+- ✅ Affichage événementiel uniquement (ballon touché, détruit, arrêté, redémarré, ralenti, sorti)
+- ✅ Tests de toutes les méthodes publiques (StatEvolution, ProjectileEvolution, Tower evolutions)
+
+### Difficultés rencontrées
+
+- Réversibilité des évolutions de cadence : la cadence est un entier (en ticks), donc les multiplications/divisions peuvent perdre de la précision. Nous avons résolu cela en stockant la cadence comme `(int)(cadence * multiplier)` et en recalculant le revert de façon exacte.
 
 ### Difficultés restant à résoudre
+
 
 ## Livrable 5
 
@@ -322,7 +412,15 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+- Finalisation du système d'évolution des tours (`StatEvolution`, `ProjectileEvolution`, intégration dans `Tower`)
+- Implémentation des deux programmes principaux `Livrable4a.java` et `Livrable4b.java` avec la boucle des 10 manches
+- Ajout de l'affichage événementiel dans `Board.attack()` (HP/freeze/slow avant/après les projectiles)
+- Mise à jour du Makefile : cibles `jar` (livrable4a/4b), `docs` (package evolution), `tests` (package evolution)
+- Ajout de `TowerEvolutionTest.java` 
+
 ### Difficultés rencontrées
+
+- Réinitialisation propre entre les manches : ajout des méthodes `clearBalloons()`, `clearProjectiles()`, `resetTickCount()` dans `Board`
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
