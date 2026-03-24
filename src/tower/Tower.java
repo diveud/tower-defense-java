@@ -214,6 +214,16 @@ public abstract class Tower {
         return this.appliedEvolutions.get(this.appliedEvolutions.size() - 1);
     }
 
+    public boolean applyNextEvolution(){
+        if (this.availableEvolutions.isEmpty()){
+            return false;
+        }
+        Evolution nextEvo = this.availableEvolutions.remove(0);
+        nextEvo.apply(this);
+        this.appliedEvolutions.add(nextEvo);
+        return true;
+    }
+
 }
 
 
