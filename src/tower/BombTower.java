@@ -4,6 +4,7 @@ import balloon.Balloon;
 import evolution.ProjectileEvolution;
 import evolution.StatEvolution;
 import projectile.BombProjectile;
+import projectile.ExtraBombProjectile;
 import projectile.Projectile;
 import util.Position;
 import java.util.List;
@@ -13,6 +14,8 @@ public class BombTower extends Tower {
 
     /** Blast radius around the primary target */
     private static final double BLAST_RADIUS = 1.5;
+
+    private boolean hasExtraBomb = false;
 
     public BombTower(Position pos) {
 
@@ -26,7 +29,14 @@ public class BombTower extends Tower {
     @Override
     public Projectile action(Balloon target, int time) {
         //System.out.println("[t=" + (time * 100) + "ms] Canon: tir bombe vers " + target);
+        if (hasExtraBomb) {
+            return new ExtraBombProjectile(this.pos, target, this.damage);
+        }
         return new BombProjectile(this.pos, target, this.damage);
+    }
+
+    public void setHasExtraBomb(boolean b) {
+        this.hasExtraBomb = b;
     }
 
 //    @Override
