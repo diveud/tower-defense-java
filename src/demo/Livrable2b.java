@@ -4,8 +4,6 @@ import balloon.Balloon;
 import balloon.L1RedBalloon;
 import board.BoardRandom;
 import board.BoardLinear;
-import game.Wave;
-import game.WaveManager;
 import util.Direction;
 import util.Position;
 
