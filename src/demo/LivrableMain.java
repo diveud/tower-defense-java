@@ -1,6 +1,10 @@
 package demo;
 
 import board.Board;
+import evolution.Evolution;
+import java.util.List;
+import java.util.stream.Collectors;
+import tower.Tower;
 
 public class LivrableMain {
 
@@ -31,6 +35,36 @@ public class LivrableMain {
         System.out.println("--- FIN DE LA SIMULATION (Total ticks: " + tickCount + ") ---");
         if (tickCount >= maxTicks) {
             System.out.println("Arrêt forcé : simulation trop longue.");
+        }
+    }
+
+    public static void applyEvolutions(Board board) {
+        for (Tower t : board.getTowers()) {
+            boolean ok = t.applyNextEvolution();
+            if (ok) {
+                System.out.println("  [" + t.getClass().getSimpleName()
+                    + "] Evolution appliquée : " + t.getLastAppliedEvolution().getName());
+            }
+        }
+    }
+
+    public static void revertEvolutions(Board board) {
+        for (Tower t : board.getTowers()) {
+            Evolution last = t.getLastAppliedEvolution();
+            boolean ok = t.removeLastEvolution();
+            if (ok && last != null) {
+                System.out.println("  [" + t.getClass().getSimpleName()
+                    + "] Evolution retirée : " + last.getName());
+            }
+        }
+    }
+
+    public static void displayEvolutions(Board board) {
+        for (Tower t : board.getTowers()) {
+            List<Evolution> applied = t.getAppliedEvolutions();
+            String evos = applied.isEmpty() ? "aucune"
+                : applied.stream().map(Evolution::getName).collect(Collectors.joining(", "));
+            System.out.println("  [" + t.getClass().getSimpleName() + "] Evolutions actives : " + evos);
         }
     }
 }

@@ -5,14 +5,10 @@ import balloon.L1RedBalloon;
 import balloon.L2BlueBalloon;
 import balloon.L4GreenBalloon;
 import board.BoardLinear;
-import evolution.Evolution;
-import tower.Tower;
-import util.Direction;
-import util.Position;
-
 import java.util.List;
 import java.util.Random;
-import java.util.stream.Collectors;
+import util.Direction;
+import util.Position;
 
 /**
  * Livrable 4b — Mode 2 (BoardLinear) avec tours, évolutions et 10 manches.
@@ -50,11 +46,11 @@ public class Livrable4b {
             System.out.println("\n========== MANCHE " + manche + "/10 ==========");
 
             if (manche <= 5) {
-                applyEvolutions(board);
+                LivrableMain.applyEvolutions(board);
             } else {
-                revertEvolutions(board);
+                LivrableMain.revertEvolutions(board);
             }
-            displayEvolutions(board);
+            LivrableMain.displayEvolutions(board);
 
             // Créer un ballon par chemin pour cette manche
             for (int i = 0; i < starts.size(); i++) {
@@ -89,33 +85,5 @@ public class Livrable4b {
         System.out.println("\n=== Fin de la partie ===");
     }
 
-    private static void applyEvolutions(BoardLinear board) {
-        for (Tower t : board.getTowers()) {
-            boolean ok = t.applyNextEvolution();
-            if (ok) {
-                System.out.println("  [" + t.getClass().getSimpleName()
-                    + "] Evolution appliquée : " + t.getLastAppliedEvolution().getName());
-            }
-        }
-    }
 
-    private static void revertEvolutions(BoardLinear board) {
-        for (Tower t : board.getTowers()) {
-            Evolution last = t.getLastAppliedEvolution();
-            boolean ok = t.removeLastEvolution();
-            if (ok && last != null) {
-                System.out.println("  [" + t.getClass().getSimpleName()
-                    + "] Evolution retirée : " + last.getName());
-            }
-        }
-    }
-
-    private static void displayEvolutions(BoardLinear board) {
-        for (Tower t : board.getTowers()) {
-            List<Evolution> applied = t.getAppliedEvolutions();
-            String evos = applied.isEmpty() ? "aucune"
-                : applied.stream().map(Evolution::getName).collect(Collectors.joining(", "));
-            System.out.println("  [" + t.getClass().getSimpleName() + "] Evolutions actives : " + evos);
-        }
-    }
 }
