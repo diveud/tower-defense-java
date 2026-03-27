@@ -428,6 +428,11 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
+- supression des classes wave et waveManager 
+- edit du makefile
+- regroupement des methodes partagées par le livrable4a et livrable4b dans livrableMain
+- correction et amélioration de l'UML
+
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine et répartition du travail par membre
