@@ -53,4 +53,8 @@ public class Player {
     public int getMoney() {
         return this.money;
     }
+
+    public String toString() {
+        return "Player{" + "money=" + money + ", lives=" + lives + '}';
+    }
 }
