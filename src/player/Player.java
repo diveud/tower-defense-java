@@ -22,8 +22,13 @@ public class Player {
         return this.money >= cost;
     }
 
-    public void spendMoney(int amount){
-        this.money -= amount;
+    public boolean spendMoney(int amount){
+        if (this.canAfford(amount)){
+            this.money -= amount;
+            return true;
+        }
+        return false;
+
     }
 
     public void addMoney(int amount){
