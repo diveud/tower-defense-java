@@ -18,4 +18,34 @@ public class Player {
         this.lives = startingLives;
     }
 
+    public boolean canAfford(int cost){
+        return this.money >= cost;
+    }
+
+    public void spendMoney(int amount){
+        this.money -= amount;
+    }
+
+    public void addMoney(int amount){
+        this.money += amount;
+    }
+
+    public void loseLife(){
+        this.lives -= 1;
+        if (this.lives < 0){
+            this.lives = 0;
+        }
+    }
+
+    public boolean isDead(){
+        return this.lives == 0;
+    }
+
+    public int getLives() {
+        return this.lives;
+    }
+
+    public int getMoney() {
+        return this.money;
+    }
 }
