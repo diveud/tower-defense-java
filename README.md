@@ -353,15 +353,6 @@ Pour chaque semaine on y trouvera :
 
 ### Ce qui a été réalisé
 
-### Difficultés rencontrées
-
-### Objectifs pour la semaine et répartition du travail par membre
-
-## Semaine 7
-
-### Ce qui a été réalisé
-
-
 - Début du travail sur le **livrable 4** concernant la **gestion des évolutions des tours**.
 - Réflexion en équipe sur la **modélisation des améliorations des tours** dans le jeu.
 - Mise à jour et discussion autour du **diagramme UML** afin d’intégrer les différentes évolutions possibles (augmentation de la **portée**, de la **cadence**, de la **puissance**, ou **changement de projectile**).
@@ -372,12 +363,12 @@ Pour chaque semaine on y trouvera :
 - Travail sur la **correction du livrable 3** en prenant en compte les remarques du professeur.
 - Discussion en équipe pour **analyser les retours du professeur** et décider des modifications à apporter.
 - Échanges au sein du groupe pour **clarifier certains choix de conception** et **répartir les tâches** pour la suite du projet.
-- 
+
 ### Difficultés rencontrées
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
-## Semaine 8
+## Semaine 7
 
 ### Ce qui a été réalisé
 
@@ -393,7 +384,7 @@ Pour chaque semaine on y trouvera :
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
-## Semaine 9
+## Semaine 8
 
 ### Ce qui a été réalisé
 
@@ -403,38 +394,45 @@ Pour chaque semaine on y trouvera :
 - code de la classe `Evolution` et `StatEvolution` qui gerent les calculs
 - debut de code de `ProjectileEvolution`
 - Correction complète de l'UML
+- 
 ### Difficultés rencontrées
-
 - Faire attention avec les types en Java (`double` vs `int`) quand on calcule les pourcentages d'amélioration pour la cadence.
+
+### Objectifs pour la semaine et répartition du travail par membre
+
+## Semaine 9
+
+### Ce qui a été réalisé
+- Finalisation du système d'évolution des tours (`StatEvolution`, `ProjectileEvolution`, intégration dans `Tower`)
+- Implémentation des deux programmes principaux `Livrable4a.java` et `Livrable4b.java` avec la boucle des 10 manches
+- Ajout de l'affichage événementiel dans `Board.attack()` (HP/freeze/slow avant/après les projectiles)
+- Mise à jour du Makefile : cibles `jar` (livrable4a/4b), `docs` (package evolution), `tests` (package evolution)
+- Ajout de `TowerEvolutionTest.java`
+### Difficultés rencontrées
+- Réinitialisation propre entre les manches : ajout des méthodes `clearBalloons()`, `clearProjectiles()`, `resetTickCount()` dans `Board`
+
 ### Objectifs pour la semaine et répartition du travail par membre
 
 ## Semaine 10
 
 ### Ce qui a été réalisé
-
-- Finalisation du système d'évolution des tours (`StatEvolution`, `ProjectileEvolution`, intégration dans `Tower`)
-- Implémentation des deux programmes principaux `Livrable4a.java` et `Livrable4b.java` avec la boucle des 10 manches
-- Ajout de l'affichage événementiel dans `Board.attack()` (HP/freeze/slow avant/après les projectiles)
-- Mise à jour du Makefile : cibles `jar` (livrable4a/4b), `docs` (package evolution), `tests` (package evolution)
-- Ajout de `TowerEvolutionTest.java` 
-
+- supression des classes wave et waveManager
+- edit du makefile
+- regroupement des methodes partagées par le livrable4a et livrable4b dans livrableMain
+- correction et amélioration de l'UML
 ### Difficultés rencontrées
-
-- Réinitialisation propre entre les manches : ajout des méthodes `clearBalloons()`, `clearProjectiles()`, `resetTickCount()` dans `Board`
 
 ### Objectifs pour la semaine et répartition du travail par membre
 
 ## Semaine 11
 
 ### Ce qui a été réalisé
-
-- supression des classes wave et waveManager 
-- edit du makefile
-- regroupement des methodes partagées par le livrable4a et livrable4b dans livrableMain
-- correction et amélioration de l'UML
-
+- Début du développement pour le **Livrable 5** (intégration de la logique globale du joueur).
+- Création de la classe `Player` pour gérer l'économie (argent pour acheter/améliorer les tours) et les points de vie, en utilisant des constantes strictes pour respecter les valeurs par défaut du sujet (1000 pièces, 20 vies).
+- Amélioration de la sécurité du code : la méthode `spendMoney` retourne désormais un booléen pour valider ou rejeter un achat de tour sans faire planter le jeu.
+- **Début de l'interface graphique (GUI) :** Initialisation de la fenêtre de jeu avec **Java Swing**.
 ### Difficultés rencontrées
-
+- implémentation de l'interface graphique
 ### Objectifs pour la semaine et répartition du travail par membre
 
 ## Semaine 12
