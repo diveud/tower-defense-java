@@ -438,6 +438,18 @@ Pour chaque semaine on y trouvera :
 ## Semaine 12
 
 ### Ce qui a été réalisé
+- Ajout d'une classe **gameManager** qui gère la discussion et les choix via le terminal, avec une interface **Action**, pour le main final.
+
+#### Choix de modélisation pour les Actions (Livrable 5) :
+Pour répondre à l'exigence de la "mise en oeuvre d'action", nous avons implémenté les Actions.
+Au lieu d'exécuter directement des modifications sur le plateau (comme placer ou faire évoluer une tour), nous avons créé une interface Action possédant une méthode execute().
+Trois classes concrètes implémentent cette interface : **PlaceTowerAction**, **EvolveTowerAction** et **RevertEvolutionAction**.
+
+Utilisation de **ListChooser** :
+Pour respecter la demande de choix aléatoire tout en préparant le terrain pour un joueur humain, nous combinons le pattern 
+Action avec l'interface ListChooser (fournie). Plutôt que de choisir une "Tour" au hasard, notre système génère une liste 
+d'Actions possibles (ex: toutes les évolutions possibles sur le plateau) et demande au RandomListChooser<Action> d'en piocher une. 
+L'action choisie est ensuite exécutée via action.execute(). Cela découple totalement la logique de choix de la logique d'exécution.
 
 ### Difficultés rencontrées
 
