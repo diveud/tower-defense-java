@@ -454,3 +454,4 @@ L'action choisie est ensuite exécutée via action.execute(). Cela découple tot
 ### Difficultés rencontrées
 
 ### Objectifs pour finaliser le projet et répartition du travail par membre
+David Kahak : Toute l'interface Action + GameMnager
