@@ -1,6 +1,7 @@
 package game;
 import board.Board;
 import game.action.Action;
+import game.action.EvolveTowerAction;
 import game.action.PlaceTowerAction;
 import tower.Tower;
 import util.CellType;
@@ -10,6 +11,7 @@ import util.listchooser.ListChooser;
 import java.util.ArrayList;
 import java.util.List;
 
+// ***********  À UTILISER POUR LES DERNIERS LIVRABLES   ***********
 /**
  * Direct the game operations such as tower placement and evolution management, player's choices etc..
  * Use the Action Pattern and ListChooser interfaces.
@@ -28,7 +30,7 @@ public class GameManager {
         this.actionChooser = actionChooser;
     }
 
-    // À utiliser pour le livrable 5
+    // À UTILISER À L'INITIALISATION DU PLATEAU
     /**
      * Places 2 towers of each of the 7 types randomly on buildable cells using Actions.
      * This fulfills the requirement of using the Action implementation for placement.
@@ -57,6 +59,29 @@ public class GameManager {
                     selectedAction.execute();
                 }
             }
+        }
+    }
+
+    // POUR LES MANCHES 1 À 5
+    /**
+     * Identifies all towers capable of evolving and executes one random evolution action.
+     * Used for rounds 1 to 5.
+     */
+    public void applyRandomEvolution() {
+        List<Action> evolutionOptions = new ArrayList<>();
+
+        for (Tower t : board.getTowers()) {
+            // Check if tower has available evolution paths remaining
+            if (!t.availableEvolutionsIsEmpty()) {
+                evolutionOptions.add(new EvolveTowerAction(t));
+            }
+        }
+
+        Action selectedAction = actionChooser.choose("Choose a tower to evolve:", evolutionOptions);
+        if (selectedAction != null) {
+            selectedAction.execute();
+        } else {
+            System.out.println("  [INFO] No evolutions possible this round.");
         }
     }
 }
