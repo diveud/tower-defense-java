@@ -1,4 +1,4 @@
-package demo;
+package gui;
 
 import board.*;
 import javax.swing.*;
