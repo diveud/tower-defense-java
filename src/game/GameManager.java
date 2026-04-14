@@ -3,13 +3,16 @@ import board.Board;
 import game.action.Action;
 import game.action.EvolveTowerAction;
 import game.action.PlaceTowerAction;
-import tower.Tower;
+import tower.*;
 import util.CellType;
 import util.Position;
 import util.listchooser.ListChooser;
-
+import game.action.RevertEvolutionAction;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import evolution.Evolution;
 
 // ***********  À UTILISER POUR LES DERNIERS LIVRABLES   ***********
 /**
@@ -82,6 +85,60 @@ public class GameManager {
             selectedAction.execute();
         } else {
             System.out.println("  [INFO] No evolutions possible this round.");
+        }
+    }
+
+    // POUR LES MANCHES 6 À 10
+    /**
+     * Identifies all towers with active evolutions and executes one random revert action.
+     * Used for rounds 6 to 10.
+     */
+    public void revertRandomEvolution() {
+        List<Action> revertOptions = new ArrayList<>();
+
+        for (Tower t : board.getTowers()) {
+            // Only consider towers that currently have at least one applied evolution
+            if (!t.getAppliedEvolutions().isEmpty()) {
+                revertOptions.add(new RevertEvolutionAction(t));
+            }
+        }
+
+        Action selectedAction = actionChooser.choose("Choose a tower to downgrade:", revertOptions);
+        if (selectedAction != null) {
+            selectedAction.execute();
+        } else {
+            System.out.println("  [INFO] No towers currently have evolutions to remove.");
+        }
+    }
+
+    /**
+     * Prints the current evolution status of all towers on the board.
+     */
+    public void displayEvolutions() {
+        System.out.println("--- Current Tower Status (Evolutions) ---");
+        for (Tower t : board.getTowers()) {
+            List<Evolution> applied = t.getAppliedEvolutions();
+            String evolutionsList = applied.isEmpty() ? "none"
+                    : applied.stream().map(Evolution::getName).collect(Collectors.joining(", "));
+            System.out.println("  [" + t.getClass().getSimpleName() + " at " + t.getPos() + "] active upgrades: " + evolutionsList);
+        }
+    }
+
+    /**
+     * Factory method to instantiate towers based on an integer type.
+     * * @param type Integer from 0 to 6 representing tower types.
+     * @param pos The position for the new tower.
+     * @return A concrete Tower instance.
+     */
+    private Tower createTowerByType(int type, Position pos) {
+        switch (type) {
+            case 0: return new MonkeyTower(pos);
+            case 1: return new NeedleTurret(pos);
+            case 2: return new SniperMonkey(pos);
+            case 3: return new BombTower(pos);
+            case 4: return new Gorilla(pos);
+            case 5: return new IceTower(pos);
+            default: return new SlowTower(pos);
         }
     }
 }
