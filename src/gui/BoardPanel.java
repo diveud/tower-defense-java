@@ -1,5 +1,51 @@
 package gui;
 
-public class BoardPanel {
+import board.*;
+import balloon.Balloon;
+import tower.Tower;
+import util.*;
+import javax.swing.*;
+import java.awt.*;
+import java.util.ArrayList;
 
+/**
+ * Draws the game board
+ *
+ * Based on:
+ * https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html
+ * https://docs.oracle.com/javase/tutorial/uiswing/examples/components/index.html
+ * https://www.jmdoudoux.fr/java/dej/chap-swing.htm 
+ */
+public class BoardPanel extends JPanel {
+
+    // cell size
+    private static final int CELL_SIZE = 40;
+
+    // cell colour
+    private static final Color COLOR_LAND = new Color(34, 139, 34);
+    private static final Color COLOR_PATH = new Color(210, 180, 140);
+    private static final Color COLOR_GRID = Color.DARK_GRAY;
+
+    // Entity color
+    private static final Color COLOR_TOWER = Color.BLACK;
+    private static final Color COLOR_BALLOON_RED = Color.RED;
+    private static final Color COLOR_BALLOON_BLUE = Color.BLUE;
+    private static final Color COLOR_BALLOON_GREEN = Color.GREEN;
+
+    private Board board;
+
+    /**
+     * Draws the board
+     * @param board game board
+     */
+    public BoardPanel(Board board) {
+        this.board = board;
+
+        // real board size
+        int panelWidth  = board.getWidth() * CELL_SIZE;
+        int panelHeight = board.getHeight() * CELL_SIZE;
+        setPreferredSize(new Dimension(panelWidth, panelHeight));
+    }
+
+    
 }
