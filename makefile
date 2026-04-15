@@ -17,7 +17,8 @@ jar:
 	jar cfe livrable3b.jar demo.Livrable3b -C classes .
 	jar cfe livrable4a.jar demo.Livrable4a -C classes .
 	jar cfe livrable4b.jar demo.Livrable4b -C classes .
-	jar cfe livrable4b.jar demo.Livrable4b -C classes .
+	jar cfe livrable5.jar demo.Livrable5 -C classes .
+	jar cfe MainGUI.jar gui.MainGUI -C classes .
 
 runtests :
 	java -jar junit-console.jar --class-path classes:test/classes --scan-class-path
