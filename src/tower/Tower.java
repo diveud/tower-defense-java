@@ -250,7 +250,7 @@ public abstract class Tower {
     }
 
     public boolean availableEvolutionsIsEmpty(){
-        return this.appliedEvolutions.isEmpty();
+        return this.availableEvolutions.isEmpty();
     }
 
 }
