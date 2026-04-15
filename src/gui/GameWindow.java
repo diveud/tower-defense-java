@@ -4,7 +4,10 @@ import board.Board;
 import player.Player;
 import tower.MonkeyTower;
 import tower.BombTower;
+import tower.Gorilla;
+import tower.IceTower;
 import tower.NeedleTurret;
+import tower.SlowTower;
 import tower.SniperMonkey;
 import tower.Tower;
 import util.Position;
@@ -65,9 +68,12 @@ public class GameWindow {
                         Tower t = null;
                         switch (selectedTowerType) {
                             case "Monkey": t = new MonkeyTower(pos); break;
-                            case "Bomb":   t = new BombTower(pos); break;
+                            case "Bomb": t = new BombTower(pos); break;
                             case "Needle": t = new NeedleTurret(pos); break;
                             case "Sniper": t = new SniperMonkey(pos); break;
+                            case "Slow": t = new SlowTower(pos); break;
+                            case "Ice": t = new IceTower(pos); break;
+                            case "Gorilla": t = new Gorilla(pos); break;
                         }
 
                         if (t != null){
@@ -111,11 +117,17 @@ public class GameWindow {
         JButton btnBomb = makeButton("Bomb (300$)",300, "Bomb");
         JButton btnNeedle = makeButton("Needle (150$)",150, "Needle");
         JButton btnSniper = makeButton("Sniper (350$)",350, "Sniper");
+        JButton btnSlow = makeButton("Slow (500$)", 500, "Slow");
+        JButton btnIce = makeButton("Ice (400$)", 400, "Ice");
+        JButton btnGorilla = makeButton("Gorilla (1200$)", 1200, "Gorilla");
 
         panel.add(btnMonkey);
         panel.add(btnBomb);
         panel.add(btnNeedle);
         panel.add(btnSniper);
+        panel.add(btnSlow);
+        panel.add(btnIce);
+        panel.add(btnGorilla);
 
         return panel;
     }
