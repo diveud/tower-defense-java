@@ -114,4 +114,27 @@ public class GameWindow {
         });
         return button;
     }
+
+    /**
+     * game loop
+     * @param delayMs ticks
+     */
+    public void startGameLoop(int delayMs) {
+
+        // voir utilisation site oracle
+        Timer gameTimer = new Timer(delayMs, e -> {
+            board.tick();
+            boardPanel.update(board);
+            infoPanel.update(player, currentWave);
+        });
+        gameTimer.start();
+    }
+
+    /**
+     * change wave
+     * @param wave current wave
+     */
+    public void setCurrentWave(int wave) {
+        this.currentWave = wave;
+    }
 }
