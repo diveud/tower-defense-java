@@ -3,7 +3,6 @@ package tower;
 import balloon.Balloon;
 import projectile.Projectile;
 import util.Position;
-import java.util.List;
 
 /** La tour qui ralentit les ballons (range=100, cadence=15, cost=500) */
 public class SlowTower extends Tower {
@@ -23,21 +22,4 @@ public class SlowTower extends Tower {
         }
         return null;
     }
-//    @Override
-//    public void tick(List<Balloon> balloons, int time) {
-//        if (cooldown > 0) {
-//            cooldown--;
-//            return;
-//        }
-//        List<Balloon> inRange = getBalloonsInRange(balloons);
-//        if (!inRange.isEmpty()) {
-//            for (Balloon b : inRange) {
-//                if (!b.isSlowed()) {
-//                    b.slow(SLOW_DURATION, SLOW_FACTOR);
-//                    System.out.println("[t=" + time + "] Ralenti: ballon ralenti");
-//                }
-//            }
-//            cooldown = cadence;
-//        }
-//    }
 }

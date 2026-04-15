@@ -2,7 +2,6 @@ package projectile;
 
 import balloon.Balloon;
 import util.Position;
-import java.util.List;
 
 /**
  * Represents a very sharp dart projectile fired by a SniperMonkey tower.

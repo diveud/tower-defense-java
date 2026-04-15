@@ -3,7 +3,6 @@ package tower;
 import balloon.Balloon;
 import projectile.Projectile;
 import util.Position;
-import java.util.List;
 
 /** La tour qui glace les ballons (range=100, cadence=15, cost=400) */
 public class IceTower extends Tower {

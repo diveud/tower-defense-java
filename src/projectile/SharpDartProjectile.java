@@ -2,7 +2,6 @@ package projectile;
 
 import balloon.Balloon;
 import util.Position;
-import java.util.List;
 
 /**
  * Represents a sharp dart projectile fired by a Gorilla tower.

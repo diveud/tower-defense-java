@@ -2,7 +2,6 @@ package projectile;
 
 import balloon.Balloon;
 import util.Position;
-import java.util.List;
 
 /**
  * Represents a bomb projectile fired by a BombTower.

@@ -2,7 +2,6 @@ package projectile;
 
 import balloon.Balloon;
 import util.Position;
-import java.util.List;
 
 /**
  * Represents a standard dart projectile fired by basic towers (e.g., MonkeyTower).

@@ -2,7 +2,6 @@ package demo;
 
 import balloon.Balloon;
 import balloon.L1RedBalloon;
-import board.BoardRandom;
 import board.BoardLinear;
 import util.Direction;
 import util.Position;

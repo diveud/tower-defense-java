@@ -181,9 +181,6 @@ public abstract class Board {
      * @return true if ballon can be placed
      */
     public boolean addBalloon(Balloon balloon) {
-        int x = (int) balloon.getX();
-        int y = (int) balloon.getY();
-
         if (balloons.size() < 100) {
             this.balloons.add(balloon);
             return true;

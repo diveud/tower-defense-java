@@ -104,7 +104,6 @@ class BoardRandomTest {
 
     @Test
     void testTickReturnsZeroWhenNoBalloonEscapes() {
-        Position start = board.getPath().get(0);
         int escaped = board.tick();
         assertEquals(0,escaped);
     }

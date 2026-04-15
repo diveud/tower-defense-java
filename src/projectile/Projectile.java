@@ -1,7 +1,6 @@
 package projectile;
 
 import balloon.Balloon;
-import board.Board;
 import util.Position;
 
 import java.util.List;

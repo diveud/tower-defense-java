@@ -11,9 +11,6 @@ import util.Position;
 /** La tour qui envoie des bombes — effet à distance (damage=2, range=150, cadence=18, cost=600) */
 public class BombTower extends Tower {
 
-    /** Blast radius around the primary target */
-    private static final double BLAST_RADIUS = 1.5;
-
     private boolean hasExtraBomb = false;
 
     public BombTower(Position pos) {
