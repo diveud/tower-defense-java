@@ -28,5 +28,5 @@ clean:
 	rm -rf classes
 	rm -rf test/classes
 	rm -rf out/
-	rm -rf livrable3a.jar livrable3b.jar livrable4a.jar livrable4b.jar
+	rm -rf livrable3a.jar livrable3b.jar livrable4a.jar livrable4b.jar MainGUI.jar
 
