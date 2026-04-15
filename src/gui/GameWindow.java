@@ -11,6 +11,9 @@ import tower.SlowTower;
 import tower.SniperMonkey;
 import tower.Tower;
 import util.Position;
+import balloon.*;
+import board.BoardRandom;
+import java.util.Random;
 
 import javax.swing.*;
 import java.awt.*;
@@ -155,9 +158,30 @@ public class GameWindow {
      * @param delayMs ticks
      */
     public void startGameLoop(int delayMs) {
+        Timer gameTimer = new Timer(delayMs, null);
+        
+        gameTimer.addActionListener(e -> {
+            if (player.isDead()) {
+                gameTimer.stop(); 
+                JOptionPane.showMessageDialog(frame, "Vous n'avez plus de vies.", "Défaite", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
 
-        // voir utilisation site oracle
-        Timer gameTimer = new Timer(delayMs, e -> {
+            if (!board.hasBalloonsRemaining()) {
+                if (currentWave < 10) {
+                    currentWave++; 
+                    board.clearProjectiles(); 
+                    board.resetTickCount();
+                    
+                    spawnWave();
+                    infoPanel.update(player, currentWave); 
+                    System.out.println("--- Début de la manche " + currentWave + " ---");
+                } else {
+                    gameTimer.stop();
+                    JOptionPane.showMessageDialog(frame, "Game Over!", "Victoire", JOptionPane.INFORMATION_MESSAGE);
+                    return;
+                }
+            }
             board.tick();
             boardPanel.update(board);
             infoPanel.update(player, currentWave);
@@ -171,5 +195,32 @@ public class GameWindow {
      */
     public void setCurrentWave(int wave) {
         this.currentWave = wave;
+    }
+
+    /**
+     * New wawe
+     */
+    private void spawnWave() {
+        if (board instanceof BoardRandom) {
+            BoardRandom br = (BoardRandom) board;
+            if (br.getPath().isEmpty()) return;
+            
+            Position startPos = br.getPath().get(0);
+            Random rand = new Random();
+            
+            int nbBalloons = 5 + (currentWave * 5); 
+            
+            for (int i = 0; i < nbBalloons; i++) {
+                double speed = 0.2 + rand.nextDouble() * 0.5;
+                int type = rand.nextInt(3);
+                Balloon b;
+                switch (type) {
+                    case 0: b = new L1RedBalloon(startPos, speed); break;
+                    case 1: b = new L2BlueBalloon(startPos, speed); break;
+                    default: b = new L4GreenBalloon(startPos, speed); break;
+                }
+                board.addBalloon(b);
+            }
+        }
     }
 }
