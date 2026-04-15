@@ -33,7 +33,7 @@ public class InfoPanel extends JPanel {
 
         moneyLabel = new JLabel("Argent : " + player.getMoney());
         moneyLabel.setFont(infoFont);
-        moneyLabel.setForeground(Color.YELLOW);
+        moneyLabel.setForeground(Color.GREEN);
 
         livesLabel = new JLabel("Vies : " + player.getLives());
         livesLabel.setFont(infoFont);
@@ -41,7 +41,7 @@ public class InfoPanel extends JPanel {
 
         waveLabel = new JLabel("Manche : 1");
         waveLabel.setFont(infoFont);
-        waveLabel.setForeground(Color.CYAN);
+        waveLabel.setForeground(Color.BLUE);
 
         // Add labels to the panel
         add(moneyLabel);
@@ -52,4 +52,17 @@ public class InfoPanel extends JPanel {
         setBorder(new EmptyBorder(5, 10, 5, 10));
     }
 
+    /**
+     * Update the informations 
+     * @param player player's info
+     * @param wave wave info
+     */
+    public void update(Player player, int wave) {
+
+        moneyLabel.setText("Argent : " + player.getMoney());
+        livesLabel.setText("Vies : "   + player.getLives());
+        waveLabel.setText("Manche : "  + wave);
+
+        repaint();
+    }
 }
