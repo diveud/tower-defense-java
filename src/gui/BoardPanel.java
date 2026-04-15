@@ -47,5 +47,44 @@ public class BoardPanel extends JPanel {
         setPreferredSize(new Dimension(panelWidth, panelHeight));
     }
 
+    /**
+     * draw component
+     * @param g graphics
+     */
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        drawGrid(g);
+        drawTowers(g);
+        drawBalloons(g);
+    }
+
+    /**
+     * draws cells
+     * voir utilisation g.fillRect() et g.drawRect().
+     */
+    private void drawGrid(Graphics g) {
+        int width  = board.getWidth();
+        int height = board.getHeight();
+
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+
+                Cell cell = board.getCell(new Position(x, y));
+
+                if (cell.getType() == CellType.PATH){
+                    g.setColor(COLOR_PATH);
+                }else{
+                    g.setColor(COLOR_LAND);
+                }
+
+                g.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+                g.setColor(COLOR_GRID);
+                g.drawRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+            }
+        }
+    }
+
     
 }
