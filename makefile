@@ -3,7 +3,7 @@ all: classes docs
 
 classes:
 	@mkdir -p classes
-	javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.java src/evolution/*.java src/projectile/*.java src/tower/*.java src/util/*.java
+	javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.java src/evolution/*.java src/projectile/*.java src/tower/*.java src/util/*.java src/gui/*.java
 
 tests:
 	@mkdir -p test/classes
