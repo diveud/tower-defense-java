@@ -4,20 +4,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
-import util.CellType;
-import util.Direction;
-import util.Position;
+import util.*;
 
 
 import balloon.Balloon;
-import tower.BombTower;
-import tower.Gorilla;
-import tower.IceTower;
-import tower.MonkeyTower;
-import tower.NeedleTurret;
-import tower.SlowTower;
-import tower.SniperMonkey;
-import tower.Tower;
+import tower.*;
 
 public class BoardLinear  extends Board {
 

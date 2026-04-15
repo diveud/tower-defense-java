@@ -1,9 +1,7 @@
 package gui;
 
 import balloon.Balloon;
-import balloon.L1RedBalloon;
-import balloon.L2BlueBalloon;
-import balloon.L4GreenBalloon;
+import balloon.*;
 import board.BoardRandom;
 import player.Player;
 import util.Position;

@@ -2,19 +2,11 @@ package gui;
 
 import board.Board;
 import player.Player;
-import tower.MonkeyTower;
-import tower.BombTower;
-import tower.Gorilla;
-import tower.IceTower;
-import tower.NeedleTurret;
-import tower.SlowTower;
-import tower.SniperMonkey;
-import tower.Tower;
+import tower.*;
 import util.Position;
 import balloon.*;
 import board.BoardRandom;
 import java.util.Random;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;

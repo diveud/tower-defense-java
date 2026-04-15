@@ -2,9 +2,7 @@ package util;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import util.Position;
 
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 public class PositionTest {
