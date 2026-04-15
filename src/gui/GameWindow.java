@@ -43,4 +43,29 @@ public class GameWindow {
         // voir utilisation site oracle
         SwingUtilities.invokeLater(() -> buildAndShowGUI());
     }
+
+
+    /**
+     * print window
+     */
+    private void buildAndShowGUI() {
+
+        // new window
+        frame = new JFrame("L2S4 Projet 2026");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        
+        infoPanel = new InfoPanel(player);
+        boardPanel = new BoardPanel(board);
+        JPanel towerPanel = buildTowerPanel();
+
+        // group components
+        frame.getContentPane().add(infoPanel,BorderLayout.NORTH);
+        frame.getContentPane().add(boardPanel,BorderLayout.CENTER);
+        frame.getContentPane().add(towerPanel, BorderLayout.EAST);
+
+        frame.pack();
+        frame.setLocationRelativeTo(null); 
+        frame.setVisible(true);
+    }
+
 }
