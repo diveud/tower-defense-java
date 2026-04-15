@@ -59,14 +59,34 @@ public class GameWindow {
         boardPanel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                if (selectedTowerType == null) {
-                    return;
-                }
-                int x = e.getX() / 40;
+                int x = e.getX() / 40; 
                 int y = e.getY() / 40;
                 Position pos = new Position(x, y);
 
-                if (board.isPositionValid(pos) && board.getCell(pos).isBuildable() && !board.hasTower(x,y)){
+                if (!board.isPositionValid(pos)) return;
+
+                if (board.hasTower(x, y)) {
+                    Tower t = board.getCell(pos).getTowers().get(0);
+                    
+                    if (!t.getAvailableEvolutions().isEmpty()) {
+                        evolution.Evolution nextEvo = t.getAvailableEvolutions().get(0);
+                        
+                        if (player.spendMoney(nextEvo.getCost())) {
+                            t.applyNextEvolution();
+                            System.out.println("Évolution réussie : " + nextEvo.getName() + " !");
+                            infoPanel.update(player, currentWave); 
+                        } else {
+                            System.out.println("Pas assez d'argent pour " + nextEvo.getName() + " (" + nextEvo.getCost() + "$)");
+                        }
+                    } else {
+                        System.out.println("Cette tour a déjà atteint son niveau maximum.");
+                    }
+                    
+                    selectedTowerType = null; 
+                    return; 
+                }
+
+                if (selectedTowerType != null && board.getCell(pos).isBuildable()) {
                     if (player.spendMoney(selectedTowerCost)){
                         Tower t = null;
                         switch (selectedTowerType) {
@@ -88,8 +108,8 @@ public class GameWindow {
                         }
                     }
                     selectedTowerType = null;
-                } else{
-                    System.out.println("Placement invalide ! Cliquez sur une zone de terre vide.");
+                } else if (selectedTowerType != null){
+                    System.out.println("Placement invalide. Cliquez sur une zone vide.");
                 }
             }
         });
