@@ -18,6 +18,7 @@ public class MainGUI {
         int height = 10;
         BoardRandom board = new BoardRandom(width, height);
         Player player = new Player(1000, 20);
+        board.setPlayer(player);
 
         if (!board.getPath().isEmpty()) {
             Position startPos = board.getPath().get(0);
