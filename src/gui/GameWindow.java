@@ -79,7 +79,7 @@ public class GameWindow {
                             System.out.println("Pas assez d'argent pour " + nextEvo.getName() + " (" + nextEvo.getCost() + "$)");
                         }
                     } else {
-                        System.out.println("Cette tour a déjà atteint son niveau maximum.");
+                        System.out.println("Cette tour a atteint son niveau maximum.");
                     }
                     
                     selectedTowerType = null; 
