@@ -23,7 +23,7 @@ public class BoardPanel extends JPanel {
 
     // cell colour
     private static final Color COLOR_LAND = new Color(34, 139, 34);
-    private static final Color COLOR_PATH = new Color(210, 180, 140);
+    private static final Color COLOR_PATH = new Color(128, 128, 128);   
     private static final Color COLOR_GRID = Color.DARK_GRAY;
 
     // Entity color
