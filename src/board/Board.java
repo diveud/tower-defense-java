@@ -320,6 +320,7 @@ public abstract class Board {
                 if (this.player != null) {
                     this.player.addMoney(10);
                     System.out.println(t() + " +10$ ! (Total: " + this.player.getMoney() + "$)");
+                }
             } else {
                 if (hpBefore.containsKey(b) && b.getHp() < hpBefore.get(b)) {
                     System.out.println(t() + " Un ballon a été touché !");
@@ -333,6 +334,7 @@ public abstract class Board {
             }
         }
     }
+
 
     /**
      * Remove all balloons from the board (use between rounds).

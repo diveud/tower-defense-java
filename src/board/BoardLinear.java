@@ -125,6 +125,10 @@ public class BoardLinear  extends Board {
                 iterator.remove();
                 escaped++;
                 System.out.println(t() + " Un ballon est sorti du plateau");
+                if (this.player != null) {
+                    this.player.loseLife();
+                    System.out.println(t() + " -1 VIE ! (Restantes: " + this.player.getLives() + ")");
+                }
             }
         }
         return escaped;
