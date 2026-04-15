@@ -87,4 +87,25 @@ public class BoardPanel extends JPanel {
     }
 
     
+    /**
+     * draw towers
+     *
+     */
+    private void drawTowers(Graphics g) {
+        ArrayList<Tower> towers = board.getTowers();
+        int margin = CELL_SIZE / 4;
+        int towerSize = CELL_SIZE / 2;
+
+        for (Tower tower : towers){
+            Position pos = tower.getPos();
+            int px = pos.getX() * CELL_SIZE + margin;
+            int py = pos.getY() * CELL_SIZE + margin;
+
+            g.setColor(COLOR_TOWER);
+            g.fillRect(px, py, towerSize, towerSize);
+            g.setColor(Color.WHITE);
+            g.drawString(tower.getClass().getSimpleName().substring(0, 1), px + towerSize / 4, py + towerSize - 2);
+        }
+    }
+
 }
