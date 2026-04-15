@@ -10,7 +10,7 @@ tests:
 	javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/evolution/*.java test/projectile/*.java test/tower/*.java test/util/*.java
 
 docs:
-	javadoc -d docs -sourcepath src -subpackages balloon:board:demo:evolution:projectile:tower:util
+	javadoc -d docs -sourcepath src -subpackages balloon:board:demo:evolution:projectile:tower:util:gui
 
 jar:
 	jar cfe livrable3a.jar demo.Livrable3a -C classes .
