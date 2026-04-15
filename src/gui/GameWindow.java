@@ -1,29 +1,46 @@
 package gui;
 
-import board.*;
-import javax.swing.*;
+import board.Board;
+import player.Player;
+import tower.MonkeyTower;
+import tower.BombTower;
+import tower.NeedleTurret;
+import tower.SniperMonkey;
 
+import javax.swing.*;
+import java.awt.*;
+
+/**
+ * Main window
+ * 
+ * Based on:
+ * https://docs.oracle.com/javase/tutorial/uiswing/examples/components/TopLevelDemoProject/src/components/TopLevelDemo.java
+ * https://docs.oracle.com/javase/tutorial/uiswing/examples/components/FrameDemoProject/src/components/FrameDemo.java
+ * https://docs.oracle.com/javase/tutorial/uiswing/examples/components/ButtonDemoProject/src/components/ButtonDemo.java
+ * https://www.jmdoudoux.fr/java/dej/chap-swing.htm
+ */
 public class GameWindow {
 
-    public void start(Board board) {
+    // window parts
+    private JFrame     frame;
+    private BoardPanel boardPanel;
+    private InfoPanel  infoPanel;
 
-        // The invokeLater method schedules a Runnable 
-        // to be processed on the event dispatching thread
-        // https://docs.oracle.com/javase/8/docs/api/javax/swing/package-summary.html
-        SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                // Creating instance of JFrame
-                JFrame frame = new JFrame();
+    // util
+    private final Board  board;
+    private final Player player;
+    private int currentWave = 1;
 
-                // making the frame able to close
-                frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    /**
+     * main
+     * @param board  game board
+     * @param player player
+     */
+    public GameWindow(Board board, Player player) {
+        this.board  = board;
+        this.player = player;
 
-                // 600 width and 400 height
-                frame.setSize(600, 400);
-
-                // making the frame visible
-                frame.setVisible(true);
-            }
-        });
+        // voir utilisation site oracle
+        SwingUtilities.invokeLater(() -> buildAndShowGUI());
     }
 }
