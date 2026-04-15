@@ -116,11 +116,11 @@ public class BoardPanel extends JPanel {
      */
     private void drawBalloons(Graphics g) {
         ArrayList<Balloon> balloons = board.getBalloons();
-        int radius = CELL_SIZE / 3;
+        int balloonSize = CELL_SIZE / 2; 
 
         for (Balloon balloon : balloons) {
-            int px = (int)(balloon.getX() * CELL_SIZE) - radius / 2;
-            int py = (int)(balloon.getY() * CELL_SIZE) - radius / 2;
+            int px = (int)(balloon.getX() * CELL_SIZE + (CELL_SIZE / 2) - (balloonSize / 2));
+            int py = (int)(balloon.getY() * CELL_SIZE + (CELL_SIZE / 2) - (balloonSize / 2));
 
             String className = balloon.getClass().getSimpleName().toLowerCase();
             if (className.contains("red")){
@@ -131,10 +131,9 @@ public class BoardPanel extends JPanel {
                 g.setColor(COLOR_BALLOON_GREEN);
             }
 
-            // balloon
-            g.fillOval(px, py, radius, radius);
+            g.fillOval(px, py, balloonSize, balloonSize);
             g.setColor(Color.BLACK);
-            g.drawOval(px, py, radius, radius);
+            g.drawOval(px, py, balloonSize, balloonSize);
         }
     }
 
