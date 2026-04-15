@@ -108,4 +108,43 @@ public class BoardPanel extends JPanel {
         }
     }
 
+    
+    /**
+     * draw balloons
+     *
+     * @param g graphics
+     */
+    private void drawBalloons(Graphics g) {
+        ArrayList<Balloon> balloons = board.getBalloons();
+        int radius = CELL_SIZE / 3;
+
+        for (Balloon balloon : balloons) {
+            int px = (int)(balloon.getX() * CELL_SIZE) - radius / 2;
+            int py = (int)(balloon.getY() * CELL_SIZE) - radius / 2;
+
+            String className = balloon.getClass().getSimpleName().toLowerCase();
+            if (className.contains("red")){
+                g.setColor(COLOR_BALLOON_RED);
+            }else if (className.contains("blue")) {
+                g.setColor(COLOR_BALLOON_BLUE);
+            }else{
+                g.setColor(COLOR_BALLOON_GREEN);
+            }
+
+            // balloon
+            g.fillOval(px, py, radius, radius);
+            g.setColor(Color.BLACK);
+            g.drawOval(px, py, radius, radius);
+        }
+    }
+
+
+    /**
+     * update board
+     * @param board new board
+     */
+    public void update(Board board) {
+        this.board = board;
+        repaint();
+    }
 }
