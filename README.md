@@ -455,3 +455,4 @@ L'action choisie est ensuite exécutée via action.execute(). Cela découple tot
 
 ### Objectifs pour finaliser le projet et répartition du travail par membre
 David Kahak : Toute l'interface Action + GameMnager
+Belyaev Igor : Graphical User Interface (gui) + refactoring
