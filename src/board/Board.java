@@ -8,6 +8,7 @@ import projectile.Projectile;
 import tower.Tower;
 import util.CellType;
 import util.Position;
+import player.Player;
 
 public abstract class Board {
 
@@ -27,6 +28,8 @@ public abstract class Board {
     private final ArrayList<Projectile> projectiles = new ArrayList<>();
     // Current tick counter
     protected int tickCount = 0;
+
+    protected Player player;
 
     /**
      * Create a Board with given width and height, all Cells are initialized as LAND
@@ -313,6 +316,10 @@ public abstract class Board {
             if (b.getHp() <= 0) {
                 itBalloon.remove();
                 System.out.println(t() + " Un ballon a été détruit !");
+
+                if (this.player != null) {
+                    this.player.addMoney(10);
+                    System.out.println(t() + " +10$ ! (Total: " + this.player.getMoney() + "$)");
             } else {
                 if (hpBefore.containsKey(b) && b.getHp() < hpBefore.get(b)) {
                     System.out.println(t() + " Un ballon a été touché !");
@@ -355,5 +362,9 @@ public abstract class Board {
 
     public ArrayList<Tower> getTowers(){
         return towers;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 }
