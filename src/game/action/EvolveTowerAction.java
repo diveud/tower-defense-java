@@ -1,5 +1,6 @@
 package game.action;
 
+import evolution.Evolution;
 import tower.Tower;
 /**
  * Action responsible for applying the next available evolution to a tower.
@@ -26,6 +27,16 @@ public class EvolveTowerAction implements Action {
 
     @Override
     public String toString() {
-        return "Évoluer " + tower.getClass().getSimpleName() + " en " + tower.getPos();
+        int cout = 0;
+        String nomEvolution = "Max";
+
+        if (!tower.getAvailableEvolutions().isEmpty()) {
+            Evolution prochaineEvo = tower.getAvailableEvolutions().get(0);
+
+            cout = prochaineEvo.getCost();
+            nomEvolution = prochaineEvo.getName();
+        }
+
+        return "évoluer " + tower.getClass().getSimpleName() + " en (" + tower.getPos().getX() + "," + tower.getPos().getY() + ") -> " + nomEvolution + " (cost: " + cout + "$)";
     }
 }
