@@ -110,7 +110,18 @@ public abstract class Board {
      * Display the board in the console
      */
     public void displayBoard() {
+        System.out.print("   ");
+        for (int x = 0; x < width; x++) {
+            if (x < 10) {
+                System.out.print("  " + x + " ");
+            } else {
+                System.out.print(" " + x + " ");
+            }
+        }
+        System.out.println();
+
         for (int y = 0; y < height; y++) {
+            System.out.print("   ");
             for (int x = 0; x < width; x++) {
                 System.out.print("+");
                 boolean topWall = true;
@@ -122,6 +133,12 @@ public abstract class Board {
                 System.out.print(topWall ? "---" : "   ");
             }
             System.out.println("+");
+
+            if (y < 10) {
+                System.out.print(" " + y + " ");
+            } else {
+                System.out.print(y + " ");
+            }
 
             for (int x = 0; x < width; x++) {
                 boolean leftWall = true;
@@ -152,6 +169,7 @@ public abstract class Board {
             System.out.println(rightWall ? "|" : " ");
         }
 
+        System.out.print("   ");
         for (int x = 0; x < width; x++) {
             System.out.print("+");
             boolean bottomWall = true;
@@ -162,6 +180,8 @@ public abstract class Board {
         }
         System.out.println("+");
     }
+
+
 
     /**
      * Check if a given position is valid on the board
