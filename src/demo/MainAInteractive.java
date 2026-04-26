@@ -11,7 +11,6 @@ import util.Position;
 import util.listchooser.InteractiveListChooser;
 
 import java.util.Random;
-// TODO : Corriger le fait qu'on ne gagne pas d'aargent lorsquéon retire une evolution
 
 public class MainAInteractive {
     public static void main(String[] args) {
@@ -58,6 +57,8 @@ public class MainAInteractive {
                 System.out.println("      7 - buy a new Gorilla (cost: 1200)");
                 System.out.println("      8 - buy a new NeedleTurret (cost: 350)");
                 System.out.println("      9 - upgrade a tower");
+                System.out.println("     10 - downgrade a tower (refund)");
+                System.out.println("     11 - sell a tower");
                 System.out.print("            choice ?\n");
 
                 int choice = -1;
@@ -127,10 +128,19 @@ public class MainAInteractive {
                     } catch (Exception e) {
                         System.out.println("Coordonnées invalides.");
                     }
+
+                    // --- LES OPTIONS DE GESTION DES TOURS ---
                 } else if (choice == 9) {
                     System.out.println("Executing action : upgrade a tower");
-                    if (manche <= 5) manager.applyEvolution();
-                    else manager.revertRandomEvolution();
+                    manager.applyEvolution();
+
+                } else if (choice == 10) {
+                    System.out.println("Executing action : downgrade a tower");
+                    manager.revertEvolution();
+
+                } else if (choice == 11) {
+                    System.out.println("Executing action : sell a tower");
+                    manager.sellTower();
                 }
             }
 
