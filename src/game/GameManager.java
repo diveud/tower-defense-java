@@ -3,6 +3,7 @@ import board.Board;
 import game.action.Action;
 import game.action.EvolveTowerAction;
 import game.action.PlaceTowerAction;
+import player.Player;
 import tower.*;
 import util.CellType;
 import util.Position;
@@ -22,15 +23,17 @@ import evolution.Evolution;
 public class GameManager {
     private final Board board;
     private final ListChooser<Action> actionChooser;
+    private  Player player;
 
     /**
      * Constructor for the GameManager.
      * * @param board The game board to manage.
      * @param actionChooser The selection strategy (Random or Interactive) for actions.
      */
-    public GameManager(Board board, ListChooser<Action> actionChooser) {
+    public GameManager(Board board, ListChooser<Action> actionChooser, Player player) {
         this.board = board;
         this.actionChooser = actionChooser;
+        this.player = player;
     }
 
     // À UTILISER À L'INITIALISATION DU PLATEAU
@@ -70,21 +73,24 @@ public class GameManager {
      * Identifies all towers capable of evolving and executes one random evolution action.
      * Used for rounds 1 to 5.
      */
-    public void applyRandomEvolution() {
+    public void applyEvolution() {
         List<Action> evolutionOptions = new ArrayList<>();
 
         for (Tower t : board.getTowers()) {
-            // Check if tower has available evolution paths remaining
             if (!t.availableEvolutionsIsEmpty()) {
-                evolutionOptions.add(new EvolveTowerAction(t));
+                int cout = t.getAvailableEvolutions().get(0).getCost();
+                if (player.canAfford(cout)) {
+                    evolutionOptions.add(new EvolveTowerAction(t, player));
+                }
             }
         }
-
+        if (evolutionOptions.isEmpty()) {
+            System.out.println("  [INFO] Aucune évolution abordable ou disponible pour le moment.");
+            return;
+        }
         Action selectedAction = actionChooser.choose("Choose a tower to evolve:", evolutionOptions);
         if (selectedAction != null) {
             selectedAction.execute();
-        } else {
-            System.out.println("  [INFO] No evolutions possible this round.");
         }
     }
 
