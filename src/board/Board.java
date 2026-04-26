@@ -383,4 +383,12 @@ public abstract class Board {
     public void setPlayer(Player player) {
         this.player = player;
     }
+
+    /**
+     * remove a tower from board
+     * @param t the tower to remove
+     */
+    public void removeTower(Tower t) {
+        this.towers.remove(t);
+    }
 }
