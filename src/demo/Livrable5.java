@@ -45,7 +45,7 @@ public class Livrable5 {
         }
 
         RandomListChooser<Action> randomChooser = new RandomListChooser<>();
-        GameManager manager = new GameManager(board, randomChooser);
+        GameManager manager = new GameManager(board, randomChooser, player);
 
         manager.placeInitialTowers();
 
@@ -59,7 +59,7 @@ public class Livrable5 {
 
             if (manche <= 5) {
                 System.out.println("\n>> Phase d'évolution (Manches 1 à 5)");
-                manager.applyRandomEvolution();
+                manager.applyEvolution();
             } else {
                 System.out.println("\n>> Phase de rétrogradation (Manches 6 à 10)");
                 manager.revertRandomEvolution();
