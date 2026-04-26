@@ -1,14 +1,12 @@
 package game;
 import board.Board;
-import game.action.Action;
-import game.action.EvolveTowerAction;
-import game.action.PlaceTowerAction;
+import game.action.*;
 import player.Player;
 import tower.*;
 import util.CellType;
 import util.Position;
 import util.listchooser.ListChooser;
-import game.action.RevertEvolutionAction;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -99,13 +97,13 @@ public class GameManager {
      * Identifies all towers with active evolutions and executes one random revert action.
      * Used for rounds 6 to 10.
      */
-    public void revertRandomEvolution() {
+    public void revertEvolution() {
         List<Action> revertOptions = new ArrayList<>();
 
         for (Tower t : board.getTowers()) {
             // Only consider towers that currently have at least one applied evolution
             if (!t.getAppliedEvolutions().isEmpty()) {
-                revertOptions.add(new RevertEvolutionAction(t));
+                revertOptions.add(new RevertEvolutionAction(t,player));
             }
         }
 
@@ -145,6 +143,24 @@ public class GameManager {
             case 4: return new Gorilla(pos);
             case 5: return new IceTower(pos);
             default: return new SlowTower(pos);
+        }
+    }
+
+    public void sellTower() {
+        List<Action> sellOptions = new ArrayList<>();
+
+        for (Tower t : board.getTowers()) {
+            sellOptions.add(new SellTowerAction(board, t, player));
+        }
+
+        if (sellOptions.isEmpty()) {
+            System.out.println("  [INFO] Vous n'avez aucune tour à vendre pour le moment !");
+            return;
+        }
+
+        Action selectedAction = actionChooser.choose("Choose a tower to sell:", sellOptions);
+        if (selectedAction != null) {
+            selectedAction.execute();
         }
     }
 }

@@ -62,7 +62,7 @@ public class Livrable5 {
                 manager.applyEvolution();
             } else {
                 System.out.println("\n>> Phase de rétrogradation (Manches 6 à 10)");
-                manager.revertRandomEvolution();
+                manager.revertEvolution();
             }
 
             System.out.println("\n");
