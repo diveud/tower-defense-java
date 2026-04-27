@@ -40,7 +40,7 @@ public class BoardRandom extends Board {
      * Each non-frozen balloon moves along the shared path.
      * @return the number of balloons that escaped
      */
-    @Override
+
     public int tick() {
         attack();
         for (Balloon balloon : getBalloons()) {
@@ -56,7 +56,7 @@ public class BoardRandom extends Board {
      * Remove balloons that have reached the end of the path
      * @return the number of balloons removed
      */
-    @Override
+
     protected int removeFinishedBalloons() {
         int escaped = 0;
         Iterator<Balloon> iterator = getBalloons().iterator();
@@ -135,7 +135,7 @@ public class BoardRandom extends Board {
     /**
      * return true if the wall should be open for the random board
      */
-    @Override
+
     public boolean openWall(int x, int y, String edge) {
         if (path == null || path.isEmpty()){
             return false;
@@ -156,7 +156,7 @@ public class BoardRandom extends Board {
     /**
      * Check if two cells are connected in a path
      */
-    @Override
+
     protected boolean areConnectedInPath(int x1, int y1, int x2, int y2) {
         if (path != null) {
             for (int i = 0; i < path.size() - 1; i++) {

@@ -14,7 +14,7 @@ public abstract class DirectProjectile extends Projectile {
         this.name = name;
     }
 
-    @Override
+
     protected void hit(List<Balloon> balloons) {
         target.takeDamage(this.damage);
         System.out.println("   -> " + name + " : impact sur le ballon ! (" + damage + " dégâts)");

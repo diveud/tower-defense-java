@@ -7,7 +7,7 @@ import util.Position;
 
 public abstract class LivrableMainInteractive extends LivrableMainFinal {
 
-    @Override
+
     protected void playerTurn(int manche) {
         System.out.println("\n===== Step 1 : player plays");
         boolean playing = true;

@@ -15,7 +15,7 @@ public class SellTowerAction implements Action {
         this.player = player;
     }
 
-    @Override
+
     public void execute() {
         board.removeTower(tower);
 
@@ -25,7 +25,7 @@ public class SellTowerAction implements Action {
         System.out.println("  [ACTION] " + tower.getClass().getSimpleName() + " a été vendue ! (Remboursement: +" + remboursement + "$)");
     }
 
-    @Override
+
     public String toString() {
         return "Vendre " + tower.getClass().getSimpleName() + " en (" + tower.getPos().getX() + "," + tower.getPos().getY() + ")";
     }

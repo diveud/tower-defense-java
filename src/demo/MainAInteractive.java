@@ -14,7 +14,7 @@ public class MainAInteractive extends LivrableMainInteractive {
         new MainAInteractive().startGame(args);
     }
 
-    @Override
+
     protected void initBoard(int width, int height) {
         BoardRandom br = new BoardRandom(width, height);
         this.board = br;
@@ -28,7 +28,7 @@ public class MainAInteractive extends LivrableMainInteractive {
         }
     }
 
-    @Override
+
     protected void spawnBalloons() {
         BoardRandom br = (BoardRandom) this.board;
         Position startPos = br.getPath().get(0);

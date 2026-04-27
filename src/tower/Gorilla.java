@@ -19,12 +19,12 @@ public class Gorilla extends Tower {
         this.availableEvolutions.add(new StatEvolution("Cadence +200%", 1000, 1.0, 1.0 / 3.0, 0));
     }
 
-    @Override
+
     public Projectile action(Balloon target, int time) {
         //System.out.println("[t=" + (time * 100) + "ms] Gorille: tir vers" + target + "(PV restants: " + target.getHp() + ")");
         return new SharpDartProjectile(this.pos, target, this.damage);
     }
-//    @Override
+//
 //    public void tick(List<Balloon> balloons, int time) {
 //        if (cooldown > 0) {
 //            cooldown--;

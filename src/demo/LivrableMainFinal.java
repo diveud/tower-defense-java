@@ -20,7 +20,7 @@ public abstract class LivrableMainFinal {
         initBoard(width, height);
 
         if (board == null) {
-            System.out.println("Erreur : Le plateau n'a pas été initialisé par l'enfant !");
+            System.out.println("Erreur : Le plateau n'a pas été initialisé !");
             return;
         }
 

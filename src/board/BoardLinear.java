@@ -88,7 +88,7 @@ public class BoardLinear  extends Board {
      * Each non-frozen balloon moves in its own direction.
      * @return the number of balloons that escaped
      */
-    @Override
+
     public int tick() {
         attack();
         for (Balloon balloon : getBalloons()) {
@@ -106,7 +106,7 @@ public class BoardLinear  extends Board {
      * Remove balloons that have exited the board
      * @return the number of balloons removed
      */
-    @Override
+
     protected int removeFinishedBalloons() {
         int escaped = 0;
         Iterator<Balloon> iterator = getBalloons().iterator();
@@ -128,7 +128,7 @@ public class BoardLinear  extends Board {
     /**
      * return true if the wall should be open for the linear board
      */
-    @Override
+
     public boolean openWall(int x, int y, String edge) {
         for (int i = 0; i < pathStarts.size(); i++) {
             Position start = pathStarts.get(i);
@@ -174,7 +174,7 @@ public class BoardLinear  extends Board {
     /**
      * Check if two cells are connected in a path
      */
-    @Override
+
     protected boolean areConnectedInPath(int x1, int y1, int x2, int y2) {
         if (getCell(new Position(x1, y1)).getType() != CellType.PATH || 
             getCell(new Position(x2, y2)).getType() != CellType.PATH) {
