@@ -20,7 +20,7 @@ public abstract class LivrableMainFinal {
         initBoard(width, height);
 
         if (board == null) {
-            System.out.println("Erreur : Le plateau n'a pas été initialisé !");
+            System.out.println("Error: Board was not initialized!");
             return;
         }
 
@@ -39,7 +39,7 @@ public abstract class LivrableMainFinal {
                 board.tick();
                 ticks++;
                 if (player.isDead()) {
-                    System.out.println("\n*** GAME OVER ! Les ballons ont détruit votre base ! ***");
+                    System.out.println("\\n*** GAME OVER! Balloons destroyed your base! ***");
                     break;
                 }
             }
@@ -56,7 +56,7 @@ public abstract class LivrableMainFinal {
             board.clearProjectiles();
             board.resetTickCount();
         }
-        System.out.println("\n=== FIN DE LA PARTIE ===");
+        System.out.println("\\n=== END OF GAME ===");
     }
 
     protected abstract void initBoard(int width, int height);
