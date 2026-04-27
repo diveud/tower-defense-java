@@ -260,43 +260,73 @@ public abstract class Balloon {
         return new Position((int) x, (int) y);
     }
 
+    /** 
+     * @return double
+     */
     public double getX() {
         return x;
     }
 
+    /** 
+     * @return double
+     */
     public double getY() {
         return y;
     }
 
+    /** 
+     * @return double
+     */
     public double getBaseSpeed() {
         return baseSpeed;
     }
 
+    /** 
+     * @return int
+     */
     public int getHp() {
         return hp;
     }
 
+    /** 
+     * @return int
+     */
     public int getPathIndex() {
         return pathIndex;
     }
 
+    /** 
+     * @return Direction
+     */
     public Direction getDirection() {
         return direction;
     }
 
+    /** 
+     * @return int
+     */
     public int getFreezeTimer() {
         return freezeTimer;
     }
 
+    /** 
+     * @return int
+     */
     public int getSlowTimer() {
         return slowTimer;
     }
 
+    /** 
+     * @param baseSpeed
+     */
     public void setBaseSpeed(double baseSpeed) {
         this.baseSpeed = baseSpeed;
     }
 
 
+    /** 
+     * @return String
+     */
     public String toString() {
         return "Ballon(hp=" + hp + ")";
     }
