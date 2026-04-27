@@ -14,7 +14,7 @@ public class SlowTower extends Tower {
         super(pos, 100, 15, 500, 0);
     }
 
-    @Override
+
     public Projectile action(Balloon target, int time) {
         if (!target.isSlowed()) {
             target.slow(SLOW_DURATION,SLOW_FACTOR);

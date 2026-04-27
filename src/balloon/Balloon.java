@@ -296,7 +296,7 @@ public abstract class Balloon {
         this.baseSpeed = baseSpeed;
     }
 
-    @Override
+
     public String toString() {
         return "Ballon(hp=" + hp + ")";
     }

@@ -14,7 +14,7 @@ public class MainAInteractive extends LivrableMainInteractive {
         new MainAInteractive().startGame(args);
     }
 
-    @Override
+
     protected void initBoard(int width, int height) {
         BoardRandom br = new BoardRandom(width, height);
         this.board = br;
@@ -23,12 +23,12 @@ public class MainAInteractive extends LivrableMainInteractive {
         this.manager = new GameManager(this.board, new InteractiveListChooser<Action>(), this.player);
 
         if (br.getPath().isEmpty()) {
-            System.out.println("Erreur : Pas de chemin généré !");
+            System.out.println("Error: No path generated!");
             System.exit(1);
         }
     }
 
-    @Override
+
     protected void spawnBalloons() {
         BoardRandom br = (BoardRandom) this.board;
         Position startPos = br.getPath().get(0);

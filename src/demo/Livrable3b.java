@@ -12,7 +12,7 @@ import java.util.Random;
 
 /**
  * Livrable 3b — démo du mode 2 (BoardLinear) avec tours et tirs.
- * Usage : java demo.Livrable3b <largeur> <hauteur> <nbChemins>
+ * Usage : java demo.Livrable3b &lt;largeur&gt; &lt;hauteur&gt; &lt;nbChemins&gt;
  */
 public class Livrable3b {
 

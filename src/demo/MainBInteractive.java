@@ -23,7 +23,7 @@ public class MainBInteractive extends LivrableMainInteractive {
 
     }
 
-    @Override
+
     protected void initBoard(int width, int height) {
         this.board = new BoardLinear(width, height, this.nbPaths);
         this.player = new Player();
@@ -31,7 +31,7 @@ public class MainBInteractive extends LivrableMainInteractive {
         this.manager = new GameManager(this.board, new InteractiveListChooser<Action>(), this.player);
     }
 
-    @Override
+
     protected void spawnBalloons() {
         BoardLinear bl = (BoardLinear) this.board;
         List<Position> starts = bl.getPathStarts();

@@ -17,7 +17,7 @@ class ProjectileTest {
         public MockProjectile(Position startPos, Balloon target, int damage, double speed) {
             super(startPos, target, damage, speed);
         }
-        @Override
+
         protected void hit(List<Balloon> balloons) {
         }
     }

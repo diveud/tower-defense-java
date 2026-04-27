@@ -16,7 +16,7 @@ public abstract class AOEProjectile extends Projectile {
         this.name = name;
     }
 
-    @Override
+
     protected void hit(List<Balloon> balloons) {
         System.out.println("-> BOUM ! " + name + " a explosé !");
 

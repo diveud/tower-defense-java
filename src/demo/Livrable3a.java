@@ -11,7 +11,7 @@ import java.util.Random;
 
 /**
  * Livrable 3a — démo du mode 1 (BoardRandom) avec tours et tirs.
- * Usage : java demo.Livrable3a <largeur> <hauteur> <nbBallons>
+ * Usage : java demo.Livrable3a &lt;largeur&gt; &lt;hauteur&gt; &lt;nbBallons&gt;
  */
 public class Livrable3a {
 

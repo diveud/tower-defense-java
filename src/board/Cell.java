@@ -90,7 +90,7 @@ public class Cell {
      * @param o , the other
      * @return true if o is a cell with the same position and the same type
      */
-    @Override
+
     public boolean equals(Object o) {
         if (!(o instanceof Cell)) {
             return false;
@@ -99,7 +99,7 @@ public class Cell {
         return this.pos.equals(obj.pos) && this.type == obj.type;
     }
 
-    @Override
+
     public int hashCode() {
         return pos.hashCode() + type.hashCode();
     }

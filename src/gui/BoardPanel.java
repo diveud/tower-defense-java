@@ -51,7 +51,7 @@ public class BoardPanel extends JPanel {
      * draw component
      * @param g graphics
      */
-    @Override
+
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 

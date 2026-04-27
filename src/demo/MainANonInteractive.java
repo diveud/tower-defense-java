@@ -1,0 +1,38 @@
+package demo;
+
+import balloon.*;
+import board.BoardRandom;
+import game.GameManager;
+import game.action.Action;
+import player.Player;
+import util.Position;
+import util.listchooser.RandomListChooser;
+
+public class MainANonInteractive extends LivrableMainNonInteractive {
+
+    public static void main(String[] args) {
+        new MainANonInteractive().startGame(args);
+    }
+
+    protected void initBoard(int width, int height) {
+        BoardRandom br = new BoardRandom(width, height);
+        this.board = br;
+        this.player = new Player();
+        this.board.setPlayer(this.player);
+        this.manager = new GameManager(this.board, new RandomListChooser<Action>(), this.player);
+
+        if (br.getPath().isEmpty()) {
+            System.out.println("Error: No path generated!");
+            System.exit(1);
+        }
+    }
+
+    protected void spawnBalloons() {
+        BoardRandom br = (BoardRandom) this.board;
+        Position startPos = br.getPath().get(0);
+        for (int i = 0; i < 15; i++) {
+            double speed = 1.1 + (i * 0.5);
+            this.board.addBalloon(new L2BlueBalloon(startPos, speed));
+        }
+    }
+}

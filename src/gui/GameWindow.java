@@ -49,7 +49,7 @@ public class GameWindow {
         JPanel towerPanel = buildTowerPanel();
 
         boardPanel.addMouseListener(new MouseAdapter() {
-            @Override
+
             public void mouseClicked(MouseEvent e) {
                 int x = e.getX() / 40; 
                 int y = e.getY() / 40;

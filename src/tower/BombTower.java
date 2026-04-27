@@ -22,7 +22,7 @@ public class BombTower extends Tower {
         this.availableEvolutions.add(new ProjectileEvolution("Extra bombe", 400));
     }
 
-    @Override
+
     public Projectile action(Balloon target, int time) {
         //System.out.println("[t=" + (time * 100) + "ms] Canon: tir bombe vers " + target);
         if (hasExtraBomb) {
@@ -35,7 +35,7 @@ public class BombTower extends Tower {
         this.hasExtraBomb = b;
     }
 
-//    @Override
+//
 //    public void tick(List<Balloon> balloons, int time) {
 //        if (cooldown > 0) {
 //            cooldown--;

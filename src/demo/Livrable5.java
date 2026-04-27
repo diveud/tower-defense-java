@@ -15,7 +15,7 @@ import java.util.Random;
 
 /**
  * Livrable 5 — Simulation avec le pattern Action.
- * Usage : java demo.Livrable5 <largeur> <hauteur> <nbBallons>
+ * Usage : java demo.Livrable5 &lt;largeur&gt; &lt;hauteur&gt; &lt;nbBallons&gt;
  */
 public class Livrable5 {
 

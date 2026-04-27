@@ -7,14 +7,13 @@ import util.Position;
 
 public abstract class LivrableMainInteractive extends LivrableMainFinal {
 
-    @Override
     protected void playerTurn(int manche) {
         System.out.println("\n===== Step 1 : player plays");
         boolean playing = true;
 
         while (playing) {
             System.out.println("--------------------------------------------------");
-            System.out.println(" ROUND: " + manche + " | ARGENT: " + player.getMoney() + "$ | VIES: " + player.getLives());
+            System.out.println(" ROUND: " + manche + " | MONEY: $" + player.getMoney() + " | LIVES: " + player.getLives());
             System.out.println("--------------------------------------------------");
             System.out.println("Which action ?");
             System.out.println("      0 - start round");
@@ -35,7 +34,7 @@ public abstract class LivrableMainInteractive extends LivrableMainFinal {
             try {
                 choice = util.listchooser.util.Input.readInt();
             } catch (Exception e) {
-                System.out.println("Entrée invalide.");
+                System.out.println("Invalid input.");
                 continue;
             }
 
@@ -73,7 +72,7 @@ public abstract class LivrableMainInteractive extends LivrableMainFinal {
         }
 
         if (!player.canAfford(cost)) {
-            System.out.println("  [Refusé] Vous n'avez pas assez d'argent pour acheter " + name + " ! (Coût: " + cost + "$, En banque: " + player.getMoney() + "$)");
+            System.out.println("  [Denied] Not enough money to buy " + name + "! (Cost: $" + cost + ", Bank: $" + player.getMoney() + ")");
             return;
         }
 
@@ -85,9 +84,9 @@ public abstract class LivrableMainInteractive extends LivrableMainFinal {
 
             Position pos = new Position(x, y);
             if (!board.isPositionValid(pos)) {
-                System.out.println("Position en dehors du plateau !");
+                System.out.println("Position out of bounds!");
             } else if (!board.getCell(pos).isBuildable() || board.hasTower(x, y)) {
-                System.out.println("Impossible de construire ici (chemin ou case occupée) !");
+                System.out.println("Cannot build here (path or occupied cell)!");
             } else {
                 int oldMoney = player.getMoney();
                 player.spendMoney(cost);
@@ -102,10 +101,10 @@ public abstract class LivrableMainInteractive extends LivrableMainFinal {
                     case 8: t = new NeedleTurret(pos); break;
                 }
                 new PlaceTowerAction(board, t).execute();
-                System.out.println("  [ACTION] " + name + " at (" + x + ", " + y + ") has been bought (money:" + oldMoney + " -> " + player.getMoney() + ")");
+                System.out.println("  [ACTION] " + name + " at (" + x + ", " + y + ") has been bought (money: $" + oldMoney + " -> $" + player.getMoney() + ")");
             }
         } catch (Exception e) {
-            System.out.println("Coordonnées invalides.");
+            System.out.println("Invalid coordinates.");
         }
     }
 }
