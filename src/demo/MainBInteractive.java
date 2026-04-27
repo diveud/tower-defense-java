@@ -19,7 +19,7 @@ public class MainBInteractive extends LivrableMainInteractive {
         if (args.length >= 3) {
             game.nbPaths = Integer.parseInt(args[2]);
         }
-        game.startGame(args);1
+        game.startGame(args);
 
     }
 
