@@ -39,7 +39,7 @@ public abstract class LivrableMainFinal {
                 board.tick();
                 ticks++;
                 if (player.isDead()) {
-                    System.out.println("\\n*** GAME OVER! Balloons destroyed your base! ***");
+                    System.out.println("*** GAME OVER! Balloons destroyed your base! ***");
                     break;
                 }
             }
@@ -56,7 +56,7 @@ public abstract class LivrableMainFinal {
             board.clearProjectiles();
             board.resetTickCount();
         }
-        System.out.println("\\n=== END OF GAME ===");
+        System.out.println("=== END OF GAME ===");
     }
 
     protected abstract void initBoard(int width, int height);
