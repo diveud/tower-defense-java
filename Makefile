@@ -7,8 +7,8 @@ classes:
 	javac -d classes -sourcepath src src/balloon/*.java src/board/*.java src/demo/*.java src/evolution/*.java src/projectile/*.java src/tower/*.java src/util/*.java src/util/listchooser/*.java src/util/listchooser/util/*.java src/gui/*.java
 
 tests: classes
-	@mkdir -p test/classes
-	javac -d test/classes -cp classes:junit-console.jar -sourcepath test test/balloon/*.java test/board/*.java test/evolution/*.java test/projectile/*.java test/tower/*.java test/util/*.java
+	@mkdir -p tests/classes
+	javac -d tests/classes -cp classes:junit-console.jar -sourcepath tests tests/balloon/*.java tests/board/*.java tests/evolution/*.java tests/projectile/*.java tests/tower/*.java tests/util/*.java
 
 docs:
 	@mkdir -p docs
@@ -26,11 +26,11 @@ jar: classes
 	jar cfe jar/towerdefense-gui.jar gui.MainGUI -C classes .
 
 runtests: tests
-	java -jar junit-console.jar --class-path classes:test/classes --scan-class-path
+	java -jar junit-console.jar --class-path classes:tests/classes --scan-class-path
 
 clean:
 	rm -rf docs
 	rm -rf classes
-	rm -rf test/classes
+	rm -rf tests/classes
 	rm -rf out/
 	rm -f jar/*.jar
