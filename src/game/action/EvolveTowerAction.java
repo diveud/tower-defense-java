@@ -20,6 +20,9 @@ public class EvolveTowerAction implements Action {
     }
 
 
+    /**
+     * Executes the action
+     */
     public void execute() {
 
         if (!tower.getAvailableEvolutions().isEmpty()) {
@@ -40,6 +43,10 @@ public class EvolveTowerAction implements Action {
     }
 
 
+    /**
+     * Returns a string representation of the sell action
+     * @return A descriptive string of the action
+     */
     public String toString() {
         int cout = 0;
         String nomEvolution = "Max";

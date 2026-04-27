@@ -21,7 +21,9 @@ public class RevertEvolutionAction implements Action {
         this.player = player;
     }
 
-
+    /**
+     * Executes the action
+     */
     public void execute() {
         Evolution lastEvo = tower.getLastAppliedEvolution();
         boolean success = tower.removeLastEvolution();
@@ -36,7 +38,10 @@ public class RevertEvolutionAction implements Action {
         }
     }
 
-
+    /**
+     * Returns a string representation of the sell action
+     * @return A descriptive string of the action
+     */
     public String toString() {
         return "Remove evolution from " + tower.getClass().getSimpleName() + " at " + tower.getPos();
     }

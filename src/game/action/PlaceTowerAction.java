@@ -20,13 +20,18 @@ public class PlaceTowerAction implements Action {
         this.tower = tower;
     }
 
-
+    /**
+     * Executes the action
+     */
     public void execute() {
         board.addTower(tower);
         System.out.println("  [ACTION] Placed " + tower.getClass().getSimpleName() + " at " + tower.getPos());
     }
 
-
+    /**
+     * Returns a string representation of the sell action
+     * @return A descriptive string of the action
+     */
     public String toString() {
         return "Place " + tower.getClass().getSimpleName() + " at " + tower.getPos();
     }

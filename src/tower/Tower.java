@@ -221,6 +221,10 @@ public abstract class Tower {
         return availableEvolutions;
     }
 
+    /**
+     * Retrieves the most recently applied evolution to this tower
+     * @return The last applied Evolution, or null if none have been applied
+     */
     public Evolution getLastAppliedEvolution(){
         if (this.appliedEvolutions.isEmpty()){
             return null;
@@ -228,6 +232,11 @@ public abstract class Tower {
         return this.appliedEvolutions.get(this.appliedEvolutions.size() - 1);
     }
 
+    /**
+     * Applies the next available evolution to this tower
+     * The evolution is removed from the available list and added to the applied list
+     * @return true if an evolution was successfully applied, false if no evolutions are available
+     */
     public boolean applyNextEvolution(){
         if (this.availableEvolutions.isEmpty()){
             return false;
@@ -238,6 +247,11 @@ public abstract class Tower {
         return true;
     }
 
+    /**
+     * Reverts and removes the most recently applied evolution from this tower
+     * The evolution is returned to the front of the available list
+     * @return true if an evolution was successfully removed, false if no evolutions are currently applied
+     */
     public boolean removeLastEvolution(){
         if (this.appliedEvolutions.isEmpty()){
             return false;
@@ -249,6 +263,10 @@ public abstract class Tower {
 
     }
 
+    /**
+     * Checks if there are no more evolutions available to be applied
+     * @return true if the available evolutions list is empty, false otherwise
+     */
     public boolean availableEvolutionsIsEmpty(){
         return this.availableEvolutions.isEmpty();
     }
